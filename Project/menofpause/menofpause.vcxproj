@@ -13,7 +13,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{17f2d91a-fe81-43ad-b046-6e25b5dac5ac}</ProjectGuid>
+    <ProjectGuid>{C7506792-8A78-4430-BA41-32FC23E535DF}</ProjectGuid>
     <RootNamespace>Cproject</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
