@@ -3,7 +3,7 @@
 #include "game.h"
 
 CP_Font myFont;
-CP_Vector button1, button2;
+CP_Vector button1, button2, button3;
 
 void Main_Menu_Init(void)
 {
@@ -15,8 +15,9 @@ void Main_Menu_Init(void)
 
 	CP_Settings_TextSize(CP_System_GetWindowWidth() / 20.0f); // text size
 
-	button1 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f - 200); // vector of button 1
-	button2 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f + 200); // vector of button 2
+	button1 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f - 300); // vector of button 1
+	button2 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f + 300); // vector of button 2
+	button3 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f); // vector of button 2
 }
 
 void Main_Menu_Update(void)
@@ -41,6 +42,14 @@ void Main_Menu_Update(void)
 	CP_Font_DrawText("Exit", button2.x, button2.y); // write "Exit"
 	CP_Settings_NoFill();
 
+	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
+	CP_Graphics_DrawRect(button3.x, button3.y, 300, 180); // draws button 2 rectangle
+	CP_Settings_NoFill();
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("silly", button3.x, button3.y); // write "silly"
+	CP_Settings_NoFill();
+
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // if cursor in button 1
 			CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit); // go to game state
@@ -48,7 +57,9 @@ void Main_Menu_Update(void)
 		else if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // if cursor in button 2
 			CP_Engine_Terminate(); // terminate program
 		}
-
+		else if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // if cursor in button 1
+			CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit); // go to game state
+		}
 	}
 }
 
