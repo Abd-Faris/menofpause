@@ -5,27 +5,24 @@ CP_Image digipen;
 int opacity;
 
 void logo_init(void) {
-	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");
+	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");// digipen logo
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
-	opacity = 255;
+	opacity = 255;// opacity of logo
 }
 void logo_update(void) {
-	float dt = CP_System_GetDt();
-	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
+	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255)); // background
+	float dt = CP_System_GetDt();// get dt
+	float totalSeconds = CP_System_GetSeconds();// get how many seconds has pass
 
-	static float totalElapsedTime = 0;
-	totalElapsedTime += dt;
-	float totalSeconds = CP_System_GetSeconds();
+	CP_Image_Draw(digipen, CP_System_GetWindowWidth() / 40.0f, CP_System_GetWindowHeight() / 4.5f, CP_Image_GetWidth(digipen), CP_Image_GetHeight(digipen), opacity); // draw logo
 
-	CP_Image_Draw(digipen, CP_System_GetWindowWidth() / 40.0f, CP_System_GetWindowHeight() / 4.5f, CP_Image_GetWidth(digipen), CP_Image_GetHeight(digipen), opacity);
-
-	if (totalSeconds >= 5) {
+	if (totalSeconds >= 5) { // after 5 sec
 		if (opacity > 0) {
-			opacity -= 600 * dt;
+			opacity -= 600 * dt; // reduce opacity to 0 to create fade out
 		}
 		if (opacity <= 0) {
-			CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+			CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // when opacity = 0, go to main menu
 		}
 
 	}
