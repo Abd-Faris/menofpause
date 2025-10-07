@@ -6,8 +6,6 @@
 CP_Font myFont;
 CP_Vector button1, button2, button3;
 
-int opacity;
-
 void New_Main_Menu_Init(void){
 
 	myFont = CP_Font_Load("Assets/Exo2-Regular.ttf"); // load font
@@ -22,19 +20,15 @@ void New_Main_Menu_Init(void){
 	button2 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f + 300); // vector of button 2
 	button3 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f); // vector of button 2
 
-	opacity = 255;
 }
 
 void New_Main_Menu_Update(void){
-	float dt = CP_System_GetDt();
+
 	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
-	
+	float dt = CP_System_GetDt();
 	static float totalElapsedTime = 0;
 	totalElapsedTime += dt;
 	float totalSeconds = CP_System_GetSeconds();
-
-	
-
 
 	CP_Font_Set(myFont); // sets the font
 
