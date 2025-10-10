@@ -1,8 +1,8 @@
 #include "cprocessing.h"
 
-void player(CP_Vector *player1) {
+void player(CP_Vector *player1) { // use a CP_Vector thx
 
-	CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
+	CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
 	CP_Graphics_DrawCircle(player1->x, player1->y, 150); // draws circle on coords given
 	CP_Settings_NoFill;
 
