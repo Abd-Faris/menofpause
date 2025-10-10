@@ -10,6 +10,7 @@
 
 #include "cprocessing.h"
 
+
 struct ball {
 	char name[50];
 	int pos_x;
