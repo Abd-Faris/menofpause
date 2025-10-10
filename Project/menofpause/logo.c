@@ -17,6 +17,10 @@ void logo_update(void) {
 
 	CP_Image_Draw(digipen, CP_System_GetWindowWidth() / 40.0f, CP_System_GetWindowHeight() / 4.5f, CP_Image_GetWidth(digipen), CP_Image_GetHeight(digipen), opacity); // draw logo
 
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+	}
+
 	if (totalSeconds >= 5) { // after 5 sec
 		if (opacity > 0) {
 			opacity -= 600 * dt; // reduce opacity to 0 to create fade out
