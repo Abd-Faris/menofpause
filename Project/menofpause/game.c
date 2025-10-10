@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "mainmenu.h"
 #include "utils.h"
+#include "control.h"
 
 CP_Vector circle1Pos, circle2Pos, circle3Pos, healthrectback, healthrect;
 int  health, sizebwrect;
@@ -40,9 +41,7 @@ void Game_Update(void)
 	CP_Graphics_DrawCircle(circle3Pos.x, circle3Pos.y, 300);
 	CP_Settings_NoFill;
 
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255)); // Player
-	CP_Graphics_DrawCircle(circle1Pos.x, circle1Pos.y, 100);
-	CP_Settings_NoFill;
+	player(&circle1Pos);
 
 	CP_Settings_Fill(CP_Color_Create(100, 0, 0, 255));// health bar background
 	CP_Graphics_DrawRect(healthrectback.x, healthrectback.y, health, 100);
@@ -53,28 +52,6 @@ void Game_Update(void)
 	CP_Graphics_DrawRect(healthrectback.x, healthrectback.y, health*(hpercent/100), 100); // health is the width of the rectangle * percentage
 	CP_Settings_NoFill;
 
-	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // move right
-		if (circle1Pos.x <= CP_System_GetWindowWidth()) {
-			circle1Pos.x += 500 * dt;
-		}
-	}
-	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // move left
-		if (circle1Pos.x > 0) {
-			circle1Pos.x -= 500 * dt;
-		}
-	}
-
-	if (CP_Input_KeyTriggered(KEY_S) || CP_Input_KeyDown(KEY_S)) { // move down
-		if (circle1Pos.y <= CP_System_GetWindowHeight()) {
-			circle1Pos.y += 500 * dt;
-		}
-	}
-
-	if (CP_Input_KeyTriggered(KEY_W) || CP_Input_KeyDown(KEY_W)) { // move up
-		if (circle1Pos.y > 0) {
-			circle1Pos.y -= 500 * dt;
-		}
-	}
 
 	// when circles intersect
 
