@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "game.h"
+#include "game-level.h"
 #include "mainmenu.h"
 
 CP_Font myFont;
@@ -40,9 +41,24 @@ void New_Main_Menu_Update(void){
 	CP_Font_DrawText("Play", button1.x, button1.y); // write "Play"
 	CP_Settings_NoFill();
 
+	//test
+	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
+	CP_Graphics_DrawRect(button2.x, button2.y, 300, 180); // draws button 1 rectangle
+	CP_Settings_NoFill();
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("Level", button2.x, button2.y); // write "Play"
+	CP_Settings_NoFill();
+
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); // go to main menu state
+		}
+	}
+
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			CP_Engine_SetNextGameState(GameLevel_Init, GameLevel_Update, GameLevel_Exit); // go to Game Level
 		}
 	}
 	

@@ -1,7 +1,7 @@
 #pragma once
 
-void Game_Init(void);
+void GameLevel_Init(void);
 
-void Game_Update(void);
+void GameLevel_Update(void);
 
-void Game_Exit(void);
+void GameLevel_Exit(void);
