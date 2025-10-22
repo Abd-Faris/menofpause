@@ -9,8 +9,8 @@
 //---------------------------------------------------------
 
 #include "cprocessing.h"
-//#include "mainmenu.h"
-//#include "newmainmenu.h"
+#include "mainmenu.h"
+#include "newmainmenu.h"
 #include "logo.h"
 #include "keylock.h"
 
@@ -21,7 +21,7 @@
 int main(void)
 {
 	//CP_Engine_SetNextGameState(logo_init, logo_update, logo_exit);
-	CP_Engine_SetNextGameState(Key_Init, Key_Update, Key_Exit);
+	CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 	CP_System_SetWindowSize(1600, 900);
 	CP_Engine_Run(0);
 	return 0;
