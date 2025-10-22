@@ -12,6 +12,7 @@
 //#include "mainmenu.h"
 //#include "newmainmenu.h"
 #include "logo.h"
+#include "keylock.h"
 
 
 // main() the starting point for the program
@@ -20,6 +21,7 @@
 int main(void)
 {
 	CP_Engine_SetNextGameState(logo_init, logo_update, logo_exit);
+	//CP_Engine_SetNextGameState(Key_Init, Key_Update, Key_Exit);
 	CP_System_SetWindowSize(1600, 900);
 	CP_Engine_Run(0);
 	return 0;
