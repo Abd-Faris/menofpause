@@ -2,52 +2,97 @@
 #include "mainmenu.h"
 #include "utils.h"
 #include "keylock.h"
-
 #include <math.h>
 
-// Clamp helper (you can also write your own if utils.h doesn’t have it)
+// ------------------ Utility ------------------
 float clamp(float value, float min, float max) {
     if (value < min) return min;
     if (value > max) return max;
     return value;
 }
 
+// Circle-Rectangle Collision
 int collision(float playerx, float playery, float radiusplayer,
-    float keyx, float keyy, float keywidth, float keyheight)
+    float rectX, float rectY, float rectW, float rectH)
 {
-    // Find closest point to the circle within the rectangle
-    float closestX = clamp(playerx, keyx - keywidth / 2, keyx + keywidth / 2);
-    float closestY = clamp(playery, keyy - keyheight / 2, keyy + keyheight / 2);
+    float closestX = clamp(playerx, rectX - rectW / 2, rectX + rectW / 2);
+    float closestY = clamp(playery, rectY - rectH / 2, rectY + rectH / 2);
 
-    // Calculate distance between circle’s center and this closest point
     float distanceX = playerx - closestX;
     float distanceY = playery - closestY;
     float distanceSquared = distanceX * distanceX + distanceY * distanceY;
 
-    // If distance is less than radius^2 → collision
     return distanceSquared < (radiusplayer * radiusplayer);
 }
 
+// ------------------ Globals ------------------
+float playerX, playerY;
+float playerRadius = 25.0f;
 
 float keyX = 750.0f;
 float keyY = 350.0f;
+int keyCollected = 0;
 
+float dropX = 1200.0f;   // drop zone rectangle position
+float dropY = 450.0f;
+float dropW = 100.0f;
+float dropH = 100.0f;
+
+int gameDone = 0; // everything disappears flag
+
+// ------------------ Game State Functions ------------------
 void Key_Init(void) {
+    playerX = 400;
+    playerY = 450;
     keyX = 750;
     keyY = 350;
+    keyCollected = 0;
+    gameDone = 0;
 }
 
 void Key_Update(void) {
+    float dt = CP_System_GetDt();
     CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
 
-    // Draw key
-    CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255));
+    // Stop everything if game is done
+    if (gameDone)
+        return;
+
+    // --- Player Movement ---
+    if (CP_Input_KeyDown(KEY_D)) playerX += 500 * dt;
+    if (CP_Input_KeyDown(KEY_A)) playerX -= 500 * dt;
+    if (CP_Input_KeyDown(KEY_S)) playerY += 500 * dt;
+    if (CP_Input_KeyDown(KEY_W)) playerY -= 500 * dt;
+
+    // --- Collision with Key ---
+    if (!keyCollected && collision(playerX, playerY, playerRadius, keyX, keyY, 50, 50)) {
+        keyCollected = 1; // pick up key
+    }
+
+    // --- Collision with Drop Zone ---
+    if (keyCollected && collision(playerX, playerY, playerRadius, dropX, dropY, dropW, dropH)) {
+        keyCollected = 0;  // drop the key
+        gameDone = 1;      // trigger "everything disappears"
+    }
+
+    // --- Update Key Position if Collected ---
+    if (keyCollected) {
+        keyX = playerX;
+        keyY = playerY - 80.0f; // stick above circle
+    }
+
+    // --- Draw Key ---
     CP_Settings_RectMode(CP_POSITION_CENTER);
+    CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255)); // always yellow
     CP_Graphics_DrawRect(keyX, keyY, 50.0f, 50.0f);
 
-    if (collision == 1) {
-        CP_Graphics_DrawRect(, keyY, 50.0f, 50.0f);
-    }
+    // --- Draw Drop Zone ---
+    CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
+    CP_Graphics_DrawRect(dropX, dropY, dropW, dropH);
+
+    // --- Draw Player ---
+    CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
+    CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
 }
 
 void Key_Exit(void) {}
