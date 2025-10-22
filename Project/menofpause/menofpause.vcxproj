@@ -96,7 +96,11 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+<<<<<<< Updated upstream
     <ClCompile Include="control.c" />
+=======
+    <ClCompile Include="Game-driver.c" />
+>>>>>>> Stashed changes
     <ClCompile Include="game-level.c" />
     <ClCompile Include="game.c" />
     <ClCompile Include="keylock.c" />

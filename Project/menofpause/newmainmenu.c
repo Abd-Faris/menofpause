@@ -58,7 +58,7 @@ void New_Main_Menu_Update(void){
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Engine_SetNextGameState(GameLevel_Init, GameLevel_Update, GameLevel_Exit); // go to Game Level
+			CP_Engine_SetNextGameState(GameDriver_Init, GameDriver_Update, GameDriver_Exit); // go to Game Level
 		}
 	}
 	

@@ -1,14 +1,9 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "mainmenu.h"
-#include "math.h"
-#define PI 3.1415926535
 
-float px, py,pdx,pdy,pa;
-int x, y, xo, yo;
-float mx, my;
-float speed = 300;
 
+float px = 150, py = 150;
 int mapX = 16, mapY = 9, mapS = 100;
 int map[] =
 {
@@ -16,16 +11,16 @@ int map[] =
 	1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,
 	1,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1,
 	1,0,0,1,0,0,0,0,1,0,0,0,0,1,1,1,
-	1,0,0,1,0,0,0,0,1,0,0,0,0,0,2,1,
+	1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,
 	1,0,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
 	1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,
 	1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-	
+
 };
 
-
-void drawmap(void){
+void drawmap(int map[], int mapX, int mapY, int mapS) {
+	int x, y, xo, yo;
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
 	CP_Color grey = CP_Color_Create(125, 125, 125, 255);
 	CP_Color green = CP_Color_Create(0, 255, 0, 255);
@@ -34,18 +29,9 @@ void drawmap(void){
 
 	for (y = 0; y < mapY; y++) {// check for row
 		for (x = 0; x < mapX; x++) {//check for collum
-			switch (map[y * mapX + x]) {// check index, can add more number if want something else(in map[])
+			switch (map[y * mapX + x]) {
 			case 1:
 				CP_Settings_Fill(white);
-				break;
-			case 2:
-				CP_Settings_Fill(green);
-				break;
-			case 3:
-				CP_Settings_Fill(red);
-				break;
-			case 4:
-				CP_Settings_Fill(yellow);
 				break;
 			default:
 				CP_Settings_Fill(grey);
@@ -60,12 +46,13 @@ void drawmap(void){
 	}
 }
 
-void drawplayer(void) {
+void drawplayer(float px, float py) {
     CP_Color blue = CP_Color_Create(0, 0, 255, 255);
 
     CP_Settings_Fill(blue);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Graphics_DrawRect(px, py, 70.0f, 70.0f);
+
 }
 
 void drawkey(void) {
@@ -83,6 +70,7 @@ void drawgate(void) {
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Graphics_DrawRect(1350, 450, 25.0f, 100.0f);
 }
+/*
 int colission(void){
 	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
 	mx = px / 100;
@@ -101,9 +89,10 @@ int colission(void){
 		return 2;
 	}
 }
+*/
 
-void keypress() {
-	int collisiontype = colission();
+void keypress(float x,float y, int map[],int mapX) {
+	int speed = 300;
 	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
 	mx = px / 100;
 	my = py / 100;
@@ -114,8 +103,8 @@ void keypress() {
 	my_oN = (py - offset) / 100;
 
 	if (CP_Input_KeyDown(KEY_D)) {
-		
-		if (map[my * mapX + mx_oP] == 0){
+
+		if (map[my * mapX + mx_oP] == 0) {
 			px += speed * CP_System_GetDt();
 		}
 		
@@ -145,29 +134,25 @@ void keypress() {
 	}
 }
 
-void GameLevel_Init(void)
+
+
+void GameDriver_Init(void)
 {
-    px = 150, py = 150;
-	pdx = cos(pa) * 5;
-	pdy = sin(pa) * 5;
+
 }
 
 
-void GameLevel_Update(void)
+void GameDriver_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	keypress();
-	drawmap();
+	keypress(px, py, map, mapX);
+	drawmap(map, mapX, mapY, mapS);
 	drawkey();
 	drawgate();
-    drawplayer();
-
-	if (CP_Input_KeyTriggered(KEY_R)) {
-		px = 150, py = 150;
-	}
+	drawplayer(px,py);
 }
 
-void GameLevel_Exit(void)
+void GameDriver_Exit(void)
 {
 
 }

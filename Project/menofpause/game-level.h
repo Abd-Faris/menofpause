@@ -1,7 +1,7 @@
 #pragma once
 
-void GameLevel_Init(void);
+void GameDriver_Init(void);
 
-void GameLevel_Update(void);
+void GameDriver_Update(void);
 
-void GameLevel_Exit(void);
+void GameDriver_Exit(void);
