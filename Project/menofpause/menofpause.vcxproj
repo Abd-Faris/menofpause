@@ -96,6 +96,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="control.c" />
     <ClCompile Include="game-level.c" />
     <ClCompile Include="game.c" />
     <ClCompile Include="keylock.c" />
@@ -107,6 +108,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="utils.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="control.h" />
     <ClInclude Include="game-level.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="keylock.h" />
