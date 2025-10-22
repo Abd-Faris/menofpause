@@ -41,7 +41,7 @@ void Game_Update(void)
 	CP_Graphics_DrawCircle(circle3Pos.x, circle3Pos.y, 300);
 	CP_Settings_NoFill;
 
-	player(&circle1Pos);
+	//player(&circle1Pos);
 
 	CP_Settings_Fill(CP_Color_Create(100, 0, 0, 255));// health bar background
 	CP_Graphics_DrawRect(healthrectback.x, healthrectback.y, health, 100);
