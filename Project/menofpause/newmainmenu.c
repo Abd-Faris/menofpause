@@ -3,6 +3,7 @@
 #include "game.h"
 #include "game-level.h"
 #include "mainmenu.h"
+#include "debugmenu.h"
 
 CP_Font myFont;
 CP_Vector button1, button2, button3;
@@ -19,7 +20,7 @@ void New_Main_Menu_Init(void){
 
 	button1 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f); // vector of button 1
 	button2 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f + 300); // vector of button 2
-	button3 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f); // vector of button 2
+	button3 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f - 300); // vector of button 3
 
 }
 
@@ -32,6 +33,14 @@ void New_Main_Menu_Update(void){
 	float totalSeconds = CP_System_GetSeconds();
 
 	CP_Font_Set(myFont); // sets the font
+
+	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
+	CP_Graphics_DrawRect(button3.x, button3.y, 300, 180); // draws button 1 rectangle
+	CP_Settings_NoFill();
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("debug", button3.x, button3.y); // keylock
+	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
 	CP_Graphics_DrawRect(button1.x, button1.y, 300, 180); // draws button 1 rectangle
@@ -62,6 +71,11 @@ void New_Main_Menu_Update(void){
 		}
 	}
 	
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+		if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to Game Level
+		}
+	}
 }
 
 void New_Main_Menu_Exit(void){

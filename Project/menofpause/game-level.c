@@ -1,9 +1,11 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "mainmenu.h"
+#include "control.h"
 
 
 float px = 150, py = 150;
+CP_Vector playerpos;
 int mapX = 16, mapY = 9, mapS = 100;
 int map[] =
 {
@@ -46,14 +48,14 @@ void drawmap(int map[], int mapX, int mapY, int mapS) {
 	}
 }
 
-void drawplayer(float px, float py) {
+/*void drawplayer(float px, float py) {
     CP_Color blue = CP_Color_Create(0, 0, 255, 255);
 
     CP_Settings_Fill(blue);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Graphics_DrawRect(px, py, 70.0f, 70.0f);
 
-}
+}*/
 
 void drawkey(void) {
 	CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
@@ -91,7 +93,7 @@ int colission(void){
 }
 */
 
-void keypress(float x,float y, int map[],int mapX) {
+/*void keypress(float x, float y, int map[], int mapX) {
 	int speed = 300;
 	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
 	mx = px / 100;
@@ -132,24 +134,25 @@ void keypress(float x,float y, int map[],int mapX) {
 			py -= speed * CP_System_GetDt();
 		}
 	}
-}
+}*/
 
 
 
 void GameDriver_Init(void)
 {
-
+	playerpos = CP_Vector_Set(150, 150);
 }
 
 
 void GameDriver_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	keypress(px, py, map, mapX);
+	//keypress(px, py, map, mapX);
 	drawmap(map, mapX, mapY, mapS);
 	drawkey();
 	drawgate();
-	drawplayer(px,py);
+	//drawplayer(px,py);
+	player(&playerpos, map, mapX);
 }
 
 void GameDriver_Exit(void)
