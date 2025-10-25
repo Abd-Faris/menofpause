@@ -2,6 +2,7 @@
 #include "mainmenu.h"
 #include "utils.h"
 #include "keylock.h"
+#include "debugmenu.h"
 #include <math.h>
 
 // ------------------ Utility ------------------
@@ -55,8 +56,12 @@ void Key_Update(void) {
     CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
 
     // Stop everything if game is done
-    if (gameDone)
+    if (gameDone) {
+        CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to game state
         return;
+    }
+    // Return to debug menu if Q is pressed
+    if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to game state
 
     // --- Player Movement ---
     if (CP_Input_KeyDown(KEY_D)) playerX += 500 * dt;
