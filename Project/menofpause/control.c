@@ -21,16 +21,19 @@ void player(CP_Vector *player1, int map[], int mapX) { // use a CP_Vector thx
 	mx_oN = (player1->x - offset) / 100;
 	my_oN = (player1->y - offset) / 100;
 
-	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves left when d pressed or held
+	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
 		if (map[my * mapX + mx_oP] == 0) {
-			player1->x += speed * CP_System_GetDt();
+			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
+				player1->x += speed * CP_System_GetDt();
+			}
 		}
 	}
-	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves right when a pressed or held
+	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves left when a pressed or held
 		if (map[my * mapX + mx_oN] == 0) {
-			player1->x -= speed * CP_System_GetDt();
-		
+			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
+				player1->x -= speed * CP_System_GetDt();
+			}
 		}
 	}
 
