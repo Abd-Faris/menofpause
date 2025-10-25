@@ -9,10 +9,5 @@
 //-----------------------------------------------
 
 #include "cprocessing.h"
+#include "debugmenu.h"
 
-
-struct ball {
-	char name[50];
-	int pos_x;
-	int pos_y;
-};
