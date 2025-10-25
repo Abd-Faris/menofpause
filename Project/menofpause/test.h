@@ -1,5 +1,7 @@
-test_Init{}
+#pragma once
 
-test_Update{}
+test_Init();
 
-test_Update{}#pragma once
+test_Update();
+
+test_Update();
