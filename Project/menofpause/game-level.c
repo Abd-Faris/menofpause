@@ -3,6 +3,7 @@
 #include "mainmenu.h"
 #include "control.h"
 #include "enemy.h"
+#include "newmainmenu.h"
 
 
 float px = 150, py = 150;
@@ -157,6 +158,8 @@ void GameDriver_Update(void)
 	enemyvert(&enemypos, 70.0f, map, mapX, &dir);
 	//drawplayer(px,py);
 	player(&playerpos, map, mapX);
+	// Return to debug menu if Q is pressed
+	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 }
 
 void GameDriver_Exit(void)

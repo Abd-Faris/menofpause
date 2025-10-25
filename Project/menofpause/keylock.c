@@ -2,6 +2,7 @@
 #include "mainmenu.h"
 #include "utils.h"
 #include "keylock.h"
+#include "control.h"
 #include "debugmenu.h"
 #include <math.h>
 
