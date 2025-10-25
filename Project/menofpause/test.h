@@ -1,7 +1,7 @@
 #pragma once
 
-test_Init();
+void test_Init(void);
 
-test_Update();
+void test_Update(void);
 
-test_Update();
+void test_Exit(void);
