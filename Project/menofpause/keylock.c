@@ -96,22 +96,23 @@ void Key_Update(void) {
         keyX = playerX;
         keyY = playerY - 80.0f; // stick above circle
     }
-    if(keyCollected) {
-    // --- Draw Key ---
-    CP_Settings_RectMode(CP_POSITION_CENTER);
-    CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255)); // always yellow
-    CP_Graphics_DrawRect(keyX, keyY, 50.0f, 50.0f);
+    if (keyCollected) {
+        // --- Draw Key ---
+        CP_Settings_RectMode(CP_POSITION_CENTER);
+        CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255)); // always yellow
+        CP_Graphics_DrawRect(keyX, keyY, 50.0f, 50.0f);
 
-    // --- Draw Drop Zone ---
-    CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
-    CP_Graphics_DrawRect(dropX, dropY, dropW, dropH);
+        // --- Draw Drop Zone ---
+        CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
+        CP_Graphics_DrawRect(dropX, dropY, dropW, dropH);
 
-    // --- Draw Player ---
-    CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
-    CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
-    // --- Draw Check Point ---
-    CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue drop zone
-    CP_Graphics_DrawRect(checkpointX, checkpointY, checkpointW, checkpointH);
+        // --- Draw Player ---
+        CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
+        CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
+        // --- Draw Check Point ---
+        CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue drop zone
+        CP_Graphics_DrawRect(checkpointX, checkpointY, checkpointW, checkpointH);
+    }
 }
 
 void Key_Exit(void) {}
