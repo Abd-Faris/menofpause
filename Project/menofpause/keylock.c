@@ -40,7 +40,13 @@ float dropY = 450.0f;
 float dropW = 100.0f;
 float dropH = 100.0f;
 
+float checkpointX = 900.0f; //check point dimensions
+float checkpointY = 450.0f;
+float checkpointW = 100.0f;
+float checkpointH = 100.0f;
+
 int gameDone = 0; // everything disappears flag
+int checkpointReach = 0; // checkpoint
 
 // ------------------ Game State Functions ------------------
 void Key_Init(void) {
@@ -50,6 +56,7 @@ void Key_Init(void) {
     keyY = 350;
     keyCollected = 0;
     gameDone = 0;
+    checkpointReach = 0;
 }
 
 void Key_Update(void) {
@@ -89,7 +96,7 @@ void Key_Update(void) {
         keyX = playerX;
         keyY = playerY - 80.0f; // stick above circle
     }
-
+    if(keyCollected) {
     // --- Draw Key ---
     CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255)); // always yellow
@@ -102,6 +109,9 @@ void Key_Update(void) {
     // --- Draw Player ---
     CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
     CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
+    // --- Draw Check Point ---
+    CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue drop zone
+    CP_Graphics_DrawRect(checkpointX, checkpointY, checkpointW, checkpointH);
 }
 
 void Key_Exit(void) {}
