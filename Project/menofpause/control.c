@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 
-void player(CP_Vector *player1, int map[], int mapX) { // use a CP_Vector thx
+// use a CP_Vector thx
+void player(CP_Vector *player1, int map[], int mapX) {
 
 	CP_Color blue = CP_Color_Create(0, 0, 255, 255);
 
@@ -49,4 +50,14 @@ void player(CP_Vector *player1, int map[], int mapX) { // use a CP_Vector thx
 			player1->y -= speed * CP_System_GetDt();
 		}
 	}
+}
+
+//normal movement if not using CP_Vector
+void movePlayer(float *posX, float *posY) {
+	float dt = CP_System_GetDt();
+	float speed = 300;
+	if (CP_Input_KeyDown(KEY_D)) *posX += speed * dt;
+	if (CP_Input_KeyDown(KEY_A)) *posX -= speed * dt;
+	if (CP_Input_KeyDown(KEY_S)) *posY += speed * dt;
+	if (CP_Input_KeyDown(KEY_W)) *posY -= speed * dt;
 }

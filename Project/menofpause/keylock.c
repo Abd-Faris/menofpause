@@ -65,10 +65,13 @@ void Key_Update(void) {
     if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to game state
 
     // --- Player Movement ---
+    movePlayer(&playerX, &playerY);
+    /*
     if (CP_Input_KeyDown(KEY_D)) playerX += 500 * dt;
     if (CP_Input_KeyDown(KEY_A)) playerX -= 500 * dt;
     if (CP_Input_KeyDown(KEY_S)) playerY += 500 * dt;
     if (CP_Input_KeyDown(KEY_W)) playerY -= 500 * dt;
+    */
 
     // --- Collision with Key ---
     if (!keyCollected && collision(playerX, playerY, playerRadius, keyX, keyY, 50, 50)) {
