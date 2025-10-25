@@ -6,6 +6,7 @@
 
 CP_Font myFont;
 CP_Vector button1, button2, button3;
+CP_Sound goofyahh = NULL;
 
 void debug_Menu_Init(void)
 {
@@ -20,6 +21,8 @@ void debug_Menu_Init(void)
 	button1 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f - 300); // vector of button 1
 	button2 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f + 300); // vector of button 2
 	button3 = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f); // vector of button 2
+	goofyahh = CP_Sound_LoadMusic("Assets/goofyahh.wav");
+	CP_Sound_PlayMusic(goofyahh);
 }
 
 void debug_Menu_Update(void)
@@ -28,6 +31,7 @@ void debug_Menu_Update(void)
 
 	CP_Font_Set(myFont); // sets the font
 
+	
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
 	CP_Graphics_DrawRect(button1.x, button1.y, 300, 180); // draws button 1 rectangle
 	CP_Settings_NoFill();
@@ -79,4 +83,5 @@ void debug_Menu_Update(void)
 void debug_Exit(void)
 {
 	CP_Font_Free(myFont); // free font from memory
+	CP_Sound_Free(goofyahh);
 }
