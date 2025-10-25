@@ -52,7 +52,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	}
 }
 
-//normal movement if not using CP_Vector
+//normal movement IF NOT USING CP_Vector
 void movePlayer(float *posX, float *posY) {
 	float dt = CP_System_GetDt();
 	float speed = 300;
@@ -60,4 +60,14 @@ void movePlayer(float *posX, float *posY) {
 	if (CP_Input_KeyDown(KEY_A)) *posX -= speed * dt;
 	if (CP_Input_KeyDown(KEY_S)) *posY += speed * dt;
 	if (CP_Input_KeyDown(KEY_W)) *posY -= speed * dt;
+}
+
+//normal movement IF USING CP_Vector
+void movePlayerV(CP_Vector *position) {
+	float dt = CP_System_GetDt();
+	float speed = 300;
+	if (CP_Input_KeyDown(KEY_D)) position->x += speed * dt;
+	if (CP_Input_KeyDown(KEY_A)) position->x -= speed * dt;
+	if (CP_Input_KeyDown(KEY_S)) position->y += speed * dt;
+	if (CP_Input_KeyDown(KEY_W)) position->y -= speed * dt;
 }

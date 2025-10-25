@@ -3,6 +3,7 @@
 #include "game.h"
 #include "newmainmenu.h"
 #include "keylock.h"
+#include "test_util.h"
 
 CP_Font myFont;
 CP_Vector button3, buttonA, buttonB, buttonC, buttonD, buttonE, buttonF, buttonG, buttonH, buttonI, buttonJ, buttonK, buttonL, buttonM, buttonN, buttonO;
@@ -105,7 +106,7 @@ void triggerMenu(void) {
 		CP_Engine_SetNextGameState(Key_Init, Key_Update, Key_Exit); // loads keylock.c
 	}
 	else if (IsAreaClicked(buttonB.x, buttonB.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
+		CP_Engine_SetNextGameState(test_util_Init, test_util_Update, test_util_Exit); // loads Flip Screen
 	}
 	else if (IsAreaClicked(buttonC.x, buttonC.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
