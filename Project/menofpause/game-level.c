@@ -2,10 +2,11 @@
 #include "utils.h"
 #include "mainmenu.h"
 #include "control.h"
+#include "enemy.h"
 
 
 float px = 150, py = 150;
-CP_Vector playerpos;
+CP_Vector playerpos, enemypos;
 int mapX = 16, mapY = 9, mapS = 100;
 int map[] =
 {
@@ -135,12 +136,14 @@ int colission(void){
 		}
 	}
 }*/
-
-
-
+int dir = 0;
 void GameDriver_Init(void)
 {
 	playerpos = CP_Vector_Set(150, 150);
+
+	enemypos = CP_Vector_Set(1000, 150);
+
+	
 }
 
 
@@ -151,6 +154,7 @@ void GameDriver_Update(void)
 	drawmap(map, mapX, mapY, mapS);
 	drawkey();
 	drawgate();
+	enemyvert(&enemypos, 70.0f, map, mapX, &dir);
 	//drawplayer(px,py);
 	player(&playerpos, map, mapX);
 }
