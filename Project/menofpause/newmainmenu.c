@@ -1,7 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "game.h"
-#include "game-level.h"
+#include "Level_Menu.h"
 #include "mainmenu.h"
 #include "debugmenu.h"
 
@@ -15,6 +15,8 @@ void New_Main_Menu_Init(void){
 	CP_Settings_RectMode(CP_POSITION_CENTER); // draws rectangle from its center
 
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
+
+	CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
 
 	CP_Settings_TextSize(CP_System_GetWindowWidth() / 20.0f); // text size
 
@@ -67,7 +69,7 @@ void New_Main_Menu_Update(void){
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Engine_SetNextGameState(GameDriver_Init, GameDriver_Update, GameDriver_Exit); // go to Game Level
+			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to Game Level
 		}
 	}
 	

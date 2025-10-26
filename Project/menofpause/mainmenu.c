@@ -10,6 +10,8 @@ void Main_Menu_Init(void)
 {
 	myFont = CP_Font_Load("Assets/Exo2-Regular.ttf"); // load font
 
+	CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
+
 	CP_Settings_RectMode(CP_POSITION_CENTER); // draws rectangle from its center
 
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text

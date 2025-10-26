@@ -1,0 +1,63 @@
+#pragma once
+
+#include "cprocessing.h"
+#include "utils.h"
+#include "control.h"
+#include "enemy.h"
+#include "Level_Menu.h"
+
+int dir3 = 0;
+CP_Vector playerpos, enemypos, keypos, gatepos, endpos, portalkey, portalpos1, portalpos2;
+int map3X = 16, map3Y = 9, map3S = 100;
+int map3[] =
+{
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,1,
+	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,1,
+	1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+
+};
+void Level_3_Init(void)
+{
+	playerpos = CP_Vector_Set(150, 150);
+
+	enemypos = CP_Vector_Set(1050, 150);
+
+	keypos = CP_Vector_Set(750, 350);
+
+	gatepos = CP_Vector_Set(1350, 450);
+
+	endpos = CP_Vector_Set(1450, 450);
+
+	portalkey = CP_Vector_Set(350, 750);
+
+	portalpos1 = CP_Vector_Set(150, 750);
+
+	portalpos2 = CP_Vector_Set(1450, 150);
+}
+
+
+void Level_3_Update(void)
+{
+	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
+	drawmap(map3, map3X, map3Y, map3S);
+	drawkey(&keypos);
+	drawgate(&gatepos);
+	drawgend(&endpos);
+	drawportalkey(&portalkey);
+	drawgportal(&portalpos1);
+	drawgportal(&portalpos2);
+	enemyvert(&enemypos, 70.0f, map3, map3X, &dir3);
+	player(&playerpos, map3, map3X);
+	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
+}
+
+void Level_3_Exit(void)
+{
+
+}
