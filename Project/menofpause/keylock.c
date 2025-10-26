@@ -109,22 +109,53 @@ void Key_Update(void) {
         keyX = playerX;
         keyY = playerY - 80.0f; // stick above circle
     }
-    if(keyCollected) {
+    if (collision(playerX, playerY, playerRadius, checkpointX, checkpointY, checkpointW, checkpointH) && keyCollected) {
+        checkpointReach = 1;
+    }
+
+    if (keyCollected && collision(playerX, playerY, playerRadius, enemyX, enemyY, enemyW, enemyH) && checkpointReach) {
+        playerX = checkpointX;
+        playerY = checkpointY;
+
+    }
+    if (!checkpointReach && keyCollected && collision(playerX, playerY, playerRadius, enemyX, enemyY, enemyW, enemyH)) {
+        keydisplaced = 1;
+        keyCollected = 0;
+    }
+    if (keydisplaced) {
+        keyCollected = 0;
+        keyX = keyoriX;
+        keyY = keyoriY;
+    }
+    if (!keyCollected && collision(playerX, playerY, playerRadius, keyX, keyY, 50, 50) && keydisplaced) {
+        keyCollected = 1; // pick up key
+        keydisplaced = 0;
+    }
+
+
+
+
+    // --- Draw Drop Zone ---
+    CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
+    CP_Graphics_DrawRect(dropX, dropY, dropW, dropH);
+
+    CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
+    CP_Graphics_DrawRect(playerStartX, playerStartY, playerStartW, playerStartH);
+
+    // --- Draw Check Point ---
+    CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue drop zone
+    CP_Graphics_DrawRect(checkpointX, checkpointY, checkpointW, checkpointH);
+
+    // --- Draw Check Point ---
+    CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255)); // red enemy
+    CP_Graphics_DrawRect(enemyX, enemyY, enemyW, enemyH);
+    // --- Draw Player ---
+    CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
+    CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
     // --- Draw Key ---
     CP_Settings_RectMode(CP_POSITION_CENTER);
     CP_Settings_Fill(CP_Color_Create(255, 255, 0, 255)); // always yellow
     CP_Graphics_DrawRect(keyX, keyY, 50.0f, 50.0f);
-
-        // --- Draw Drop Zone ---
-        CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan drop zone
-        CP_Graphics_DrawRect(dropX, dropY, dropW, dropH);
-
-    // --- Draw Player ---
-    CP_Settings_Fill(CP_Color_Create(100, 0, 255, 255));
-    CP_Graphics_DrawCircle(playerX, playerY, playerRadius * 2);
-    // --- Draw Check Point ---
-    CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue drop zone
-    CP_Graphics_DrawRect(checkpointX, checkpointY, checkpointW, checkpointH);
 }
 
 void Key_Exit(void) {}
