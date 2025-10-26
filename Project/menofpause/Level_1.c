@@ -1,0 +1,52 @@
+#pragma once
+
+#include "cprocessing.h"
+#include "utils.h"
+#include "control.h"
+#include "enemy.h"
+#include "Level_Menu.h"
+
+int dir1 = 0;
+CP_Vector playerpos, keypos, gatepos, endpos;
+int map1X = 16, map1Y = 9, map1S = 100;
+int map1[] =
+{
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+
+};
+void Level_1_Init(void)
+{
+	playerpos = CP_Vector_Set(150, 450);
+
+	keypos = CP_Vector_Set(750, 350);
+
+	gatepos = CP_Vector_Set(1350, 450);
+		
+	endpos = CP_Vector_Set(1450, 450);
+}
+
+
+void Level_1_Update(void)
+{
+	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
+	drawmap(map1, map1X, map1Y, map1S);
+	drawkey(&keypos);
+	drawgate(&gatepos);
+	drawgend(&endpos);
+	player(&playerpos, map1, map1X);
+	// Return to debug menu if Q is pressed
+	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
+}
+
+void Level_1_Exit(void)
+{
+
+}
