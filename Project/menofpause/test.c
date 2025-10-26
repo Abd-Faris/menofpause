@@ -1,10 +1,10 @@
 
 //-----------------Men-Of-Pause------------------
-// file:	structs.c
+// file:	test.c
 // author:	[Men of Pause]
 // 
-// brief:	file containing all structs needed
-//			for game
+// brief:	prints screen 1 for level 1
+//			CP_Vector here is created in test_utils.c
 // 
 //-----------------------------------------------
 
