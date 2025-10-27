@@ -29,7 +29,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
-		if (map[R_x * mapX + mx_oP] == 0) {
+		if (map[my * mapX + mx_oP] == 0) {
 					player1->x += speed * CP_System_GetDt();
 		}
 	}
