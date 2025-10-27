@@ -56,8 +56,3 @@ void test2_Update(void) {
 }
 
 void test2_Exit(void) {}
-
-
-void drawCP(struct checkpoint) {
-	
-}
