@@ -7,7 +7,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 
 	CP_Settings_Fill(blue);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(player1->x, player1->y, 70.0f, 70.0f);
+	CP_Graphics_DrawCircle(player1->x, player1->y, 70.0f);
 
 
 	float dt = CP_System_GetDt(); // finds deltatime
@@ -70,4 +70,28 @@ void movePlayerV(CP_Vector *position) {
 	if (CP_Input_KeyDown(KEY_A)) position->x -= speed * dt;
 	if (CP_Input_KeyDown(KEY_S)) position->y += speed * dt;
 	if (CP_Input_KeyDown(KEY_W)) position->y -= speed * dt;
+}
+
+int circleRect(CP_Vector *playerpos, float radius, float rx, float ry, float rw, float rh) {
+
+	// temporary variables to set edges for testing
+	float testX = playerpos->x;
+	float testY = playerpos->y;
+
+	// which edge is closest?
+	if (playerpos->x < rx - rw/2)         testX = rx - rw/2;      // test left edge
+	else if (playerpos->x > rx + rw/2) testX = rx + rw/2;   // right edge
+	if (playerpos->y < ry - rh/2)         testY = ry - rh/2;      // top edge
+	else if (playerpos->y > ry + rh/2) testY = ry + rh/2;   // bottom edge
+
+	// get distance from closest edges
+	float distX = playerpos->x - testX;
+	float distY = playerpos->y - testY;
+	float distance = (distX * distX) + (distY * distY);
+
+	// if the distance is less than the radius, collision!
+	if (distance <= radius*radius) {
+		return 1;
+	}
+	return 0;
 }
