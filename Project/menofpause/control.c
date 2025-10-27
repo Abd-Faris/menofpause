@@ -7,7 +7,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 
 	CP_Settings_Fill(blue);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawCircle(player1->x, player1->y, 70.0f);
+	CP_Graphics_DrawRect(player1->x, player1->y, 70.0f, 70.0f);
 
 
 	float dt = CP_System_GetDt(); // finds deltatime
@@ -21,15 +21,19 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	my_oP = (player1->y + offset) / 100;
 	mx_oN = (player1->x - offset) / 100;
 	my_oN = (player1->y - offset) / 100;
+	int L_x, R_x, T_y, B_y;
+	L_x = (player1->x - 35)/100;
+	R_x = (player1->x + 35)/100;
+	T_y = (player1->y - 35)/100;
+	B_y = (player1->y + 35)/100;
 
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
-		if (map[my * mapX + mx_oP] == 0) {
-			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
-				player1->x += speed * CP_System_GetDt();
-			}
+		if (map[R_x * mapX + mx_oP] == 0) {
+					player1->x += speed * CP_System_GetDt();
 		}
 	}
+
 	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves left when a pressed or held
 		if (map[my * mapX + mx_oN] == 0) {
 			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
