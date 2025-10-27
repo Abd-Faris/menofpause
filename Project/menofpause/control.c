@@ -30,17 +30,52 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	// x = index % 16
 	// y = index / 16
 
-	
+	//x axis movement
+	if (CP_Input_KeyDown(KEY_D)) player1->x += speed * CP_System_GetDt(); //D, right
+	if (CP_Input_KeyDown(KEY_A)) player1->x -= speed * CP_System_GetDt(); //A, left
+	if (CP_Input_KeyDown(KEY_S)) player1->y += speed * CP_System_GetDt(); //S, down
+	if (CP_Input_KeyDown(KEY_W)) player1->y -= speed * CP_System_GetDt(); //W, up
 
+	//x axis collision detection using SAT
+	
+	//D MOVEMENT RIGHT
+	//if wall is present in front of TR || BR corners
+	if ((map[T_y * mapX + R_x] == 1) || (map[B_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		//(tileLength * x tiles) - half player size - 0.1f
+		//player1->x = (R_x * 100) - 35 - 0.1f;
+		player1->x -= speed * CP_System_GetDt();
+	}
+	//A MOVEMENT LEFT
+	//if wall is present in front of TL || BL corners
+	if ((map[T_y * mapX + L_x] == 1) || (map[B_y * mapX + L_x] == 1)) {
+		//push player back to playable area
+		player1->x += speed * CP_System_GetDt();
+	}
+	//S MOVEMENT DOWN
+	//if wall is present in front of BL || BR corners
+	if ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		player1->y -= speed * CP_System_GetDt();
+	}
+	//W MOVEMENT UP
+	//if wall is present in front of TL || TR corners
+	if ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		player1->y += speed * CP_System_GetDt();
+	}
+
+
+	/*
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
 		if ((map[T_y * mapX + R_x] == 0) && (map[B_y * mapX + R_x] == 0)) {
 			player1->x += speed * CP_System_GetDt();
 		}
-		/*else {
+		else {
 			float posx = ((T_y * mapX + mx) % 16) * 100;
 			player1->x = (player1->x < posx) ? player1->x : posx +50;
-		}*/
+		}
 	}
 
 	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves left when a pressed or held
@@ -62,7 +97,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 			if ((map[T_y * mapX + L_x] == 0) && (map[T_y * mapX + R_x] == 0)) {
 				player1->y -= speed * CP_System_GetDt();
 			}
-	}
+	}*/
 }
 
 //normal movement IF NOT USING CP_Vector
