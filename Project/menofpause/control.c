@@ -27,32 +27,41 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	T_y = (player1->y - 35)/100;
 	B_y = (player1->y + 35)/100;
 
+	// x = index % 16
+	// y = index / 16
+
+	
+
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
-		if (map[my * mapX + mx_oP] == 0) {
-					player1->x += speed * CP_System_GetDt();
+		if ((map[T_y * mapX + R_x] == 0) && (map[B_y * mapX + R_x] == 0)) {
+			player1->x += speed * CP_System_GetDt();
 		}
+		/*else {
+			float posx = ((T_y * mapX + mx) % 16) * 100;
+			player1->x = (player1->x < posx) ? player1->x : posx +50;
+		}*/
 	}
 
 	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves left when a pressed or held
-		if (map[my * mapX + mx_oN] == 0) {
-			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
+	
+			if ((map[T_y * mapX + L_x] == 0) && (map[B_y * mapX + L_x] == 0)) {
 				player1->x -= speed * CP_System_GetDt();
 			}
-		}
+
 	}
 
 	if (CP_Input_KeyTriggered(KEY_S) || CP_Input_KeyDown(KEY_S)) { // moves down when s pressed or held
-		if (map[my_oP * mapX + mx] == 0) {
-			player1->y += speed * CP_System_GetDt();
-
-		}
+			if ((map[B_y * mapX + L_x] == 0) && (map[B_y * mapX + R_x] == 0)) {
+				player1->y += speed * CP_System_GetDt();
+			}
+		
 	}
 
 	if (CP_Input_KeyTriggered(KEY_W) || CP_Input_KeyDown(KEY_W)) { // moves up when w pressed or held
-		if (map[my_oN * mapX + mx] == 0) {
-			player1->y -= speed * CP_System_GetDt();
-		}
+			if ((map[T_y * mapX + L_x] == 0) && (map[T_y * mapX + R_x] == 0)) {
+				player1->y -= speed * CP_System_GetDt();
+			}
 	}
 }
 
@@ -76,26 +85,7 @@ void movePlayerV(CP_Vector *position) {
 	if (CP_Input_KeyDown(KEY_W)) position->y -= speed * dt;
 }
 
-int circleRect(CP_Vector *playerpos, float radius, float rx, float ry, float rw, float rh) {
+/*int collision(CP_Vector* playerpos, int map[]) {
 
-	// temporary variables to set edges for testing
-	float testX = playerpos->x;
-	float testY = playerpos->y;
-
-	// which edge is closest?
-	if (playerpos->x < rx - rw/2)         testX = rx - rw/2;      // test left edge
-	else if (playerpos->x > rx + rw/2) testX = rx + rw/2;   // right edge
-	if (playerpos->y < ry - rh/2)         testY = ry - rh/2;      // top edge
-	else if (playerpos->y > ry + rh/2) testY = ry + rh/2;   // bottom edge
-
-	// get distance from closest edges
-	float distX = playerpos->x - testX;
-	float distY = playerpos->y - testY;
-	float distance = (distX * distX) + (distY * distY);
-
-	// if the distance is less than the radius, collision!
-	if (distance <= radius*radius) {
-		return 1;
-	}
-	return 0;
-}
+	
+}*/
