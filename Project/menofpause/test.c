@@ -31,7 +31,7 @@ int maptest[] =
 };
 void test_Init(void) {
 	//fetch player pos CP_Vector from utils
-	//player_pos is a POINTER to CP_Vector
+	//player_pos is a POINTER to a type CP_Vector
 	 player_pos = fetch_pos();
 }
 void test_Update(void) {
