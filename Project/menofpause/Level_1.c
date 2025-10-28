@@ -5,6 +5,7 @@
 #include "control.h"
 #include "enemy.h"
 #include "Levels.h"
+#include "newmainmenu.h"
 
 int dir1 = 0;
 int map1X = 16, map1Y = 9, map1S = 100;
@@ -12,10 +13,10 @@ int map1[] =
 {
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
+	1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
+	1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -25,7 +26,8 @@ CP_Vector playerpos, keypos, gatepos, endpos;
 
 void Level_1_Init(void)
 {
-
+	
+	
 
 	playerpos = CP_Vector_Set(150, 450);
 
@@ -46,7 +48,11 @@ void Level_1_Update(void)
 	drawgend(&endpos);
 	player(&playerpos, map1, map1X);
 	// Return to debug menu if Q is pressed
-	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
+	if (CP_Input_KeyDown(KEY_Q)) 
+	{
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
+		resetMove();
+	}
 }
 
 void Level_1_Exit(void)

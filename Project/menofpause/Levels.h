@@ -2,6 +2,15 @@
 void Level_Menu_Init(void);
 void Level_Menu_Update(void);
 void Level_Menu_Exit(void);
+typedef struct {
+	int right;
+	int left;
+	int down;
+	int up;
+} axis;
+axis *fetchMove(void);
+void resetMove(void);
+
 
 //Level_editor.c
 void Level_editor_Init(void);
