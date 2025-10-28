@@ -100,7 +100,6 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="debugmenu.c" />
     <ClCompile Include="enemy.c" />
     <ClCompile Include="game-level.c" />
-    <ClCompile Include="game.c" />
     <ClCompile Include="keylock.c" />
     <ClCompile Include="Level_1.c" />
     <ClCompile Include="Level_2.c" />
@@ -121,9 +120,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="control.h" />
     <ClInclude Include="debugmenu.h" />
     <ClInclude Include="enemy.h" />
-    <ClInclude Include="game.h" />
     <ClInclude Include="keylock.h" />
     <ClInclude Include="Levels.h" />
+    <ClInclude Include="Levels_Var.h" />
     <ClInclude Include="logo.h" />
     <ClInclude Include="mainmenu.h" />
     <ClInclude Include="newmainmenu.h" />

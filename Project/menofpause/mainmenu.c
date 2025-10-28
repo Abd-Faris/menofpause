@@ -1,6 +1,5 @@
 #include "cprocessing.h"
 #include "utils.h"
-#include "game.h"
 #include "newmainmenu.h"
 
 CP_Font myFont;
@@ -54,10 +53,7 @@ void Main_Menu_Update(void)
 	CP_Settings_NoFill();
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
-		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
-			CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit); // go to game state
-		}
-		else if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // exit
+		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // exit
 			CP_Engine_Terminate(); // terminate program
 		}
 		else if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // new game menu
