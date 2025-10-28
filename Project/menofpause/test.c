@@ -38,7 +38,8 @@ void test_Update(void) {
 	//prints level
 	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255)); //grey bg
 	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255)); //CP_Graphics_DrawCircle(player_pos->x, player_pos->y, 100); //draws player
-	drawmap(maptest, 16, 9, 100);
+	int x = 16, y = 9, z = 100;
+	drawmap(maptest, &x, &y, &z);
 
 	//movement for player, function in controls.c
 	//movePlayerV(player_pos);
