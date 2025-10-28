@@ -9,9 +9,10 @@
 //-----------------------------------------------
 
 #include "cprocessing.h"
-#include "debugmenu.h"
-#include "test_util.h"
-#include "control.h"
+#include "debugmenu.h" //previous menu
+#include "test_util.h" //fetch_pos(), going_up(), going_down()
+#include "control.h" //movePlayerV()
+#include "Levels.h" //previous menu
 
 //-----GLOBALS
 CP_Vector* player_pos;
@@ -34,12 +35,15 @@ void test_Init(void) {
 	 player_pos = fetch_pos();
 }
 void test_Update(void) {
+	//prints level
 	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255)); //grey bg
 	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255)); //CP_Graphics_DrawCircle(player_pos->x, player_pos->y, 100); //draws player
 	drawmap(maptest, 16, 9, 100);
+
 	//movement for player, function in controls.c
 	//movePlayerV(player_pos);
 	player(player_pos, maptest, 16);
+
 	//checks if player goes out of screen upwards
 	if (player_pos->y < 0) {
 		//move player to bottom of screen
