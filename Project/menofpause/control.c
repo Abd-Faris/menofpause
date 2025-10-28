@@ -65,6 +65,31 @@ void player(CP_Vector *player1, int map[], int mapX) {
 		player1->y += speed * CP_System_GetDt();
 	}
 
+	//if wall is present in front of TR && BR corners
+	if ((map[T_y * mapX + R_x] == 1) && (map[B_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		//(tileLength * x tiles) - half player size - 0.1f
+		//player1->x = (R_x * 100) - 35 - 0.1f;
+		player1->x -= speed * CP_System_GetDt();
+	}
+
+	//if wall is present in front of TL && BL corners
+	if ((map[T_y * mapX + L_x] == 1) && (map[B_y * mapX + L_x] == 1)) {
+		//push player back to playable area
+		player1->x += speed * CP_System_GetDt();
+	}
+	
+	//if wall is present in front of BL && BR corners
+	if ((map[B_y * mapX + L_x] == 1) && (map[B_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		player1->y -= speed * CP_System_GetDt();
+	}
+
+	//if wall is present in front of TL && TR corners
+	if ((map[T_y * mapX + L_x] == 1) && (map[T_y * mapX + R_x] == 1)) {
+		//push player back to playable area
+		player1->y += speed * CP_System_GetDt();
+	}
 
 	/*
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
