@@ -16,6 +16,7 @@
 
 //-----GLOBALS
 CP_Vector* player_pos;
+CP_Sound mega = NULL;
 int maptest[] =
 {
 	1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,
@@ -33,6 +34,7 @@ void test_Init(void) {
 	//fetch player pos CP_Vector from utils
 	//player_pos is a POINTER to a type CP_Vector
 	 player_pos = fetch_pos();
+	 mega = CP_Sound_Load("Assets/mega.wav");
 }
 void test_Update(void) {
 	//prints level
@@ -53,6 +55,10 @@ void test_Update(void) {
 
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit);
+
+	if (CP_Input_KeyTriggered(KEY_E)) CP_Sound_Play(mega);
 }
 
-void test_Exit(void) {}
+void test_Exit(void) {
+	CP_Sound_Free(mega);
+}
