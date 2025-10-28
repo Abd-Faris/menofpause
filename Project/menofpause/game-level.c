@@ -1,22 +1,16 @@
 #include "cprocessing.h"
 #include "utils.h"
-#include "mainmenu.h"
-#include "control.h"
-#include "enemy.h"
-#include "Level_Menu.h"
+#include "Levels.h"
 
 
-void drawmap(int map[], int mapX, int mapY, int mapS) {
+void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
 	CP_Color grey = CP_Color_Create(125, 125, 125, 255);
-	CP_Color green = CP_Color_Create(0, 255, 0, 255);
-	CP_Color red = CP_Color_Create(255, 0, 0, 255);
-	CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
 
-	for (y = 0; y < mapY; y++) {// check for row
-		for (x = 0; x < mapX; x++) {//check for collum
-			switch (map[y * mapX + x]) {
+	for (y = 0; y < *mapY; y++) {// check for row
+		for (x = 0; x < *mapX; x++) {//check for collum
+			switch (map[y * *mapX + x]) {
 			case 1:
 				CP_Settings_Fill(white);
 				break;
@@ -24,11 +18,11 @@ void drawmap(int map[], int mapX, int mapY, int mapS) {
 				CP_Settings_Fill(grey);
 				break;
 			}
-			xo = (x * mapS); 
-			yo = (y * mapS);
+			xo = (x * *mapS); 
+			yo = (y * *mapS);
 			CP_Settings_RectMode(CP_POSITION_CENTER);
 			CP_Settings_NoStroke();
-			CP_Graphics_DrawRect(xo+mapS/2, yo+ mapS / 2, mapS, mapS);
+			CP_Graphics_DrawRect(xo+*mapS/2, yo+*mapS / 2, *mapS, *mapS);
 		}
 	}
 }

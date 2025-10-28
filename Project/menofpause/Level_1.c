@@ -4,10 +4,9 @@
 #include "utils.h"
 #include "control.h"
 #include "enemy.h"
-#include "Level_Menu.h"
+#include "Levels.h"
 
 int dir1 = 0;
-CP_Vector playerpos, keypos, gatepos, endpos;
 int map1X = 16, map1Y = 9, map1S = 100;
 int map1[] =
 {
@@ -22,8 +21,12 @@ int map1[] =
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 
 };
+CP_Vector playerpos, keypos, gatepos, endpos;
+
 void Level_1_Init(void)
 {
+
+
 	playerpos = CP_Vector_Set(150, 450);
 
 	keypos = CP_Vector_Set(750, 350);
@@ -37,7 +40,7 @@ void Level_1_Init(void)
 void Level_1_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	drawmap(map1, map1X, map1Y, map1S);
+	drawmap(map1, &map1X, &map1Y, &map1S);
 	drawkey(&keypos);
 	drawgate(&gatepos);
 	drawgend(&endpos);

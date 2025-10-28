@@ -12,7 +12,6 @@
 #include "debugmenu.h"
 #include "test_util.h"
 #include "control.h"
-#include "game-level.h"
 
 //-----GLOBALS
 CP_Vector* player_pos;

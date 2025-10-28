@@ -16,7 +16,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
 	mx = player1->x / 100;
 	my = player1->y / 100;
-	offset = 40;// offset is slightly more than half the palyer length
+	offset = 50;// offset is slightly more than half the palyer length
 	mx_oP = (player1->x + offset) / 100;
 	my_oP = (player1->y + offset) / 100;
 	mx_oN = (player1->x - offset) / 100;
@@ -25,9 +25,7 @@ void player(CP_Vector *player1, int map[], int mapX) {
 	if (CP_Input_KeyTriggered(KEY_D) || CP_Input_KeyDown(KEY_D)) { // moves right when d pressed or held
 
 		if (map[my * mapX + mx_oP] == 0) {
-			if ((map[my_oN * mapX + mx] == 0) || (map[my_oP * mapX + mx] == 0)) {
 				player1->x += speed * CP_System_GetDt();
-			}
 		}
 	}
 	if (CP_Input_KeyTriggered(KEY_A) || CP_Input_KeyDown(KEY_A)) { // moves left when a pressed or held

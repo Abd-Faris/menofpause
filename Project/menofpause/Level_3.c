@@ -4,7 +4,7 @@
 #include "utils.h"
 #include "control.h"
 #include "enemy.h"
-#include "Level_Menu.h"
+#include "Levels.h"
 
 int dir3 = 0;
 CP_Vector playerpos, enemypos, keypos, gatepos, endpos, portalkey, portalpos1, portalpos2;
@@ -45,7 +45,7 @@ void Level_3_Init(void)
 void Level_3_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	drawmap(map3, map3X, map3Y, map3S);
+	drawmap(map3, &map3X, &map3Y, &map3S);
 	drawkey(&keypos);
 	drawgate(&gatepos);
 	drawgend(&endpos);
