@@ -2,9 +2,9 @@
 
 #include "cprocessing.h"
 #include "utils.h"
-#include "control.h"
+#include "control.h" //player()
 #include "enemy.h"
-#include "Levels.h"
+#include "Levels.h" //drawmap(), drawkey(), drawgate(), drawgend()
 #include "newmainmenu.h"
 
 int dir1 = 0;
@@ -15,7 +15,7 @@ int map1[] =
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
-	1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,1,0,1,0,0,0,0,0,0,0,0,5,1,
 	1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,

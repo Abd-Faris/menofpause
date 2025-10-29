@@ -11,7 +11,6 @@ int screen = 11;
 
 //declarations (we need this trust me frfr)
 void level_select(void);
-axis move = { 1,1,1,1 };
 
 void Level_master_Init(void) {}
 
@@ -22,10 +21,7 @@ void Level_master_Update(void) {
 }
 
 void Level_master_Exit(void) {}
-//returns pointer to a movement struct
-axis* fetchMove(void) {
-	return &move;
-}
+
 //resets movement pointer
 void resetMove(void) {
 	move.down = 1;
