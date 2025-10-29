@@ -22,13 +22,6 @@ void Level_master_Update(void) {
 
 void Level_master_Exit(void) {}
 
-//resets movement pointer
-void resetMove(void) {
-	move.down = 1;
-	move.up = 1;
-	move.left = 1;
-	move.right = 1;
-}
 //checks the current level and displays the corresponding screen
 void level_select(void) {
 	switch (screen) {
