@@ -47,7 +47,7 @@ void Level_Test_Update(void)
 	drawgate(&gatepos);
 	drawkey(&keypos);	
 	drawgend(&endpos);
-	player(&playerpos, map, mapX);
+	player(&playerpos, 100, map, mapX);
 
 	
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state

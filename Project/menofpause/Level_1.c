@@ -46,7 +46,7 @@ void Level_1_Update(void)
 	drawkey(&keypos);
 	drawgate(&gatepos);
 	drawgend(&endpos);
-	player(&playerpos, map1, map1X);
+	player(&playerpos, map1S, map1, map1X);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{

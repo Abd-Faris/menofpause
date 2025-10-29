@@ -45,7 +45,7 @@ void test_Update(void) {
 
 	//movement for player, function in controls.c
 	//movePlayerV(player_pos);
-	player(player_pos, maptest, 16);
+	player(player_pos, 100, maptest, 16);
 
 	//checks if player goes out of screen upwards
 	if (player_pos->y < 0) {

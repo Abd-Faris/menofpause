@@ -57,7 +57,7 @@ void test2_Update(void) {
 	//print cp
 	drawmap(mapx, &mapxX, &mapxY, &mapxS);
 	//movement for player, function in controls.c
-	player(&player_pos, mapx, &mapxX);
+	player(&player_pos, 100, mapx, &mapxX);
 	//checks if player goes out of screen upwards
 	if (&player_pos->y > 900) {
 		//move player to bottom of screen

@@ -1,33 +1,39 @@
 #include "cprocessing.h"
 #include "Levels.h"
+#include "Levels_Var.h"
 
-// use a CP_Vector thx
-void player(CP_Vector* player1, int map[], int mapX) {
+void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
+	//init tileS and playerS
+	float tileS = mapS;
+	float playerS = 70.0f * (tileS/100.0f);
+	//init corner bounds of player
+	int L_x, R_x, T_y, B_y;
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
 
+	//init num of corners intersect with 
+}
+
+// use a CP_Vector thx, mapS=100 for 16x9 grid
+void player(CP_Vector* player1, int mapS, int map[], int mapX) {
+	//init tileS and playerS
+	float tileS = mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+
+	//prints player
 	CP_Color blue = CP_Color_Create(0, 0, 255, 255);
-
 	CP_Settings_Fill(blue);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(player1->x, player1->y, 70.0f, 70.0f);
-
+	CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
-
-	int speed = 300;
-	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
-	mx = player1->x / 100;
-	my = player1->y / 100;
-	offset = 50;// offset is slightly more than half the palyer length
-	mx_oP = (player1->x + offset) / 100;
-	my_oP = (player1->y + offset) / 100;
-	mx_oN = (player1->x - offset) / 100;
-	my_oN = (player1->y - offset) / 100;
+	int speed = 300; //defines speed
 
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;
-
-	//fetch movement booleans
-	//axis* move = fetchMove();
 
 	//init dy and dx (velocity vectors)
 	int dx = 0, dy = 0;
@@ -41,10 +47,10 @@ void player(CP_Vector* player1, int map[], int mapX) {
 	player1->x += dx;
 
 	//calc current corner bounds
-	L_x = (player1->x - 35) / 100;
-	R_x = (player1->x + 35) / 100;
-	T_y = (player1->y - 35) / 100;
-	B_y = (player1->y + 35) / 100;
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
 
 	//resolve x axis collision using AABB
 
@@ -53,7 +59,7 @@ void player(CP_Vector* player1, int map[], int mapX) {
 	if (dx > 0 && ((map[T_y * mapX + R_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
-		player1->x = (R_x * 100) - 35 - 0.001f;
+		player1->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;
 		//reset dx
 		dx = 0;
 	}
@@ -61,7 +67,7 @@ void player(CP_Vector* player1, int map[], int mapX) {
 	//if wall is present on the left of TL || BL corners
 	if (dx < 0 && ((map[T_y * mapX + L_x] == 1) || (map[B_y * mapX + L_x] == 1))) {
 		//push player back to playable area
-		player1->x = ((L_x + 1) * 100) + 35 + 0.001f;
+		player1->x = ((L_x + 1) * tileS) + (playerS / 2.0) + 0.001f;
 		//resets dx
 		dx = 0;
 	}
@@ -69,11 +75,11 @@ void player(CP_Vector* player1, int map[], int mapX) {
 	//move y by dy
 	player1->y += dy;
 
-	//calc corner bounds again
-	L_x = (player1->x - 35) / 100;
-	R_x = (player1->x + 35) / 100;
-	T_y = (player1->y - 35) / 100;
-	B_y = (player1->y + 35) / 100;
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
 
 	//resolve y axis collision using AABB
 	//S MOVEMENT DOWN

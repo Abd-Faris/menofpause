@@ -46,7 +46,7 @@ void Level_2_Update(void)
 	drawgate(&gatepos);
 	drawgend(&endpos);
 	enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
-	player(&playerpos, map2, map2X);
+	player(&playerpos, map2S, map2, map2X);
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
 }
 

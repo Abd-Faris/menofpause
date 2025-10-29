@@ -53,7 +53,7 @@ void Level_3_Update(void)
 	drawgportal(&portalpos1);
 	drawgportal(&portalpos2);
 	enemyvert(&enemypos, 70.0f, map3, map3X, &dir3);
-	player(&playerpos, map3, map3X);
+	player(&playerpos, map3S, map3, map3X);
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
 }
 
