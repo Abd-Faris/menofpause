@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "newmainmenu.h"
+#include "Levels.h"
 
 CP_Font myFont;
 CP_Vector button1, button2, button3;
@@ -53,10 +54,13 @@ void Main_Menu_Update(void)
 	CP_Settings_NoFill();
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // exit
+			CP_Engine_SetNextGameState(Level_master_Init, Level_master_Update, Level_master_Exit);
+		}
 		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // exit
 			CP_Engine_Terminate(); // terminate program
 		}
-		else if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // new game menu
+		if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // new game menu
 			CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 		}
 	}

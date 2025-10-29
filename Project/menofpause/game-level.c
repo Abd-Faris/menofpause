@@ -11,6 +11,9 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	for (y = 0; y < *mapY; y++) {// check for row
 		for (x = 0; x < *mapX; x++) {//check for collum
 			switch (map[y * *mapX + x]) {
+			case 0:
+				CP_Settings_Fill(grey);
+				break;
 			case 1:
 				CP_Settings_Fill(white);
 				break;

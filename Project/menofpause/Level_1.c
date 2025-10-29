@@ -51,7 +51,6 @@ void Level_1_Update(void)
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
-		resetMove();
 	}
 }
 

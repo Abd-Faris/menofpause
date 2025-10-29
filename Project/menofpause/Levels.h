@@ -25,6 +25,11 @@ void drawgend(CP_Vector* end);
 void drawgportal(CP_Vector* portal); 
 void drawportalkey(CP_Vector* key);
 
+//Level_master.c
+void Level_master_Init(void);
+void Level_master_Update(void);
+void Level_master_Exit(void);
+
 //Level_Test.c
 void Level_Test_Init(void);
 void Level_Test_Update(void);
