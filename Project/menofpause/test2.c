@@ -12,7 +12,8 @@
 #include "debugmenu.h"
 #include "test_util.h"
 #include "control.h"
-
+#include "enemy.h"
+#include "Levels.h"
 //-----GLOBALS
 CP_Vector* player_pos;
 
@@ -31,22 +32,34 @@ struct checkpoint cp1 = {
 	.height =100
 };
 
+mapx[] = {
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
+	1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
+	1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
+	1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,
+	1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,
+	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+
+};
 void test2_Init(void) {
 	//fetch player pos CP_Vector from utils
 	//player_pos is a POINTER to CP_Vector
 	player_pos = fetch_pos();
+
 }
 void test2_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(0, 150, 0, 255)); //grey bg
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255)); CP_Graphics_DrawCircle(player_pos->x, player_pos->y, 100); //draws player
-
+ //draws player
+	int mapxX = 16, mapxY = 9, mapxS = 100;
 	//print cp
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255)); CP_Graphics_DrawRect(cp1.x, cp1.y, cp1.width, cp1.height); //draws cp
-
+	drawmap(mapx, &mapxX, &mapxY, &mapxS);
 	//movement for player, function in controls.c
-	movePlayerV(player_pos);
+	player(&player_pos, mapx, &mapxX);
 	//checks if player goes out of screen upwards
-	if (player_pos->y > 900) {
+	if (&player_pos->y > 900) {
 		//move player to bottom of screen
 		going_down();
 	}
