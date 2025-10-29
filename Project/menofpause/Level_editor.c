@@ -4,16 +4,22 @@
 #include "enemy.h"
 #include "Levels.h"
 #include "Levels_Var.h"
+#include <stdio.h>
+#include <stdlib.h>
 
-int playerVar[] = { 0,0,0 };
-int gateVar[] = { 0,0,0 };
-int keyVar[] = { 0,0,0 };
-int endVar[] = { 0,0,0 };
+int playerVar[] = { 0,-100,-100 };
+int gateVar[] = { 0,-100,-100 };
+int keyVar[] = { 0,-100,-100 };
+int endVar[] = { 0,-100,-100 };
 int numberstate;
+//int mapX = 32, mapY = 18, mapS = 50;
+//int map[576] = { 0 };
 int mapX = 16, mapY = 9, mapS = 100;
 int map[144] = { 0 };
+int size = 144;
 
-void mapedit(int map[],int playerVar[], int gateVar[], int keyVar[], int endVar[], int *mapX, int *mapS,int *num) {
+
+void mapedit(int map[],int playerVar[], int gateVar[], int keyVar[], int endVar[], int *mapX, int *mapY, int *mapS,int *num) {
 	int x = 0, y = 0;
 	x = (int)CP_Input_GetMouseX() / *mapS;
 	y = (int)CP_Input_GetMouseY() / *mapS;
@@ -47,40 +53,44 @@ void mapedit(int map[],int playerVar[], int gateVar[], int keyVar[], int endVar[
 	if (*num == 2) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
 			map[y * *mapX + x] = 2;
-			playerVar[0] += 1;
-			playerVar[1] = (x* *mapS) + *mapS / 2;
-			playerVar[2] = (y * *mapS) + *mapS / 2;
 		}
 	}
 	if (*num == 3) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
 			map[y * *mapX + x] = 3;
-			gateVar[0] += 1;
-			gateVar[1] = (x * *mapS) + *mapS / 2;
-			gateVar[2] = (y * *mapS) + *mapS / 2;
 		}
 	}
 	if (*num == 4) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
 			map[y * *mapX + x] = 4;
-			keyVar[0] += 1;
-			keyVar[1] = (x * *mapS) + *mapS / 2;
-			keyVar[2] = (y * *mapS) + *mapS / 2;
 		}
 	}
 	if (*num == 5) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
 			map[y * *mapX + x] = 5;
-			endVar[0] += 1;
-			endVar[1] = (x * *mapS) + *mapS / 2;
-			endVar[2] = (y * *mapS) + *mapS / 2;
 		}
 	}
 
-
-
-	
-	
+	for (int y = 0; y < *mapY; y++) {// check for row
+		for (int x = 0; x < *mapX; x++) {
+			if (map[y * *mapX + x] != 2) {
+				playerVar[1] = -100;
+				playerVar[2] = -100;
+			}
+			if (map[y * *mapX + x] != 3) {
+				gateVar[1] = -100;
+				gateVar[2] = -100;
+			}
+			if (map[y * *mapX + x] != 4) {
+				keyVar[1] = -100;
+				keyVar[2] = -100;
+			}
+			if (map[y * *mapX + x] != 5) {
+				endVar[1] = -100;
+				endVar[2] = -100;
+			}
+		}
+	}
 }
 
 void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
@@ -135,9 +145,8 @@ void Level_editor_Init(void) {
 
 void Level_editor_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
-	mapedit(map, playerVar,gateVar, keyVar,endVar, &mapX, &mapS, &numberstate);
+	mapedit(map, playerVar,gateVar, keyVar,endVar, &mapX, &mapY, &mapS, &numberstate);
 	drawmapstroke(map, &mapX, &mapY, &mapS);
-	
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
 }
 
