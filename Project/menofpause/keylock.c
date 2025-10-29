@@ -160,7 +160,7 @@ void Key_Update(void) {
                 }
             }
 
-            // --- For all OTHER checkpoints ---
+            // --- For all other  checkpoints ---
             else {
                 lastCheckpoint = i; // save last checkpoint only for normal ones
             }
