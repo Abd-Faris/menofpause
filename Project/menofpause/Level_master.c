@@ -5,12 +5,52 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 
-void Level_master_Init(void) {
+//------------GLOBAL VARS----------------
+//default level 1, screen 1
+int screen = 11;
 
-}
+//declarations (we need this trust me frfr)
+void level_select(void);
+axis move = { 1,1,1,1 };
+
+void Level_master_Init(void) {}
+
 void Level_master_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
+	//change level
+	level_select();
 }
-void Level_master_Exit(void) {
 
+void Level_master_Exit(void) {}
+//returns pointer to a movement struct
+axis* fetchMove(void) {
+	return &move;
+}
+//resets movement pointer
+void resetMove(void) {
+	move.down = 1;
+	move.up = 1;
+	move.left = 1;
+	move.right = 1;
+}
+//checks the current level and displays the corresponding screen
+void level_select(void) {
+	switch (screen) {
+	case 11: //level 1
+		CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
+	case 21: //level 2
+		CP_Engine_SetNextGameState(Level_2_Init, Level_2_Update, Level_2_Exit); break;
+	case 31: //level 3
+		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+	}
+}
+//triggers next level
+void next_level(void) {
+	screen = (screen / 10) + 11;
+	level_select();
+}
+//triggers next screen, if going prev screen, input negative number
+void next_screen(int num) {
+	screen += num;
+	level_select();
 }
