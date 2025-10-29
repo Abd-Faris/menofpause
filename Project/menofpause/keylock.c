@@ -13,6 +13,8 @@ struct checkpoint {
     float y;
     float w;
     float h;
+    float posx;
+    float posy;
 };
 
 // Use the correct struct type for each array
@@ -33,6 +35,15 @@ struct checkpoint k[keys] = {
 struct checkpoint e[enemies] = {
     {100.0f, 300.0f, 50.0f, 50.0f}
 };
+
+#define portals 4
+struct checkpoint p[portals] = {
+    {500.0f, 300.0f, 100.0f, 100.0f},
+    {500.0f, 500.0f, 100.0f, 100.0f},
+    {500.0f, 700.0f, 100.0f, 100.0f},
+    {100.0f, 800.0f, 100.0f, 100.0f}
+};
+
 
 // ------------------ Collision ------------------
 
@@ -59,14 +70,14 @@ int collision1(float playerx, float playery, float playerw, float playerh, struc
 // ------------------ Drawing ------------------
 
 void CPdrawrec(struct checkpoint cp) {
-    CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255)); // blue rectangle
+     // blue rectangle
     CP_Graphics_DrawRect(cp.x, cp.y, cp.w, cp.h);      
 }
 
 // ------------------ Globals ------------------
 
 float playerX, playerY, playerW, playerH;
-float playerStartX = 400.0f;
+float playerStartX = 50.0f;
 float playerStartY = 450.0f;
 float playerStartW = 100.0f;
 float playerStartH = 100.0f;
@@ -77,6 +88,9 @@ float keyoriX = 750.0f;
 float keyoriY = 350.0f;
 int keyCollected = 0;
 int keydisplaced = 0;
+int teleported = 0;
+float btwtele = 0;
+
 
 int gameDone = 0;
 int lastCheckpoint = -1; //stores which checkpoint was last reached
@@ -167,9 +181,9 @@ void Key_Update(void) {
         }
     }
 
-    
 
-    
+
+
 
     //Enemy collision resets to last checkpoint
     for (int i = 0; i < enemies; i++) {
@@ -188,11 +202,56 @@ void Key_Update(void) {
             }
         }
     }
+    if (btwtele > 0) {
+        btwtele -= CP_System_GetDt();
+    }
+
+   
+
+        // Teleport player if touching a portal and not on cooldown
+    for (int i = 0; i < portals; i++) {
+        if (!teleported && btwtele <= 0 && collision1(playerX, playerY, playerW, playerH, p[i])) {
+            if (i % 2 == 0 && i + 1 < portals) {
+                // even → teleport to next
+                playerX = p[i + 1].x;
+                playerY = p[i + 1].y;
+            }
+            else if (i % 2 == 1) {
+                // odd → teleport to previous
+                playerX = p[i - 1].x;
+                playerY = p[i - 1].y;
+            }
+
+            teleported = 1;
+            btwtele = 5.0f;
+            break; // prevent multiple teleports
+        }
+    }
+
+    // Reset teleport once player leaves all portals
+    int inPortal = 0;
+    for (int i = 0; i < portals; i++) {
+        if (collision1(playerX, playerY, playerW, playerH, p[i])) {
+            inPortal = 1;
+            break;
+        }
+    }
+    if (!inPortal) teleported = 0;
 
     // ------------------ DRAWING ------------------
 
     // Checkpoints
-    for (int i = 0; i < numcp; i++) CPdrawrec(c[i]);
+    for (int i = 0; i < numcp; i++) {
+        CP_Settings_Fill(CP_Color_Create(0, 0, 200, 255));
+        CPdrawrec(c[i]);
+    }
+
+
+    // Portals
+    for (int i = 0; i < portals; i++) {
+        CP_Settings_Fill(CP_Color_Create(0, 100, 100, 255));
+        CPdrawrec(p[i]);
+    }
 
     // Enemies
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255)); // red
@@ -213,6 +272,8 @@ void Key_Update(void) {
     CP_Settings_Fill(CP_Color_Create(0, 200, 200, 255)); // cyan
     CP_Graphics_DrawRect(playerX, playerY, playerW, playerH);
 }
+
+
 
 
 void Key_Exit(void) {}
