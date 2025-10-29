@@ -20,14 +20,8 @@ void drawportalkey(CP_Vector* key);
 void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
-typedef struct {
-	int right;
-	int left;
-	int down;
-	int up;
-} axis;
-axis* fetchMove(void);
-void resetMove(void);
+void next_level(void);
+void next_screen(void);
 
 //Level_Test.c
 void Level_Test_Init(void);

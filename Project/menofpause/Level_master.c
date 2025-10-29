@@ -35,7 +35,7 @@ void level_select(void) {
 }
 //triggers next level
 void next_level(void) {
-	screen = (screen / 10) + 11;
+	screen = ((screen / 10)*10) + 11;
 	level_select();
 }
 //triggers next screen, if going prev screen, input negative number

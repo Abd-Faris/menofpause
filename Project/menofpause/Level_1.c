@@ -2,7 +2,7 @@
 
 #include "cprocessing.h"
 #include "utils.h"
-#include "control.h" //player()
+#include "control.h" //player(), levelNext()
 #include "enemy.h"
 #include "Levels.h" //drawmap(), drawkey(), drawgate(), drawgend()
 #include "newmainmenu.h"
@@ -47,6 +47,7 @@ void Level_1_Update(void)
 	drawgate(&gatepos);
 	drawgend(&endpos);
 	player(&playerpos, map1S, map1, map1X);
+	levelNext(&playerpos, map1S, map1, map1X);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{
