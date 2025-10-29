@@ -2,15 +2,6 @@
 void Level_Menu_Init(void);
 void Level_Menu_Update(void);
 void Level_Menu_Exit(void);
-typedef struct {
-	int right;
-	int left;
-	int down;
-	int up;
-} axis;
-axis *fetchMove(void);
-void resetMove(void);
-
 
 //Level_editor.c
 void Level_editor_Init(void);
@@ -29,6 +20,14 @@ void drawportalkey(CP_Vector* key);
 void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
+typedef struct {
+	int right;
+	int left;
+	int down;
+	int up;
+} axis;
+axis* fetchMove(void);
+void resetMove(void);
 
 //Level_Test.c
 void Level_Test_Init(void);
