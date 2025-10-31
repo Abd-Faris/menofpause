@@ -22,7 +22,6 @@ void Level_Menu_Init(void)
 	button3 = CP_Vector_Set(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.5); // vector of button 2
 	button4 = CP_Vector_Set(CP_System_GetWindowWidth() * 0.25f, CP_System_GetWindowHeight() * 0.75); // vector of button 2
 	button5 = CP_Vector_Set(CP_System_GetWindowWidth() * 0.75f, CP_System_GetWindowHeight() * 0.75); // vector of button 2
-	button6 = CP_Vector_Set(CP_System_GetWindowWidth() * 0.5f, CP_System_GetWindowHeight() * 0.75); // vector of button 2
 }
 
 void Level_Menu_Update(void)
@@ -72,14 +71,6 @@ void Level_Menu_Update(void)
 	CP_Settings_NoFill();
 
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(button6.x, button6.y, 300, 180); // draws button 1 rectangle
-	CP_Settings_NoFill();
-
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("start game", button6.x, button6.y); // write "Play"
-	CP_Settings_NoFill();
-
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
 			CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); // go to game state
@@ -98,9 +89,6 @@ void Level_Menu_Update(void)
 		}
 
 		if (IsAreaClicked(button5.x, button5.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
-			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
-		}
-		if (IsAreaClicked(button6.x, button6.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
 			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 		}
 	}
