@@ -151,3 +151,4 @@ void triggerMenu(void) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // loads newmainmenu.c
 	}
 }
+
