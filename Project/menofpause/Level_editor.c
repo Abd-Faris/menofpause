@@ -16,7 +16,6 @@ int numberstate;
 //int map[576] = { 0 };
 int mapX = 16, mapY = 9, mapS = 100;
 int map[144] = { 0 };
-int size = 144;
 
 
 void mapedit(int map[],int playerVar[], int gateVar[], int keyVar[], int endVar[], int *mapX, int *mapY, int *mapS,int *num) {
@@ -42,31 +41,63 @@ void mapedit(int map[],int playerVar[], int gateVar[], int keyVar[], int endVar[
 
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_RIGHT) || CP_Input_MouseDragged(MOUSE_BUTTON_RIGHT)) {
+		if (map[y * *mapX + x] == 5) {
+			endVar[0] = 0;
+		}
+		if (map[y * *mapX + x] == 2) {
+			playerVar[0] = 0;
+		}
 		map[y * *mapX + x] = 0;
 	}
 
 	if (*num == 1) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+			if (map[y * *mapX + x] == 5) {
+				endVar[0] = 0;
+			}
+			if (map[y * *mapX + x] == 2) {
+				playerVar[0] = 0;
+			}
 			map[y * *mapX + x] = 1;
 		}
 	}
 	if (*num == 2) {
-		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+		if ((playerVar[0] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+			if (map[y * *mapX + x] == 5) {
+				endVar[0] = 0;
+			}
+			playerVar[0] += 1;
 			map[y * *mapX + x] = 2;
 		}
 	}
 	if (*num == 3) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+			if (map[y * *mapX + x] == 5) {
+				endVar[0] = 0;
+			}
+			if (map[y * *mapX + x] == 2) {
+				playerVar[0] = 0;
+			}
 			map[y * *mapX + x] = 3;
 		}
 	}
 	if (*num == 4) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+			if (map[y * *mapX + x] == 5) {
+				endVar[0] = 0;
+			}
+			if (map[y * *mapX + x] == 2) {
+				playerVar[0] = 0;
+			}
 			map[y * *mapX + x] = 4;
 		}
 	}
 	if (*num == 5) {
-		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+		if ((endVar[0] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+			if (map[y * *mapX + x] == 2) {
+				playerVar[0] = 0;
+			}
+			endVar[0] += 1;
 			map[y * *mapX + x] = 5;
 		}
 	}
@@ -147,6 +178,11 @@ void Level_editor_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
 	mapedit(map, playerVar,gateVar, keyVar,endVar, &mapX, &mapY, &mapS, &numberstate);
 	drawmapstroke(map, &mapX, &mapY, &mapS);
+	FILE* mapfile = fopen("map.txt", "w");
+	if (CP_Input_KeyDown(KEY_S)) {
+		fwrite(map,sizeof(int),144,map);
+		fclose(mapfile);
+	}
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
 }
 
