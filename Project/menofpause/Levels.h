@@ -10,11 +10,11 @@ void Level_editor_Exit(void);
 
 //game-level.c
 void drawmap(int map[], int* mapX, int* mapY, int* mapS);
-void drawkey(CP_Vector* key);
-void drawgate(CP_Vector* gate); 
-void drawgend(CP_Vector* end); 
-void drawgportal(CP_Vector* portal); 
-void drawportalkey(CP_Vector* key);
+void drawkey(CP_Vector* key, int* mapS);
+void drawgate(CP_Vector* gate, int* mapS); 
+void drawgend(CP_Vector* end, int* mapS); 
+void drawgportal(CP_Vector* portal, int* mapS); 
+void drawportalkey(CP_Vector* key, int* mapS);
 
 //Level_master.c
 void Level_master_Init(void);

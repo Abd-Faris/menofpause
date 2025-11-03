@@ -46,12 +46,12 @@ void Level_3_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map3, &map3X, &map3Y, &map3S);
-	drawkey(&keypos);
-	drawgate(&gatepos);
-	drawgend(&endpos);
-	drawportalkey(&portalkey);
-	drawgportal(&portalpos1);
-	drawgportal(&portalpos2);
+	drawkey(&keypos, &map3S);
+	drawgate(&gatepos, &map3S);
+	drawgend(&endpos, &map3S);
+	drawportalkey(&portalkey, &map3S);
+	drawgportal(&portalpos1, &map3S);
+	drawgportal(&portalpos2, &map3S);
 	enemyvert(&enemypos, 70.0f, map3, map3X, &dir3);
 	player(&playerpos, map3S, map3, map3X);
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state

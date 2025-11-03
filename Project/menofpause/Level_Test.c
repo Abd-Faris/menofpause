@@ -6,6 +6,8 @@
 #include "Levels_Var.h"
 
 CP_Vector playerpos, keypos, gatepos, endpos;
+
+maptestsize = 100;
 void Level_Test_Init(void)
 {
 	for (int y = 0; y < mapY; y++) {// check for row
@@ -44,9 +46,9 @@ void Level_Test_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map, &mapX, &mapY, &mapS);
-	drawgate(&gatepos);
-	drawkey(&keypos);	
-	drawgend(&endpos);
+	drawgate(&gatepos, &maptestsize);
+	drawkey(&keypos, &maptestsize);
+	drawgend(&endpos, &maptestsize);
 	player(&playerpos, 100, map, mapX);
 
 	

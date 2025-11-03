@@ -18,7 +18,10 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			
 			xo = (x * *mapS);
 			yo = (y * *mapS);
-
+			/*
+			0 - playable area
+			1 - wall
+			*/
 			switch (map[y * *mapX + x]) {
 			case 0:
 				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
@@ -39,54 +42,59 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 
 }
 
-void drawkey(CP_Vector* key) {
+void drawkey(CP_Vector* key, int* mapS) {
 
+	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(keypng, key->x, key->y, 75.0f, 75.0f, 255);
+	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
 	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
 	//CP_Settings_Fill(yellow);
 	//CP_Settings_RectMode(CP_POSITION_CENTER);
 	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
 }
 
-void drawgate(CP_Vector* gate) {
+void drawgate(CP_Vector* gate, int* mapS) {
 
+	float szX = 140.0f * (*mapS / 100.0f), szY = 140.0f * (*mapS / 100.0f);
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(lock, gate->x, gate->y, 140.0f, 130.0f, 255);
+	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
 	//CP_Color red = CP_Color_Create(255, 0, 0, 255);
 	//CP_Settings_Fill(red);
 	//CP_Settings_RectMode(CP_POSITION_CENTER);
 	//CP_Graphics_DrawRect(gate->x, gate->y, 25.0f, 100.0f);
 }
 
-void drawgend(CP_Vector* end) {
+void drawgend(CP_Vector* end, int* mapS) {
 
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(endpoint, end->x, end->y, 100.0f, 100.0f, 255);
+	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 	//CP_Color green = CP_Color_Create(0, 255, 0, 255);
 	//CP_Settings_Fill(green);
 	//CP_Settings_RectMode(CP_POSITION_CENTER);
 	//CP_Graphics_DrawRect(end->x, end->y, 100.0f, 100.0f);
 }
 
-void drawgportal (CP_Vector* portal) {
+void drawgportal (CP_Vector* portal, int* mapS) {
 
+	float szX = 150.0f * (*mapS / 100.0f), szY = 150.0f * (*mapS / 100.0f);
 	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(portalpng, portal->x, portal->y, 150.0f, 150.0f, 255);
+	CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255);
 	//CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 	//CP_Settings_Fill(turquoise);
 	//CP_Settings_RectMode(CP_POSITION_CENTER);
 	//CP_Graphics_DrawRect(portal->x, portal->y, 100.0f, 100.0f);
 }
 
-void drawportalkey(CP_Vector* key) {
+void drawportalkey(CP_Vector* key, int* mapS) {
+	float szX = 50.0f * (*mapS / 100.0f), szY = 50.0f * (*mapS / 100.0f);
 	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 
 	CP_Settings_Fill(turquoise);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
+	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
 }
