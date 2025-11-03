@@ -2,6 +2,31 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 
+//detects player collision with gate and deletes it if player has a key
+void key_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
+
+	//if (!hasKey()) return 0;
+
+	//init tileS and playerS
+	float tileS = mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+	//init corner bounds of player
+	int L_x, R_x, T_y, B_y;
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+
+	//if any corner collides with key, convert to playable area
+	//NOT WORKING: skips if statement despite being true
+	if (map[T_y * mapX + R_x] == 4) map[T_y * mapX + R_x] == 6;
+	if (map[T_y * mapX + L_x] == 4) map[T_y * mapX + L_x] == 6;
+	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] == 6;
+	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] == 6;
+}
+
+//detects player collision with end point and triggers next level
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//init tileS and playerS
 	float tileS = mapS;

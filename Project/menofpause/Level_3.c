@@ -15,10 +15,10 @@ int map3[] =
 	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
 	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
 	1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,1,
-	1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,1,0,0,0,0,0,0,3,0,0,5,1,
 	1,0,0,0,1,0,0,0,0,0,0,1,1,1,1,1,
 	1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,
-	1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,1,0,1,0,0,0,0,0,0,0,0,4,0,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 
 };
@@ -46,9 +46,10 @@ void Level_3_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map3, &map3X, &map3Y, &map3S);
-	drawkey(&keypos, &map3S);
-	drawgate(&gatepos, &map3S);
-	drawgend(&endpos, &map3S);
+	
+	//drawkey(&keypos, &map3S);
+	//drawgate(&gatepos, &map3S);
+	//drawgend(&endpos, &map3S);
 	drawportalkey(&portalkey, &map3S);
 	drawgportal(&portalpos1, &map3S);
 	drawgportal(&portalpos2, &map3S);

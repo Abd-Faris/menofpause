@@ -21,7 +21,7 @@ void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
 void next_level(void);
-void next_screen(void);
+void next_screen(int num);
 
 //Level_Test.c
 void Level_Test_Init(void);

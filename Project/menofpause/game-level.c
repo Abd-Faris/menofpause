@@ -6,34 +6,60 @@ CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng;
 
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
+	float szX, szY;
 	
 	levelwall = CP_Image_Load("Assets/graphics/wall.png");
 	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
-	
+	lock = CP_Image_Load("Assets/graphics/lock.png");
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+
+
 
 	for (y = 0; y < *mapY; y++) {// check for row
 		for (x = 0; x < *mapX; x++) {//check for collum
 
 			CP_Settings_ImageMode(CP_POSITION_CENTER);
+			CP_Settings_NoStroke();
 			
 			xo = (x * *mapS);
 			yo = (y * *mapS);
 			/*
 			0 - playable area
 			1 - wall
+			2 - player
+			3 - gate (stays open on death)
+			4 - key (respawns on death)
+			5 - end
+			6 - noKey (triggers if player collides with key)
+			7 - checkpoint
 			*/
+			//default background
+			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 			switch (map[y * *mapX + x]) {
-			case 0:
-				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+			case 0: //playable area
+			//case 6: //key collected
 				break;
-			case 1:
+			case 1: //wall
 				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 				break;
-			default:
+			case 3: //lock over playable area
+				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+				CP_Image_Draw(lock, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				break;
+			case 4: //key
+				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+				CP_Image_Draw(keypng, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				break;
+			case 5: //endpoint
+				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				break;
+			case 6: //key collected
+				break;
+			default://defaults to playable area
 				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 				break;
-
-				CP_Settings_NoStroke();
 			}
 			
 		}
@@ -56,7 +82,7 @@ void drawkey(CP_Vector* key, int* mapS) {
 
 void drawgate(CP_Vector* gate, int* mapS) {
 
-	float szX = 140.0f * (*mapS / 100.0f), szY = 140.0f * (*mapS / 100.0f);
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);

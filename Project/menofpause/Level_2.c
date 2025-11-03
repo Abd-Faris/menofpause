@@ -14,9 +14,9 @@ int map2[] =
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,
 	1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,3,0,5,1,
 	1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -42,9 +42,10 @@ void Level_2_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map2, &map2X, &map2Y, &map2S);
-	drawkey(&keypos, &map2S);
-	drawgate(&gatepos, &map2S);
-	drawgend(&endpos, &map2S);
+	
+	//drawkey(&keypos, &map2S);
+	//drawgate(&gatepos, &map2S);
+	//drawgend(&endpos, &map2S);
 	enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	player(&playerpos, map2S, map2, map2X);
 	levelNext(&playerpos, map2S, map2, map2X);

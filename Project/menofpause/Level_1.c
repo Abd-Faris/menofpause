@@ -14,8 +14,8 @@ int map1[] =
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
-	1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
-	1,0,0,1,0,1,0,0,0,0,0,0,0,0,5,1,
+	1,1,0,1,0,1,0,0,4,0,0,0,0,1,1,1,
+	1,0,0,1,0,1,0,0,0,0,0,0,0,3,5,1,
 	1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -43,10 +43,12 @@ void Level_1_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map1, &map1X, &map1Y, &map1S);
-	drawkey(&keypos, &map1S);
-	drawgate(&gatepos, &map1S);
-	drawgend(&endpos, &map1S);
+
+	//drawkey(&keypos, &map1S);
+	//drawgate(&gatepos, &map1S);
+	//drawgend(&endpos, &map1S);
 	player(&playerpos, map1S, map1, map1X);
+	key_collide(&playerpos, map1S, map1, map1X);
 	levelNext(&playerpos, map1S, map1, map1X);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
