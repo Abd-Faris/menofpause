@@ -43,7 +43,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
-	int speed = 300; //defines speed
+	int speed = 300 * (tileS / 100.0f); //defines speed with respect to map scale
 
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;
