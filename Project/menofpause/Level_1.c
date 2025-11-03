@@ -43,9 +43,9 @@ void Level_1_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	drawmap(map1, &map1X, &map1Y, &map1S);
-	drawkey(&keypos);
-	drawgate(&gatepos);
-	drawgend(&endpos);
+	drawkey(&keypos, &map1S);
+	drawgate(&gatepos, &map1S);
+	drawgend(&endpos, &map1S);
 	player(&playerpos, map1S, map1, map1X);
 	levelNext(&playerpos, map1S, map1, map1X);
 	// Return to debug menu if Q is pressed
