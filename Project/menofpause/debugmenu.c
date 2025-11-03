@@ -4,6 +4,7 @@
 #include "newmainmenu.h"
 #include "keylock.h"
 #include "test_util.h"
+#include "credits.h"
 
 CP_Font myFont;
 CP_Vector button3, buttonA, buttonB, buttonC, buttonD, buttonE, buttonF, buttonG, buttonH, buttonI, buttonJ, buttonK, buttonL, buttonM, buttonN, buttonO;
@@ -57,7 +58,7 @@ void debug_Menu_Update(void)
 	//-------------PRINTS ALL BUTTONS--------------------
 	print_Button(buttonA.x, buttonA.y, 400, 100, "Keylock");
 	print_Button(buttonB.x, buttonB.y, 400, 100, "Flip Screen");
-	print_Button(buttonC.x, buttonC.y, 400, 100, "placeholder");
+	print_Button(buttonC.x, buttonC.y, 400, 100, "credits");
 	print_Button(buttonD.x, buttonD.y, 400, 100, "placeholder");
 	print_Button(buttonE.x, buttonE.y, 400, 100, "placeholder");
 	print_Button(buttonF.x, buttonF.y, 400, 100, "placeholder");
@@ -109,7 +110,7 @@ void triggerMenu(void) {
 		CP_Engine_SetNextGameState(test_util_Init, test_util_Update, test_util_Exit); // loads Flip Screen
 	}
 	else if (IsAreaClicked(buttonC.x, buttonC.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
+		CP_Engine_SetNextGameState(credits_Init, credits_Update, credits_Exit); // loads <insert name here>
 	}
 	else if (IsAreaClicked(buttonD.x, buttonD.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
