@@ -2,19 +2,29 @@
 
 CP_Font pixel;
 CP_Image digipen;
-CP_Vector digilogo, text1;
-
+CP_Vector digilogo; 
 static float totalElapsedTime;
-#define amountofcred 2
+#define amountofcred 6
+
+struct textpos {
+	float x;
+	float y;
+};
+
+struct textpos text[amountofcred] = {
+	{800, 300},
+	{800, 400},
+	{800, 500},
+	{800, 600},
+	{800, 700},
+	{800, 800}
+};
 
 void credits_Init(void) {
 	pixel = CP_Font_Load("Assets/BoldPixels.ttf");
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");
-	digilogo = CP_Vector_Set(450, 100);
-	text1 = CP_Vector_Set(800, 500);
-	
-	static float totalElapsedTime = 0;
-	
+	digilogo = CP_Vector_Set(450, 50);
+	totalElapsedTime = 0;
 }
 
 void credits_Update(void) {
@@ -23,12 +33,19 @@ void credits_Update(void) {
 	totalElapsedTime += currentElapsedTime;
 	if ((totalElapsedTime) >= 3) {
 		digilogo.y -= 200 * CP_System_GetDt();
-		text1.y -= 200 * CP_System_GetDt();
+		for (int i = 0; i < amountofcred; i++) {
+			text[i].y -= 200 * currentElapsedTime;
+		}
 	}
 	CP_Image_Draw(digipen, digilogo.x, digilogo.y, 700, 200, 255);
 	CP_Font_Set(pixel);
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Men of Pause Productions", text1.x, text1.y); // write 
+	CP_Font_DrawText("Men of Pause Production", text[0].x, text[0].y); // write 
+	CP_Font_DrawText("we are trolling", text[1].x, text[1].y);
+	CP_Font_DrawText("Name Placeholder", text[2].x, text[2].y);
+	CP_Font_DrawText("Name Placeholder", text[3].x, text[3].y);
+	CP_Font_DrawText("Name Placeholder", text[4].x, text[4].y);
+	CP_Font_DrawText("Name Placeholder", text[5].x, text[5].y);
 	CP_Settings_NoFill();
 }
 void credits_Exit(void) {
