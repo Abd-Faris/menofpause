@@ -48,6 +48,9 @@ void Level_2_Update(void)
 	//drawgend(&endpos, &map2S);
 	enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	player(&playerpos, map2S, map2, map2X);
+	if (collisionenemy(&playerpos, 100, &enemypos) == 1) {
+		playerpos = CP_Vector_Set(150, 450);
+	};
 	levelNext(&playerpos, map2S, map2, map2X);
 	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
 }
