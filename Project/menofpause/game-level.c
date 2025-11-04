@@ -2,7 +2,7 @@
 #include "utils.h"
 #include "Levels.h"
 
-CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng;
+CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
 
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
@@ -106,10 +106,24 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 void drawgportal (CP_Vector* portal, int* mapS) {
 
+
 	float szX = 150.0f * (*mapS / 100.0f), szY = 150.0f * (*mapS / 100.0f);
 	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
+	portalpng2 = CP_Image_Load("Assets/graphics/portal_2.png");
+
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255);
+
+	static float totalelapsed = 0.0f;
+	float dt = CP_System_GetDt();
+	totalelapsed += dt;
+
+	switch ((int)totalelapsed % 4) {
+		case 0: CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255); break;
+		case 1: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
+		case 2: CP_Image_Draw(portalpng, portal->x, portal->y, 130, 130, 255); break;
+		case 3: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
+	}
+	
 	//CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 	//CP_Settings_Fill(turquoise);
 	//CP_Settings_RectMode(CP_POSITION_CENTER);

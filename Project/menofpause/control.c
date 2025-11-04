@@ -2,6 +2,8 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 
+CP_Image playeridle, playerup, playerdown, playerleft, playerright;
+
 //detects player collision with gate and deletes it if player has a key
 void key_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
 
@@ -62,10 +64,46 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	float playerS = 70.0f * (tileS / 100.0f);
 
 	//prints player
-	CP_Color blue = CP_Color_Create(0, 0, 255, 255);
-	CP_Settings_Fill(blue);
-	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
+	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
+	playerright = CP_Image_Load("Assets/graphics/player right.png");
+	playerleft = CP_Image_Load("Assets/graphics/player left.png");
+	playerdown = CP_Image_Load("Assets/graphics/player down.png");
+	playerup = CP_Image_Load("Assets/graphics/player up.png");
+
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(playeridle, player1->x, player1->y, playerS, playerS, 255);
+
+
+	//player movement
+	int playerpng = 0;
+
+	if (CP_Input_KeyDown(KEY_D)) {
+		playerpng = 1;
+	}
+	else if (CP_Input_KeyDown(KEY_A)) {
+		playerpng = 2;
+	}
+	else if (CP_Input_KeyDown(KEY_S)) {
+		playerpng = 3;
+	}
+	else if (CP_Input_KeyDown(KEY_W)) {
+		playerpng = 4;
+	}
+	else { playerpng = 0; }
+
+	switch (playerpng) {
+		case 0: CP_Image_Draw(playeridle, player1->x, player1->y, playerS, playerS, 255); break;
+		case 1: CP_Image_Draw(playerright, player1->x, player1->y, playerS, playerS, 255); break;
+		case 2: CP_Image_Draw(playerleft, player1->x, player1->y, playerS, playerS, 255); break;
+		case 3: CP_Image_Draw(playerdown, player1->x, player1->y, playerS, playerS, 255); break;
+		case 4: CP_Image_Draw(playerup, player1->x, player1->y, playerS, playerS, 255); break;
+	}
+
+
+	//CP_Color blue = CP_Color_Create(0, 0, 255, 255);
+	//CP_Settings_Fill(blue);
+	//CP_Settings_RectMode(CP_POSITION_CENTER);
+	//CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
 	int speed = 300 * (tileS / 100.0f); //defines speed with respect to map scale
