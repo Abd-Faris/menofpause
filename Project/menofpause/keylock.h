@@ -1,6 +1,6 @@
 #pragma once
-int collision(float playerx, float playery, float radiusplayer,
-    float rectX, float rectY, float rectW, float rectH);
+int collision1(float playerx, float playery, float playerw, float playerh, struct checkpoint cp);
+
 void Key_Init(void);
 
 void Key_Update(void);

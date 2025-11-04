@@ -1,16 +1,22 @@
 #include "cprocessing.h"
+#include "control.h"
 
 CP_Vector;
 
 
-void enemyvert(CP_Vector *enemy, float size, int map[], int mapX, int *dir) {
+void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 
 	CP_Color red = CP_Color_Create(255, 0, 0, 255);
+
+
+	float tileS = size;
+	float playerS = 70.0f * (tileS / 100.0f);
 
 	CP_Settings_Fill(red);
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Graphics_DrawRect(enemy->x, enemy->y, size, size);
 
+	float dt = CP_System_GetDt(); // finds deltatime
 
 	int speed = 300;
 	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
@@ -48,7 +54,6 @@ int collisionenemy(CP_Vector * player, float size, CP_Vector * enemy) {
 	float cpright = enemy->x + size / 2;
 	float cptop = enemy->y - size / 2;
 	float cpbottom = enemy->y + size / 2;
-
 
 	if (leftplay > cpright || rightplay < cpleft || topplay > cpbottom || bottomplay < cptop) {
 		return 0;
