@@ -63,20 +63,16 @@ void Level_1_Update(void)
 	}
 	// Lock
 	if (playerKeys1) drawkeyabove(&playerpos, &map1S);
-
-
-
-
-
-	//drawgate(&gatepos, &map1S);
-	//drawgend(&endpos, &map1S);
+	//Player
 	playerGame(&playerpos, map1S, map1, map1X, &playerKeys1);
+	//Checkpoint
 	levelNext(&playerpos, map1S, map1, map1X);
+
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{
 		reset_game();
-		player_death(level1K, KEYS);
+		player_death(level1K, KEYS, &playerKeys1);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 	}
 }

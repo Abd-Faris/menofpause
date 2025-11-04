@@ -60,6 +60,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 
 }
 
+//DUE FOR REMOVAL
 void drawkey(CP_Vector* key, int* mapS) {
 
 	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
@@ -186,7 +187,7 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 	//booleans to check for intersection in separate coords
 	int intersectx, intersecty;
 	intersectx = (bleft < aleft && aleft < bright) || (bleft < aright && aright < bright);
-	intersecty = (bup < aup && aup < bdown) || (bup > adown && adown < adown);
+	intersecty = (bup < aup && aup < bdown) || (bup < adown && adown < bdown);
 
 	if (intersectx && intersecty) return 1;
 	return 0;

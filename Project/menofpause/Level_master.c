@@ -51,10 +51,12 @@ void reset_game(void) {
 	level_select();
 }
 
-void player_death(struct Position keys[], int keysize) {
+void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	//respawn all keys
 	for (int i = 0; i < keysize; i++) {
 		keys[i].print = 1;
 	}
+	//remove keys from
+	*playerkeys = 0;
 	//respawn player
 }

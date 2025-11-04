@@ -5,6 +5,7 @@
 #include "control.h"
 #include "enemy.h"
 #include "Levels.h"
+#include "newmainmenu.h"
 
 int dir3 = 0;
 CP_Vector playerpos, enemypos, keypos, gatepos, endpos, portalkey, portalpos1, portalpos2;
@@ -55,7 +56,11 @@ void Level_3_Update(void)
 	drawgportal(&portalpos2, &map3S);
 	enemyvert(&enemypos, 70.0f, map3, map3X, &dir3);
 	player(&playerpos, map3S, map3, map3X);
-	if (CP_Input_KeyDown(KEY_Q)) CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);; // go to game state
+	if (CP_Input_KeyDown(KEY_Q))
+	{
+		reset_game();
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
+	}
 }
 
 void Level_3_Exit(void)
