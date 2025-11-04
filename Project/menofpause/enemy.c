@@ -1,5 +1,7 @@
 #include "cprocessing.h"
 #include "control.h"
+#include <math.h>
+#include <stdio.h>
 
 CP_Vector;
 
@@ -45,7 +47,8 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 }
 
 int collisionenemy(CP_Vector * player, float size, CP_Vector * enemy) {
-	float leftplay = player->x - 70 / 2;
+	
+	/*float leftplay = player->x - 70 / 2;
 	float rightplay = player->x + 70 / 2;
 	float topplay = player->y - 70 / 2;
 	float bottomplay = player->y + 70 / 2;
@@ -55,12 +58,26 @@ int collisionenemy(CP_Vector * player, float size, CP_Vector * enemy) {
 	float cptop = enemy->y - size / 2;
 	float cpbottom = enemy->y + size / 2;
 
+
+
 	if (leftplay > cpright || rightplay < cpleft || topplay > cpbottom || bottomplay < cptop) {
 		return 0;
 	}
 	else {
 		return 1;
+	}*/
+	float halfA = 70 / 2.0;
+	float halfB = 70 / 2.0;
+
+	// Check overlap along x and y axes
+	if (fabs(player->x - enemy->x) <= (halfA + halfB) &&
+		fabs(player->y - enemy->y) <= (halfA + halfB)) {
+		return 1; // Collision detected
 	}
+	else {
+		return 0; // No collision
+	}
+
 }
 
 typedef struct enemy {
