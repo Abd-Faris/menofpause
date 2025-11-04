@@ -7,7 +7,7 @@
 
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
-int screen = 11;
+int screen = 1;
 
 //declarations (we need this trust me frfr)
 void level_select(void);
@@ -25,6 +25,8 @@ void Level_master_Exit(void) {}
 //checks the current level and displays the corresponding screen
 void level_select(void) {
 	switch (screen) {
+	case 1: //level screen
+		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); break;
 	case 11: //level 1
 		CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
 	case 21: //level 2

@@ -73,7 +73,7 @@ void Level_Menu_Update(void)
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
-			CP_Engine_SetNextGameState(Level_master_Init, Level_master_Update, Level_master_Exit); // go to game state
+			next_level(); // go to game state
 		}
 
 		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
