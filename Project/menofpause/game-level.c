@@ -4,6 +4,8 @@
 
 CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
 
+int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
+
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
@@ -28,17 +30,13 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			0 - playable area
 			1 - wall
 			2 - player
-			3 - gate (stays open on death)
-			4 - key (respawns on death)
+			3 - lock (stays open on death)
 			5 - end
-			6 - noKey (triggers if player collides with key)
-			7 - checkpoint
 			*/
 			//default background
 			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 			switch (map[y * *mapX + x]) {
 			case 0: //playable area
-			//case 6: //key collected
 				break;
 			case 1: //wall
 				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
@@ -47,15 +45,9 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(lock, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				break;
-			case 4: //key
-				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(keypng, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
-				break;
 			case 5: //endpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
-				break;
-			case 6: //key collected
 				break;
 			default://defaults to playable area
 				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
@@ -71,6 +63,44 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 void drawkey(CP_Vector* key, int* mapS) {
 
 	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
+	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
+	//CP_Settings_Fill(yellow);
+	//CP_Settings_RectMode(CP_POSITION_CENTER);
+	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
+}
+
+void drawkeyabove(CP_Vector* key, int* mapS) {
+
+	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
+	float posK = 80.0f * (*mapS / 100.0f);
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(keypng, key->x, (key->y) - posK, szX, szY, 255);
+	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
+	//CP_Settings_Fill(yellow);
+	//CP_Settings_RectMode(CP_POSITION_CENTER);
+	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
+}
+
+void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys) {
+
+	//if boolean false, do not print
+	if (!(key->print)) return;
+
+	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
+	float tileS = *mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+	//check if player intersect key
+	if (collide(player->x, player->y, playerS, playerS, key->x, key->y, szX, szY)) {
+		key->print = 0;
+		(*playerKeys)++;
+	}
+
+	
+
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
@@ -138,3 +168,27 @@ void drawportalkey(CP_Vector* key, int* mapS) {
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
 }
+
+int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
+	//determine left right up down limit for A
+	int aleft, aright, aup, adown;
+	aleft  = ax - (asizex / 2.0f);
+	aright = ax + (asizex / 2.0f);
+	aup    = ay - (asizex / 2.0f);
+	adown  = ay + (asizex / 2.0f);
+	//determine left right up down limit for B
+	int bleft, bright, bup, bdown;
+	bleft  = bx - (bsizex / 2.0f);
+	bright = bx + (bsizex / 2.0f);
+	bup    = by - (bsizex / 2.0f);
+	bdown  = by + (bsizex / 2.0f);
+
+	//booleans to check for intersection in separate coords
+	int intersectx, intersecty;
+	intersectx = (bleft < aleft && aleft < bright) || (bleft < aright && aright < bright);
+	intersecty = (bup < aup && aup < bdown) || (bup > adown && adown < adown);
+
+	if (intersectx && intersecty) return 1;
+	return 0;
+}
+

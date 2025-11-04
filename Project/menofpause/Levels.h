@@ -1,3 +1,10 @@
+//structs
+struct Position {
+	float x;
+	float y;
+	int print; //boolean to print asset
+};
+
 //Level_Menu.c
 void Level_Menu_Init(void);
 void Level_Menu_Update(void);
@@ -9,8 +16,11 @@ void Level_editor_Update(void);
 void Level_editor_Exit(void);
 
 //game-level.c
+void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void drawmap(int map[], int* mapX, int* mapY, int* mapS);
 void drawkey(CP_Vector* key, int* mapS);
+void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys);
+void drawkeyabove(CP_Vector* key, int* mapS);
 void drawgate(CP_Vector* gate, int* mapS); 
 void drawgend(CP_Vector* end, int* mapS); 
 void drawgportal(CP_Vector* portal, int* mapS); 
@@ -22,6 +32,8 @@ void Level_master_Update(void);
 void Level_master_Exit(void);
 void next_level(void);
 void next_screen(int num);
+void reset_game(void);
+void player_death(struct Position keys[], int keysize);
 
 //Level_Test.c
 void Level_Test_Init(void);

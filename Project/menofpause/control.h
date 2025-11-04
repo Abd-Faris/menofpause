@@ -1,6 +1,7 @@
 #pragma once
-void key_collide(CP_Vector* player1, int mapS, int map[], int mapX);
+void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX);
 void player(CP_Vector* player1, int mapS, int map[], int mapX);
+void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys);
 void movePlayer(float* posX, float* posY);
 void movePlayerV(CP_Vector* position);

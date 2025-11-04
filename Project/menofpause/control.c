@@ -4,10 +4,8 @@
 
 CP_Image playeridle, playerup, playerdown, playerleft, playerright;
 
-//detects player collision with gate and deletes it if player has a key
-void key_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
-
-	//if (!hasKey()) return 0;
+void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys) {
+	if (!(*playerKeys)) return;
 
 	//init tileS and playerS
 	float tileS = mapS;
@@ -20,12 +18,24 @@ void key_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
 	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
 	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
 
-	//if any corner collides with key, convert to playable area
-	//NOT WORKING: skips if statement despite being true
-	if (map[T_y * mapX + R_x] == 4) map[T_y * mapX + R_x] = 6;
-	if (map[T_y * mapX + L_x] == 4) map[T_y * mapX + L_x] = 6;
-	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] = 6;
-	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] = 6;
+	//init num of corners intersect with lock
+	int hit_lock = 0;
+
+	//if corners collides with lock, increment count by 1
+	if (map[T_y * mapX + R_x] == 3) ++hit_lock;
+	if (map[T_y * mapX + L_x] == 3) ++hit_lock;
+	if (map[B_y * mapX + R_x] == 3) ++hit_lock;
+	if (map[B_y * mapX + R_x] == 3) ++hit_lock;
+
+	//hit endpoint if count is 2 or more
+	if (hit_lock > 2) {
+		//open gate
+		map[T_y * mapX + R_x] = 0;
+		map[T_y * mapX + L_x] = 0;
+		map[B_y * mapX + R_x] = 0;
+		map[B_y * mapX + R_x] = 0;
+		(*playerKeys)--;
+	}
 }
 
 //detects player collision with end point and triggers next level
@@ -40,6 +50,19 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
 	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
 	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+
+	//determine data in corners, top bottom left right
+	int TR = map[T_y * mapX + R_x];
+	int TL = map[T_y * mapX + L_x];
+	int BR = map[B_y * mapX + R_x];
+	int BL = map[B_y * mapX + L_x];
+
+	//determine collision booleans for corners
+	//1 if hits wall [1] or hits lock [3] without key
+	int boolTR = (TR == 1) || (TR == 3);
+	int boolTL = (TL == 1) || (TL == 3);
+	int boolBR = (BR == 1) || (BR == 3);
+	int boolBL = (BL == 1) || (BL == 3);
 
 	//init num of corners intersect with endpt
 	int hit_end = 0;
@@ -56,6 +79,7 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 		next_level();
 	}
 }
+
 
 // use a CP_Vector thx, mapS=100 for 16x9 grid
 void player(CP_Vector* player1, int mapS, int map[], int mapX) {
@@ -127,12 +151,164 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
 	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
 	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+	
+	//determine data in corners, top bottom left right
+	int TR = map[T_y * mapX + R_x];
+	int TL = map[T_y * mapX + L_x];
+	int BR = map[B_y * mapX + R_x];
+	int BL = map[B_y * mapX + L_x];
+
+	//determine collision booleans for corners
+	//1 if hits wall [1] or hits lock [3] without key
+	int boolTR = (TR == 1) || (TR == 3);
+	int boolTL = (TL == 1) || (TL == 3);
+	int boolBR = (BR == 1) || (BR == 3);
+	int boolBL = (BL == 1) || (BL == 3);
 
 	//resolve x axis collision using AABB
 
+	
+
 	//D MOVEMENT RIGHT
 	//if wall is present on the right of TR || BR corners
-	if (dx > 0 && ((map[T_y * mapX + R_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
+	if (dx > 0 && (boolTR || boolBR)) {
+		//push player back to playable area
+		//(tileLength * x tiles) - half player size - 0.1f
+		player1->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;
+		//reset dx
+		dx = 0;
+	}
+	//A MOVEMENT LEFT
+	//if wall is present on the left of TL || BL corners
+	if (dx < 0 && ((map[T_y * mapX + L_x] == 1) || (map[B_y * mapX + L_x] == 1))) {
+		//push player back to playable area
+		player1->x = ((L_x + 1) * tileS) + (playerS / 2.0) + 0.001f;
+		//resets dx
+		dx = 0;
+	}
+
+	//move y by dy
+	player1->y += dy;
+
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+
+	//resolve y axis collision using AABB
+	//S MOVEMENT DOWN
+	//if wall is present in front of BL || BR corners
+	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
+		//push player back to playable area
+		player1->y = (B_y * 100) - 35 - 0.001f;
+		dy = 0;
+		//player1->y -= speed * CP_System_GetDt();
+	}
+	//W MOVEMENT UP
+	//if wall is present in front of TL || TR corners
+	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
+		//push player back to playable area
+		player1->y = (B_y * 100) + 35 + 0.001f;
+		dy = 0;
+		//player1->y += speed * CP_System_GetDt();
+	}
+}
+
+// use a CP_Vector thx, mapS=100 for 16x9 grid
+void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys) {
+	//init tileS and playerS
+	float tileS = mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+
+	//prints player
+	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
+	playerright = CP_Image_Load("Assets/graphics/player right.png");
+	playerleft = CP_Image_Load("Assets/graphics/player left.png");
+	playerdown = CP_Image_Load("Assets/graphics/player down.png");
+	playerup = CP_Image_Load("Assets/graphics/player up.png");
+
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(playeridle, player1->x, player1->y, playerS, playerS, 255);
+
+
+	//player movement
+	int playerpng = 0;
+
+	if (CP_Input_KeyDown(KEY_D)) {
+		playerpng = 1;
+	}
+	else if (CP_Input_KeyDown(KEY_A)) {
+		playerpng = 2;
+	}
+	else if (CP_Input_KeyDown(KEY_S)) {
+		playerpng = 3;
+	}
+	else if (CP_Input_KeyDown(KEY_W)) {
+		playerpng = 4;
+	}
+	else { playerpng = 0; }
+
+	switch (playerpng) {
+	case 0: CP_Image_Draw(playeridle, player1->x, player1->y, playerS, playerS, 255); break;
+	case 1: CP_Image_Draw(playerright, player1->x, player1->y, playerS, playerS, 255); break;
+	case 2: CP_Image_Draw(playerleft, player1->x, player1->y, playerS, playerS, 255); break;
+	case 3: CP_Image_Draw(playerdown, player1->x, player1->y, playerS, playerS, 255); break;
+	case 4: CP_Image_Draw(playerup, player1->x, player1->y, playerS, playerS, 255); break;
+	}
+
+
+	//CP_Color blue = CP_Color_Create(0, 0, 255, 255);
+	//CP_Settings_Fill(blue);
+	//CP_Settings_RectMode(CP_POSITION_CENTER);
+	//CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
+
+	float dt = CP_System_GetDt(); // finds deltatime
+	int speed = 300 * (tileS / 100.0f); //defines speed with respect to map scale
+
+	//init corner bounds of player
+	int L_x, R_x, T_y, B_y;
+
+	//init dy and dx (velocity vectors)
+	int dx = 0, dy = 0;
+	//handle change in x and y (movement)
+	if (CP_Input_KeyDown(KEY_D)) dx += speed * dt;  // Right
+	if (CP_Input_KeyDown(KEY_A)) dx -= speed * dt;  // Left
+	if (CP_Input_KeyDown(KEY_S)) dy += speed * dt;  // Down
+	if (CP_Input_KeyDown(KEY_W)) dy -= speed * dt;  // Up
+
+	//move x by dx first
+	player1->x += dx;
+
+	//detect gate collision first
+	lock_collide(player1, mapS, map, mapX, playerkeys);
+
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+
+	//determine data in corners, top bottom left right
+	int TR = map[T_y * mapX + R_x];
+	int TL = map[T_y * mapX + L_x];
+	int BR = map[B_y * mapX + R_x];
+	int BL = map[B_y * mapX + L_x];
+
+	//determine collision booleans for corners
+	//1 if hits wall [1] or hits lock [3] without key
+	int boolTR = (TR == 1) || (TR == 3);
+	int boolTL = (TL == 1) || (TL == 3);
+	int boolBR = (BR == 1) || (BR == 3);
+	int boolBL = (BL == 1) || (BL == 3);
+
+	//resolve x axis collision using AABB
+
+
+
+	//D MOVEMENT RIGHT
+	//if wall is present on the right of TR || BR corners
+	if (dx > 0 && (boolTR || boolBR)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
 		player1->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;

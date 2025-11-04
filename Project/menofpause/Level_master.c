@@ -45,3 +45,16 @@ void next_screen(int num) {
 	screen += num;
 	level_select();
 }
+
+void reset_game(void) {
+	screen = 1;
+	level_select();
+}
+
+void player_death(struct Position keys[], int keysize) {
+	//respawn all keys
+	for (int i = 0; i < keysize; i++) {
+		keys[i].print = 1;
+	}
+	//respawn player
+}
