@@ -20,10 +20,10 @@ void key_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
 
 	//if any corner collides with key, convert to playable area
 	//NOT WORKING: skips if statement despite being true
-	if (map[T_y * mapX + R_x] == 4) map[T_y * mapX + R_x] == 6;
-	if (map[T_y * mapX + L_x] == 4) map[T_y * mapX + L_x] == 6;
-	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] == 6;
-	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] == 6;
+	if (map[T_y * mapX + R_x] == 4) map[T_y * mapX + R_x] = 6;
+	if (map[T_y * mapX + L_x] == 4) map[T_y * mapX + L_x] = 6;
+	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] = 6;
+	if (map[B_y * mapX + R_x] == 4) map[B_y * mapX + R_x] = 6;
 }
 
 //detects player collision with end point and triggers next level
