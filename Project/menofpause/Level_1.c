@@ -7,7 +7,7 @@
 #include "Levels.h" //drawmap(), drawkey(), drawgate(), drawgend()
 #include "newmainmenu.h"
 
-int dir1 = 0, key = 0;
+//int dir1 = 0, key = 0;
 
 //level config, 16x9 grid, 100px tiles
 int map1X = 16, map1Y = 9, map1S = 100;

@@ -8,7 +8,7 @@
 #include "newmainmenu.h"
 #include <stdio.h>
 
-int dir2 = 0, dir21=1;
+//int dir2 = 0, dir21=1;
 CP_Vector playerpos, enemypos, gatepos, endpos, enemypos2, temp;
 int map2X = 16, map2Y = 9, map2S = 100;
 int map2[] =
