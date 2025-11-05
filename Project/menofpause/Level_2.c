@@ -52,6 +52,7 @@ void Level_2_Init(void)
 void Level_2_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
+	timer(20.0f, 40.0f);
 	drawmap(map2, &map2X, &map2Y, &map2S);
 	
 	// --------------------------- DRAWING ------------------------

@@ -8,6 +8,7 @@
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
 int screen = 1;
+float time = 0.0f;
 
 //declarations (we need this trust me frfr)
 void level_select(void);
@@ -59,4 +60,18 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	//remove keys from
 	*playerkeys = 0;
 	//respawn player
+}
+
+void timer(float x, float y) {
+	int min = 0;
+	int sec = 0;
+	time += CP_System_GetDt();
+	
+	min = (int)(time / 60);
+	sec = (int)time % 60;
+
+	CP_Font_SetPosition(x, y);
+
+	CP_Font_DrawTextf("Time: % 02d : % 02d", min, sec);
+	
 }
