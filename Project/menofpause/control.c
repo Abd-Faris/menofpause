@@ -35,6 +35,7 @@ void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* player
 		map[B_y * mapX + R_x] = 0;
 		map[B_y * mapX + R_x] = 0;
 		(*playerKeys)--;
+		
 	}
 }
 
@@ -68,10 +69,10 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	int hit_end = 0;
 
 	//if corners collides with endpt, increment count by 1
-	if (map[T_y * mapX + R_x] == 5) ++hit_end;
-	if (map[T_y * mapX + L_x] == 5) ++hit_end;
-	if (map[B_y * mapX + R_x] == 5) ++hit_end;
-	if (map[B_y * mapX + R_x] == 5) ++hit_end;
+	if (map[T_y * mapX + R_x] == 6) ++hit_end;
+	if (map[T_y * mapX + L_x] == 6) ++hit_end;
+	if (map[B_y * mapX + R_x] == 6) ++hit_end;
+	if (map[B_y * mapX + R_x] == 6) ++hit_end;
 
 	//hit endpoint if count is 2 or more
 	if (hit_end > 1) {

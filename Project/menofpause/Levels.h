@@ -4,6 +4,16 @@ struct Position {
 	float y;
 	int print; //boolean to print asset
 };
+//enums
+enum state {
+	floor,
+	wall,
+	user,
+	gate,
+	key,
+	enemy,
+	end
+};
 
 
 //Level_Menu.c
