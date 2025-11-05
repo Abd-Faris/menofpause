@@ -69,7 +69,7 @@ void timer(float x, float y) {
 	
 	min = (int)(time / 60);
 	sec = (int)time % 60;
-
+	CP_Font_Load("Assets/Exo2-Regular.ttf");
 	CP_Font_SetPosition(x, y);
 
 	CP_Font_DrawTextf("Time: % 02d : % 02d", min, sec);
