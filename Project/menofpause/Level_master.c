@@ -10,10 +10,12 @@ CP_Font pixel;
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
 int screen = 1;
+int diff;
 
 
 //declarations (we need this trust me frfr)
 void level_select(void);
+
 
 void Level_master_Init(void) {}
 
@@ -73,4 +75,12 @@ void timer(float x, float y, static float* totalElapsedTime) {
 	sprintf_s(buffer, 255, "%.2f", *totalElapsedTime/60);
 	CP_Font_DrawText(buffer, x, y);
 
+}
+
+void difficulty(int game_diff) {
+	diff = game_diff;
+}
+
+int game_difficulty(void) {
+	return diff;
 }
