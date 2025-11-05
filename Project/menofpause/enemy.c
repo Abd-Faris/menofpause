@@ -31,14 +31,14 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 	my_oN = (enemy->y - offset) / 100;
 	switch (*dir) {
 	case 0: 
-		if (map[my_oP * mapX + mx] == 0) {
+		if (map[my_oP * mapX + mx] != 1) {
 			enemy->y += speed * CP_System_GetDt();
 
 		}
 		else *dir = 1;
 			break;
 	case 1:
-		if (map[my_oN * mapX + mx] == 0) {
+		if (map[my_oN * mapX + mx] != 1) {
 			enemy->y -= speed * CP_System_GetDt();
 		}
 		else *dir = 0;
@@ -113,14 +113,14 @@ void enemyhor(enemy pos, float size, int map[], int mapX, int* dir) {
 
 	switch (*dir) {
 	case 0:
-		if (map[mx_oP * mapX + my] == 0) {
+		if (map[mx_oP * mapX + my] !=1) {
 			pos.x += speed * CP_System_GetDt();
 
 		}
 		else *dir = 1;
 		break;
 	case 1:
-		if (map[mx_oN * mapX + my] == 0) {
+		if (map[mx_oN * mapX + my] != 1) {
 			pos.x -= speed * CP_System_GetDt();
 		}
 		else *dir = 0;

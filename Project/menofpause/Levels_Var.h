@@ -1,7 +1,4 @@
 #pragma once
-extern int mapX, mapY, mapS;
-extern int playerVar[];
-extern int gateVar[];
-extern int keyVar[];
-extern int endVar[];
-extern int map[];
+#define MAP_SIZE 144
+extern int mapX, mapY, mapS, gatecount;
+extern int map[144];

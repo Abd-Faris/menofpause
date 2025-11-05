@@ -35,39 +35,39 @@ void Level_Menu_Update(void)
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Level 1", button1.x, button1.y); // write "Play"
+	CP_Font_DrawText("Level 1", button1.x, button1.y); // write "Level 1"
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(button2.x, button2.y, 300, 180); // draws button 1 rectangle
+	CP_Graphics_DrawRect(button2.x, button2.y, 300, 180); // draws button 2 rectangle
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Level 2", button2.x, button2.y); // write "Play"
+	CP_Font_DrawText("Level 2", button2.x, button2.y); // write "Level 2"
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(button3.x, button3.y, 300, 180); // draws button 1 rectangle
+	CP_Graphics_DrawRect(button3.x, button3.y, 300, 180); // draws button 3 rectangle
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Level 3", button3.x, button3.y); // write "Play"
+	CP_Font_DrawText("Level 3", button3.x, button3.y); // write "Level 3"
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(button4.x, button4.y, 300, 180); // draws button 1 rectangle
+	CP_Graphics_DrawRect(button4.x, button4.y, 300, 180); // draws button 4 rectangle
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Level Test", button4.x, button4.y); // write "Play"
+	CP_Font_DrawText("Level Test", button4.x, button4.y); // write "Level Test"
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(button5.x, button5.y, 300, 180); // draws button 1 rectangle
+	CP_Graphics_DrawRect(button5.x, button5.y, 300, 180); // draws button 5 rectangle
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("Level edit", button5.x, button5.y); // write "Play"
+	CP_Font_DrawText("Level edit", button5.x, button5.y); // write "Level edit"
 	CP_Settings_NoFill();
 
 
