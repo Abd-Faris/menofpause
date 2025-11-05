@@ -156,17 +156,3 @@ int collisionenemy(CP_Vector * player, float size, struct enemy* pos) {
 	}
 
 }
-
-
-
-		}
-		else *dir = 1;
-		break;
-	case 1:
-		if (map[mx_oN * mapX + my] == 0) {
-			pos.x -= speed * CP_System_GetDt();
-		}
-		else *dir = 0;
-		break;
-	}
-}
