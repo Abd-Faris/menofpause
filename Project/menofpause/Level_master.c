@@ -62,7 +62,7 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	//respawn player
 }
 
-void timer(float x, float y) {
+/*void timer(float x, float y) {
 	int min = 0;
 	int sec = 0;
 	time += CP_System_GetDt();
@@ -74,4 +74,4 @@ void timer(float x, float y) {
 
 	CP_Font_DrawTextf("Time: % 02d : % 02d", min, sec);
 	
-}
+}*/
