@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "Levels.h" //all level declarations
+#include "newmainmenu.h" //freeMusic()
 
 CP_Font myFont;
 CP_Vector button1, button2, button3, button4, button5, button6;
@@ -73,22 +74,27 @@ void Level_Menu_Update(void)
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(button1.x, button1.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
+			freeMusic();
 			next_level(); // go to game state
 		}
 
 		if (IsAreaClicked(button2.x, button2.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
+			freeMusic();
 			CP_Engine_SetNextGameState(Level_2_Init, Level_2_Update, Level_2_Exit); // go to game state
 		}
 
 		if (IsAreaClicked(button3.x, button3.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
+			freeMusic();
 			CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); // go to game state
 		}
 
 		if (IsAreaClicked(button4.x, button4.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
+			freeMusic();
 			CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit); // go to game state
 		}
 
 		if (IsAreaClicked(button5.x, button5.y, 300, 180, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { // play solo proj 3
+			freeMusic();
 			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 		}
 	}

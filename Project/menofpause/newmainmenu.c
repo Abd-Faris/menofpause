@@ -5,6 +5,12 @@
 #include "debugmenu.h"
 
 CP_Image mainmenubg, playbutton, exitbutton, creditbutton, playbutton2, exitbutton2, creditbutton2, gamelogo;
+CP_Sound menu = NULL;
+
+//frees music
+void freeMusic(void) {
+	CP_Sound_Free(menu);
+}
 
 void New_Main_Menu_Init(void){
 
@@ -18,6 +24,10 @@ void New_Main_Menu_Init(void){
 	creditbutton2 = CP_Image_Load("Assets/graphics/credits_2.png");
 	gamelogo = CP_Image_Load("Assets/graphics/game logo.png");
 
+
+	//music assets
+	menu = CP_Sound_LoadMusic("Assets/music/menu.wav");
+	CP_Sound_PlayMusic(menu);
 }
 
 void New_Main_Menu_Update(void){
