@@ -4,8 +4,9 @@
 #include "mainmenu.h"
 #include "debugmenu.h"
 
-CP_Image mainmenubg, playbutton, exitbutton, creditbutton, playbutton2, exitbutton2, creditbutton2, gamelogo;
+CP_Image mainmenubg, playbutton, exitbutton, creditbutton, playbutton2, exitbutton2, creditbutton2, gamelogo, playeridle, enemyidle;
 CP_Sound menu = NULL;
+int opacity, opacity2, opacity3;
 
 //frees music
 void freeMusic(void) {
@@ -14,15 +15,20 @@ void freeMusic(void) {
 
 void New_Main_Menu_Init(void){
 
-	
+	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	mainmenubg = CP_Image_Load("Assets/graphics/walltexture.png");
 	playbutton = CP_Image_Load("Assets/graphics/play button_1.png");
 	exitbutton = CP_Image_Load("Assets/graphics/exit_1.png");
 	creditbutton = CP_Image_Load("Assets/graphics/credits_1.png");
+	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
+	enemyidle = CP_Image_Load("Assets/graphics/enemy idle.png");
 	playbutton2 = CP_Image_Load("Assets/graphics/play button_2.png");
 	exitbutton2 = CP_Image_Load("Assets/graphics/exit_2.png");
 	creditbutton2 = CP_Image_Load("Assets/graphics/credits_2.png");
 	gamelogo = CP_Image_Load("Assets/graphics/game logo.png");
+	static float opacity = 0;
+	static float opacity2 = 0;
+	static float opacity3 = 0;
 
 
 	//music assets
@@ -30,46 +36,76 @@ void New_Main_Menu_Init(void){
 	CP_Sound_PlayMusic(menu);
 }
 
-void New_Main_Menu_Update(void){
+void New_Main_Menu_Update(void) {
 
-	CP_Settings_ImageMode(CP_POSITION_CORNER);
-	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
-	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255);
-	CP_Image_Draw(gamelogo, -200, 80, 2000, 500, 255);
-	CP_Image_Draw(playbutton, 120, 630, 350, 130, 255);
-	CP_Image_Draw(exitbutton, 1120, 630, 350, 130, 255);
-	CP_Image_Draw(creditbutton, 620, 630, 350, 130, 255);
 
-	if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) { 
-		CP_Image_Draw(playbutton2, 120, 630, 350, 130, 255);
+	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
+	float dt = CP_System_GetDt();
+
+	if (opacity < 255) {
+		opacity += 510 * dt;
+		if (opacity > 255) opacity = 255;
 	}
-	if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Image_Draw(exitbutton2, 1120, 630, 350, 130, 255);
+
+	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), (int)opacity); //fade background
+
+	if (opacity == 255) {
+		if (opacity2 < 255) {
+			opacity2 += 200 * dt;
+		}
+		if (opacity2 > 255) opacity2 = 255;
 	}
-	if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Image_Draw(creditbutton2, 620, 630, 350, 130, 255);
-	}
+
+	CP_Image_DrawAdvanced(playeridle, 130, 250, 130, 130, (int)opacity2, 315);
+	CP_Image_DrawAdvanced(enemyidle, 1300, 250, 130, 130, (int)opacity2, 45); //fade player and enemies
+	CP_Image_Draw(gamelogo, -220, 80, 2000, 500, (int)opacity2);
 	
-	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+
+	if (opacity2 == 255) {
+		if (opacity3 < 255) {
+			opacity3 += 255 * dt;
+		}
+		if (opacity3 > 255) opacity3 = 255;
+	}
+
+	CP_Image_Draw(playbutton, 120, 630, 350, 130, (int)opacity3);
+	CP_Image_Draw(exitbutton, 1120, 630, 350, 130, (int)opacity3);
+	CP_Image_Draw(creditbutton, 620, 630, 350, 130, (int)opacity3); //fade buttons
+
+	if (opacity3 == 255) {
+
 		if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to level
+			CP_Image_Draw(playbutton2, 120, 630, 350, 130, 255);
 		}
-	}
 
-	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 		if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Engine_Terminate(); //exits
+			CP_Image_Draw(exitbutton2, 1120, 630, 350, 130, 255);
 		}
-	}
-	
-	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+
 		if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to debug
+			CP_Image_Draw(creditbutton2, 620, 630, 350, 130, 255);
+		}
+
+		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+			if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+			} // go to level
+		}
+
+		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+			if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				CP_Engine_Terminate();//exits
+			}
+		}
+
+		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+			if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to debug
+			}
 		}
 	}
-
-
 }
+
 
 void New_Main_Menu_Exit(void){
 	CP_Image_Free(mainmenubg);

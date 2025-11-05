@@ -35,6 +35,7 @@ void next_level(void);
 void next_screen(int num);
 void reset_game(void);
 void player_death(struct Position keys[], int keysize, int *playerkeys);
+//void timer(float x, float y);
 
 //Level_Test.c
 void Level_Test_Init(void);
