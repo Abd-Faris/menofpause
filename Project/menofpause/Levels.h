@@ -15,6 +15,7 @@ enum state {
 	end
 };
 
+
 //Level_Menu.c
 void Level_Menu_Init(void);
 void Level_Menu_Update(void);
@@ -44,6 +45,9 @@ void next_level(void);
 void next_screen(int num);
 void reset_game(void);
 void player_death(struct Position keys[], int keysize, int *playerkeys);
+void difficulty(int game_diff);
+int game_difficulty(void);
+//void timer(float x, float y);
 
 //Level_Test.c
 void Level_Test_Init(void);

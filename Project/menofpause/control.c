@@ -93,7 +93,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	playerright = CP_Image_Load("Assets/graphics/player right.png");
 	playerleft = CP_Image_Load("Assets/graphics/player left.png");
 	playerdown = CP_Image_Load("Assets/graphics/player down.png");
-	playerup = CP_Image_Load("Assets/graphics/player up.png");
+	playerup = CP_Image_Load("Assets/graphics/player up.png"); 
 
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(playeridle, player1->x, player1->y, playerS, playerS, 255);
@@ -265,7 +265,12 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
-	int speed = 300 * (tileS / 100.0f); //defines speed with respect to map scale
+	int speed_scalar = 1;
+	int diff = game_difficulty();
+	if (diff > 0) {
+		speed_scalar *= 3;
+	}
+	int speed = ((300 * (tileS / 100.0f)) * (speed_scalar));//defines speed with respect to map scale
 
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;

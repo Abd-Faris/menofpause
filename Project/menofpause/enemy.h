@@ -1,3 +1,9 @@
 #pragma once
 #include "cprocessing.h"
+struct enemy {
+	int x;
+	int y;
+	int movementX;
+	int movementY;
+};
 void enemyvert(CP_Vector* enemy, int size, int map[], int mapX, int *dir);

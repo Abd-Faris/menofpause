@@ -4,20 +4,27 @@
 #include "enemy.h"
 #include "Levels.h"
 #include "Levels_Var.h"
-
+#include <stdlib.h>
+#include <stdio.h>
+CP_Font pixel;
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
-int screen = 2;
+int screen = 1;
+int diff;
+
 
 //declarations (we need this trust me frfr)
 void level_select(void);
+
 
 void Level_master_Init(void) {}
 
 void Level_master_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
 	//change level
+
 	level_select();
+
 }
 
 void Level_master_Exit(void) {}
@@ -61,4 +68,21 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	//remove keys from
 	*playerkeys = 0;
 	//respawn player
+}
+
+void timer(float x, float y, static float* totalElapsedTime) {
+
+	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+	char buffer[255] = { 0 };
+	sprintf_s(buffer, 255, "%.2f", *totalElapsedTime/60);
+	CP_Font_DrawText(buffer, x, y);
+
+}
+
+void difficulty(int game_diff) {
+	diff = game_diff;
+}
+
+int game_difficulty(void) {
+	return diff;
 }
