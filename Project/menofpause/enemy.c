@@ -1,5 +1,6 @@
 #include "cprocessing.h"
 #include "control.h"
+#include "levels.h"
 #include <math.h>
 #include <stdio.h>
 
@@ -19,7 +20,13 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Graphics_DrawRect(pos->x, pos->y, playerS, playerS);
 	float dt = CP_System_GetDt(); // finds deltatime
-	int speed = 300 * (tileS / 100.0f);
+
+	int speed_scalar = 1;
+	int diff = game_difficulty();
+	if (diff > 0) {
+		speed_scalar *= 2;
+	}
+	int speed = (300 * (tileS / 100.0f)) * speed_scalar;
 	int L_x, R_x, T_y, B_y;
 	int dx = 0, dy = 0;
 
