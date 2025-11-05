@@ -68,7 +68,7 @@ void Level_2_Update(void)
 
 
 	enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
-	player(&playerpos, map2S, map2, map2X);
+	//player(&playerpos, map2S, map2, map2X);
 	if (collisionenemy(&playerpos, 100, &enemypos) == 1) {
 		player_death(level2K, KEYS, &playerKeys2);
 		playerpos = CP_Vector_Set(150, 450);
