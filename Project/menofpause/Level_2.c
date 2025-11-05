@@ -6,9 +6,10 @@
 #include "enemy.h"
 #include "Levels.h"
 #include "newmainmenu.h"
+#include <stdio.h>
 
-int dir2 = 0;
-CP_Vector playerpos, enemypos, gatepos, endpos;
+int dir2 = 0, dir21=1;
+CP_Vector playerpos, enemypos, gatepos, endpos, enemypos2, temp;
 int map2X = 16, map2Y = 9, map2S = 100;
 int map2[] =
 {
@@ -30,6 +31,10 @@ int playerKeys2; //num of keys player has
 struct Position level2K[KEYS] = {
 	{ 1450.0f, 350.0f, 1 },
 };
+struct enemy enemylvl2[2] = {
+	{1050, 450, 3, 0},
+	{950, 450, 3, 1},
+};
 
 void Level_2_Init(void)
 {
@@ -37,7 +42,9 @@ void Level_2_Init(void)
 
 	playerpos = CP_Vector_Set(150, 450);
 
-	enemypos = CP_Vector_Set(1050, 350);
+	//enemypos = CP_Vector_Set(1050, 350);
+
+	//enemypos2 = CP_Vector_Set(850, 350);
 
 	//keypos = CP_Vector_Set(1450, 350);
 
@@ -66,13 +73,20 @@ void Level_2_Update(void)
 	//Checkpoint
 	levelNext(&playerpos, map2S, map2, map2X);
 
-
-	enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
+	for (int i = 0; i < 2; i++) {
+		enemytest(&enemylvl2[i], map2S, map2, map2X);
+		if (collisionenemy(&playerpos, 100, &enemylvl2[i]) == 1) {
+			player_death(level2K, KEYS, &playerKeys2);
+			playerpos = CP_Vector_Set(150, 450);
+		};
+	}
+	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	//player(&playerpos, map2S, map2, map2X);
 	if (collisionenemy(&playerpos, 100, &enemypos) == 1) {
 		player_death(level2K, KEYS, &playerKeys2);
 		playerpos = CP_Vector_Set(150, 450);
 	};
+
 	levelNext(&playerpos, map2S, map2, map2X);
 
 	// Return to debug menu if Q is pressed

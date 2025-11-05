@@ -5,6 +5,7 @@ struct Position {
 	int print; //boolean to print asset
 };
 
+
 //Level_Menu.c
 void Level_Menu_Init(void);
 void Level_Menu_Update(void);
