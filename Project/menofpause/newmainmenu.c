@@ -56,9 +56,10 @@ void New_Main_Menu_Update(void) {
 		if (opacity2 > 255) opacity2 = 255;
 	}
 
-	CP_Image_Draw(playbutton, 120, 630, 350, 130, (int)opacity2);
-	CP_Image_Draw(exitbutton, 1120, 630, 350, 130, (int)opacity2);
-	CP_Image_Draw(creditbutton, 620, 630, 350, 130, (int)opacity2); //fade ui
+	CP_Image_DrawAdvanced(playeridle, 130, 250, 130, 130, (int)opacity2, 315);
+	CP_Image_DrawAdvanced(enemyidle, 1300, 250, 130, 130, (int)opacity2, 45); //fade player and enemies
+	CP_Image_Draw(gamelogo, -220, 80, 2000, 500, (int)opacity2);
+	
 
 	if (opacity2 == 255) {
 		if (opacity3 < 255) {
@@ -67,9 +68,9 @@ void New_Main_Menu_Update(void) {
 		if (opacity3 > 255) opacity3 = 255;
 	}
 
-	CP_Image_DrawAdvanced(playeridle, 130, 250, 130, 130, (int)opacity3, 315);
-	CP_Image_DrawAdvanced(enemyidle, 1300, 250, 130, 130, (int)opacity3, 45); //fade player and enemies
-	CP_Image_Draw(gamelogo, -200, 80, 2000, 500, (int)opacity3);
+	CP_Image_Draw(playbutton, 120, 630, 350, 130, (int)opacity3);
+	CP_Image_Draw(exitbutton, 1120, 630, 350, 130, (int)opacity3);
+	CP_Image_Draw(creditbutton, 620, 630, 350, 130, (int)opacity3); //fade buttons
 
 	if (opacity3 == 255) {
 
