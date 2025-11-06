@@ -31,7 +31,7 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector playerpos, keypos, gatepos, enemypos, endpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Assets/map3.txt", "r");  
+	FILE* mapfile = fopen("Assets/map3.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -62,6 +62,7 @@ void Level_Test_Init(void)
 				userinfo.id += 1;
 				userinfo.position.x = (x * mapS) + mapS / 2;
 				userinfo.position.y = (y * mapS) + mapS / 2;
+				++usercount;
 			}
 			if (map0[y * mapX + x] == gate) {
 				gateinfo[gatecount].id += 1;
@@ -119,7 +120,10 @@ void Level_Test_Update(void)
 	// Lock
 	if (playerKeys0) drawkeyabove(&userinfo.position, &mapS);
 	//player
-	playerGame(&userinfo.position, mapS, map0, mapX, &playerKeys0);
+	if (usercount >= 1) {
+		playerGame(&userinfo.position, mapS, map0, mapX, &playerKeys0);
+	}
+	
 	//Checkpoint
 	levelNext(&userinfo.position, mapS, map0, mapX);
 

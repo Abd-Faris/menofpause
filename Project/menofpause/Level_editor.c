@@ -301,7 +301,6 @@ void Level_editor_Init(void) {
 			map[y * mapX + x]=wall;
 		}
 	}
-	bg = CP_Image_Load("Assets/graphics/walltexture.png");
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 	float buttonscale = 0.09;
@@ -315,6 +314,7 @@ void Level_editor_Init(void) {
 }
 
 void Level_editor_Update(void) {
+	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	if (CP_Input_KeyDown(KEY_R)) {
 		FILE* mapfile = fopen("Assets/map2.txt", "r");
 		fread(map, sizeof(int), MAP_SIZE, mapfile);
@@ -447,12 +447,12 @@ void Level_editor_Update(void) {
 
 	
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Assets/map3.txt", "w");
+		FILE* mapfile = fopen("Assets/map4.txt", "w");
 		fwrite(map,sizeof(int), MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Assets/map3.txt", "w");
+			FILE* mapfile = fopen("Assets/map4.txt", "w");
 			fwrite(map, sizeof(int), MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;
@@ -460,5 +460,5 @@ void Level_editor_Update(void) {
 }
 
 void Level_editor_Exit(void) {
-
+	CP_Image_Free(bg);
 }
