@@ -24,13 +24,14 @@ int endcount = 0;
 int enemycount = 0;
 int playerKeys0 = 0;
 
-struct obj userinfo, gateinfo[Max_entity], endinfo, enemyinfo[Max_entity];
+struct obj userinfo, gateinfo[Max_entity], endinfo;
 struct Position keyinfo[Max_entity];
+struct enemy enemyinfo[Max_entity];
 
 CP_Vector playerpos, keypos, gatepos, enemypos, endpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Assets/map2.txt", "r");  
+	FILE* mapfile = fopen("Assets/map3.txt", "r");  
 	fread(map0, sizeof(int), MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -50,9 +51,8 @@ void Level_Test_Init(void)
 	endinfo.position.x = -1000;
 	endinfo.position.y = 1000;
 
-	enemyinfo[enemycount].id = 0;
-	enemyinfo[enemycount].position.x = -1000;
-	enemyinfo[enemycount].position.y = -1000;
+	enemyinfo[enemycount].x = -1000;
+	enemyinfo[enemycount].y = -1000;
 
 
 
@@ -75,10 +75,11 @@ void Level_Test_Init(void)
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
-			if (map0[y * mapX + x] == enemy) {
-				enemyinfo[enemycount].id = enemycount;
-				enemyinfo[enemycount].position.x = (x * mapS) + mapS / 2;
-				enemyinfo[enemycount].position.y = (y * mapS) + mapS / 2;
+			if ((map0[y * mapX + x]/100) == enemy) {
+				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
+				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
+				enemyinfo[enemycount].movementX = ((map0[y * mapX + x] % 100)) / 10;
+				enemyinfo[enemycount].movementY = ((map0[y * mapX + x] % 100)) % 10;
 				++enemycount;
 			}
 			if (map0[y * mapX + x] == end) {
@@ -111,10 +112,6 @@ void Level_Test_Update(void)
 	}
 	drawgend(&endpos, &mapS);
 
-	for (int i = 0; i < enemycount; i++) {
-		enemyvert(&enemyinfo[i].position, 70, map0, mapX, &dir0);
-	}
-
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerKeys0);
 	}
@@ -124,7 +121,21 @@ void Level_Test_Update(void)
 	//player
 	playerGame(&userinfo.position, mapS, map0, mapX, &playerKeys0);
 	//Checkpoint
-	//levelNext(&userinfo.position, mapS, map0, mapX);
+	levelNext(&userinfo.position, mapS, map0, mapX);
+
+	for (int i = 0; i < enemycount; i++) {
+		enemytest(&enemyinfo[i], mapS, map0, mapX);
+		if (collisionenemy(&userinfo.position, 100, &enemyinfo[i]) == 1) {
+			player_death(keyinfo, keycount, &playerKeys0);
+			userinfo.position = CP_Vector_Set(150, 450);
+		};
+	}
+	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
+	//player(&playerpos, map2S, map2, map2X);
+	if (collisionenemy(&userinfo.position, 100, &enemyinfo[0]) == 1) {
+		player_death(keyinfo, keycount, &playerKeys0);
+		userinfo.position = CP_Vector_Set(150, 450);
+	};
 
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
@@ -139,12 +150,11 @@ void Level_Test_Update(void)
 void Level_Test_Exit(void)
 {
 	for (int i = 0; i < keycount; ++i) {
-		keyinfo[keycount].x = -1000;
-		keyinfo[keycount].y = -1000;
+		keyinfo[i].x = -1000;
+		keyinfo[i].y = -1000;
 	}
 	for (int i = 0; i < enemycount; ++i) {
-		enemyinfo[i].id = 0;
-		enemyinfo[i].position.x = -1000;
-		enemyinfo[i].position.y = -1000;
+		enemyinfo[i].x = -1000;
+		enemyinfo[i].y = -1000;
 	}
 }
