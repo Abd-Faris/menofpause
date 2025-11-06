@@ -34,10 +34,8 @@ void level_select(void) {
 	switch (screen) {
 	case 1: //level screen
 		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); break;
-	case 2: //level screen
-		CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit); break;
 	case 11: //level 1
-		CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
+		//CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
 	case 21: //level 2
 		CP_Engine_SetNextGameState(Level_2_Init, Level_2_Update, Level_2_Exit); break;
 	case 31: //level 3
@@ -56,7 +54,7 @@ void next_screen(int num) {
 }
 
 void reset_game(void) {
-	screen = 2;
+	screen = 1;
 	level_select();
 }
 

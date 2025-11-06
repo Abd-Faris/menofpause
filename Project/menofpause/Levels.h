@@ -6,7 +6,7 @@ struct Position {
 };
 //enums
 enum state {
-	floor,
+	ground,
 	wall,
 	user,
 	gate,
