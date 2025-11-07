@@ -100,3 +100,4 @@ void timer(void) {
 	char buffer[16] = { 0 };
 	sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
 	CP_Font_DrawText(buffer, 150.0f, 40.0f);
+}
