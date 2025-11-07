@@ -48,6 +48,7 @@ void player_death(struct Position keys[], int keysize, int *playerkeys);
 void difficulty(int game_diff);
 int game_difficulty(void);
 //void timer(float x, float y);
+void death_count(void);
 
 //Level_Test.c
 void Level_Test_Init(void);

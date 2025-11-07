@@ -259,10 +259,6 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	}
 
 
-	//CP_Color blue = CP_Color_Create(0, 0, 255, 255);
-	//CP_Settings_Fill(blue);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
 	int speed_scalar = 1;
