@@ -70,14 +70,7 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	//respawn player
 }
 
-void timer(float x, float y, static float* totalElapsedTime) {
 
-	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-	char buffer[255] = { 0 };
-	sprintf_s(buffer, 255, "%.2f", *totalElapsedTime/60);
-	CP_Font_DrawText(buffer, x, y);
-
-}
 
 void difficulty(int game_diff) {
 	diff = game_diff;
@@ -95,3 +88,15 @@ void death_count(void) {
 	sprintf_s(buffer, 255, "Deaths : %d", die);
 	CP_Font_DrawText(buffer, 1400, 50);
 	}
+
+void timer(void) {
+	float currentElapsedTime = CP_System_GetDt();
+	static float totalElapsedTime = 0;
+	totalElapsedTime += currentElapsedTime;
+	int inttime = (int)totalElapsedTime % 60;
+	int min = (int)totalElapsedTime / 60;
+
+	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+	char buffer[16] = { 0 };
+	sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
+	CP_Font_DrawText(buffer, 150.0f, 40.0f);
