@@ -4,6 +4,11 @@ struct Position {
 	float y;
 	int print; //boolean to print asset
 };
+struct obj {
+	int id;
+	CP_Vector position;
+};
+#define Max_entity 100
 //enums
 enum state {
 	ground,
@@ -12,7 +17,8 @@ enum state {
 	gate,
 	key,
 	enemy,
-	end
+	end,
+	checkpoint
 };
 
 
@@ -69,3 +75,8 @@ void Level_2_Exit(void);
 void Level_3_Init(void);
 void Level_3_Update(void);
 void Level_3_Exit(void);
+
+//Level_4.c
+void Level_4_Init(void);
+void Level_4_Update(void);
+void Level_4_Exit(void);

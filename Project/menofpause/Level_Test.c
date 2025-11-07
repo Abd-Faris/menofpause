@@ -8,31 +8,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define Max_entity 100
-int map0[MAP_SIZE] = { 0 };
+//#define Max_entity 100
 
-struct obj {
-	int id;
-	CP_Vector position;
-};
+int map0[MAP_SIZE] = { 0 }; //level specific
 
 int usercount;
 int keycount;
 int gatecount;
 int endcount;
 int enemycount;
+int cpcount;
 int playerKeys0;
 float currentElapsedTime ;
 static float totalElapsedTime ;
 
-struct obj userinfo, gateinfo[Max_entity], endinfo;
+struct obj userinfo, gateinfo[Max_entity], endinfo, cpinfo[Max_entity];
 struct Position keyinfo[Max_entity];
 struct enemy enemyinfo[Max_entity];
 
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Assets/map4.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Assets/map11.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -42,6 +39,7 @@ void Level_Test_Init(void)
 	endcount = 0;
 	enemycount = 0;
 	playerKeys0 = 0;
+	cpcount = 0;
 
 	userinfo.id = 0;
 	userinfo.position.x = -1000;
@@ -59,11 +57,15 @@ void Level_Test_Init(void)
 	endinfo.position.x = -1000;
 	endinfo.position.y = 1000;
 
+	cpinfo[cpcount].id = 0;
+	cpinfo[cpcount].position.x = -1000;
+	cpinfo[cpcount].position.y = 1000;
+
 	enemyinfo[enemycount].x = -1000;
 	enemyinfo[enemycount].y = -1000;
 
 
-
+	//stores x and y coords of various tile types
 	for (int y = 0; y < mapY; y++) {// check for row
 		for (int x = 0; x < mapX; x++) {//check for collum
 			if (map0[y * mapX + x] == user) {
@@ -81,7 +83,7 @@ void Level_Test_Init(void)
 			if (map0[y * mapX + x] == key) {
 				keyinfo[keycount].x = (x * mapS) + mapS / 2;
 				keyinfo[keycount].y = (y * mapS) + mapS / 2;
-				keyinfo[keycount].print = 1;
+				keyinfo[keycount].print = 1; //boolean to print
 				++keycount;
 			}
 			if ((map0[y * mapX + x]/100) == enemy) {
@@ -95,6 +97,12 @@ void Level_Test_Init(void)
 				endinfo.id += 1;
 				endinfo.position.x = (x * mapS) + mapS / 2;
 				endinfo.position.y = (y * mapS) + mapS / 2;
+			}
+			if (map0[y * mapX + x] == checkpoint) {
+				cpinfo[cpcount].id += 1;
+				cpinfo[cpcount].position.x = (x * mapS) + mapS / 2;
+				cpinfo[cpcount].position.y = (y * mapS) + mapS / 2;
+				++cpcount;
 			}
 		}
 	}
