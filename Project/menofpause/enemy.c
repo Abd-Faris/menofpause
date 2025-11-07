@@ -4,6 +4,8 @@
 #include <math.h>
 #include <stdio.h>
 
+CP_Image enemyup, enemydown, enemyright, enemyleft;
+
 struct enemy {
 	int x;
 	int y;
@@ -14,26 +16,43 @@ struct enemy {
 void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	float tileS = mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
-	CP_Color red = CP_Color_Create(255, 0, 0, 255);
 
-	CP_Settings_Fill(red);
-	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(pos->x, pos->y, playerS, playerS);
+	enemyup = CP_Image_Load("Assets/graphics/enemy up.png");
+	enemydown = CP_Image_Load("Assets/graphics/enemy down.png");
+	enemyright = CP_Image_Load("Assets/graphics/enemy right.png");
+	enemyleft = CP_Image_Load("Assets/graphics/enemy left.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+
 	float dt = CP_System_GetDt(); // finds deltatime
 
 	int speed_scalar = 1;
 	int diff = game_difficulty();
 	if (diff > 0) {
-		speed_scalar *= 2;
+		speed_scalar *= 1.5;
 	}
 	int speed = (300 * (tileS / 100.0f)) * speed_scalar;
 	int L_x, R_x, T_y, B_y;
 	int dx = 0, dy = 0;
 
-	if (pos->movementX == 0) dx += speed * dt;  // Right
-	if (pos->movementX == 1) dx -= speed * dt;  // Left
-	if (pos->movementY == 0) dy += speed * dt;  // Down
-	if (pos->movementY == 1) dy -= speed * dt;  // Up
+	if (pos->movementX == 0) {
+		CP_Image_Draw(enemyright, pos->x, pos->y, playerS, playerS, 255); // Right
+		dx += speed * dt;
+	}
+
+	if (pos->movementX == 1) {
+		CP_Image_Draw(enemyleft, pos->x, pos->y, playerS, playerS, 255); //left
+		dx -= speed * dt;
+	}
+
+	if (pos->movementY == 0) {
+		CP_Image_Draw(enemydown, pos->x, pos->y, playerS, playerS, 255); // Down
+		dy += speed * dt; 
+	}
+
+	if (pos->movementY == 1) {
+		CP_Image_Draw(enemyup, pos->x, pos->y, playerS, playerS, 255); // Up
+		dy -= speed * dt;
+	}
 
 	pos->x += dx;
 
