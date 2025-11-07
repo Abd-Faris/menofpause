@@ -28,7 +28,7 @@ struct obj userinfo, gateinfo[Max_entity], endinfo;
 struct Position keyinfo[Max_entity];
 struct enemy enemyinfo[Max_entity];
 
-CP_Vector playerpos, keypos, gatepos, enemypos, endpos;
+CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
 	FILE* mapfile = fopen("Assets/map3.txt", "r");  //change number beside map for levels
@@ -93,7 +93,7 @@ void Level_Test_Init(void)
 
 
 
-	endpos = CP_Vector_Set(endinfo.position.x, endinfo.position.y);
+	spawnpos = CP_Vector_Set(userinfo.position.x, userinfo.position.y);
 
 }
 void Level_Test_Update(void)
@@ -111,7 +111,7 @@ void Level_Test_Update(void)
 			gatecount = 0;
 		}
 	}
-	drawgend(&endpos, &mapS);
+	drawgend(&endinfo.position, &mapS);
 
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerKeys0);
@@ -129,16 +129,16 @@ void Level_Test_Update(void)
 
 	for (int i = 0; i < enemycount; i++) {
 		enemytest(&enemyinfo[i], mapS, map0, mapX);
-		if (collisionenemy(&userinfo.position, 100, &enemyinfo[i]) == 1) {
+		if (collisionenemy(&userinfo.position, &enemyinfo[i]) == 1) {
 			player_death(keyinfo, keycount, &playerKeys0);
-			userinfo.position = CP_Vector_Set(150, 450);
+			userinfo.position = spawnpos;
 		};
 	}
 	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	//player(&playerpos, map2S, map2, map2X);
-	if (collisionenemy(&userinfo.position, 100, &enemyinfo[0]) == 1) {
+	if (collisionenemy(&userinfo.position, &enemyinfo[0]) == 1) {
 		player_death(keyinfo, keycount, &playerKeys0);
-		userinfo.position = CP_Vector_Set(150, 450);
+		userinfo.position = spawnpos;
 	};
 
 	// Return to debug menu if Q is pressed

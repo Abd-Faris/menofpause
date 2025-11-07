@@ -25,6 +25,7 @@ int angle = 0;
 
 
 void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
+	// checks the mouse location and assign x and y for finding index, only use in available area
 	int x = 0, y = 0;
 	if ((CP_Input_GetMouseX() >= 0 && CP_Input_GetMouseX() <= (*mapS * *mapX)) && (CP_Input_GetMouseY() >= 0 && CP_Input_GetMouseY() <= (*mapS * *mapY))) {
 		x = (int)CP_Input_GetMouseX() / *mapS;
@@ -34,7 +35,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 		x = -1000;
 		y = -1000;
 	}
-	
+	//changes which object to put
 	if (CP_Input_KeyTriggered(KEY_1)) {
 		*num = wall;
 	}
@@ -53,6 +54,8 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 	if (CP_Input_KeyTriggered(KEY_6)) {
 		*num = end;
 	}
+
+	// limit to stop numbers objects being placed when out of editor area
 	if ((y** mapX + x)<0){
 	
 	}
@@ -316,7 +319,7 @@ void Level_editor_Init(void) {
 void Level_editor_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	if (CP_Input_KeyDown(KEY_R)) {
-		FILE* mapfile = fopen("Assets/map2.txt", "r");
+		FILE* mapfile = fopen("Assets/map4.txt", "r");
 		fread(map, sizeof(int), MAP_SIZE, mapfile);
 		fclose(mapfile);
 	}
@@ -460,5 +463,9 @@ void Level_editor_Update(void) {
 }
 
 void Level_editor_Exit(void) {
-	CP_Image_Free(bg);
+	tempcount[0] = 0;
+	tempcount[1] = 0;
+	tempcount[2] = 0;
+	tempcount[3] = 0;
+	tempcount[4] = 0;
 }

@@ -141,7 +141,7 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 	}
 }
 
-int collisionenemy(CP_Vector * player, float size, struct enemy* pos) {
+int collisionenemy(CP_Vector * player, struct enemy* pos) {
 	
 	float halfA = 70 / 2.0;
 	float halfB = 70 / 2.0;
