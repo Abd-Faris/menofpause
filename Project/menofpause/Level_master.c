@@ -83,11 +83,11 @@ int game_difficulty(void) {
 void death_count(void) {
 
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 	char buffer[255] = { 0 };
 	sprintf_s(buffer, 255, "Deaths : %d", die);
 	CP_Font_DrawText(buffer, 1400, 50);
-	}
+}
 
 void timer(void) {
 	float currentElapsedTime = CP_System_GetDt();

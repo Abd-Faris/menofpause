@@ -89,18 +89,8 @@ void Level_2_Update(void)
 		playerpos = CP_Vector_Set(150, 450);
 	};
 	timer();
-	/*float currentElapsedTime = CP_System_GetDt();
-	static float totalElapsedTime = 0;
-	totalElapsedTime += currentElapsedTime;
-	int inttime = (int)totalElapsedTime % 60;
-	int min = (int)totalElapsedTime / 60;
-
-	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-	char buffer[16] = { 0 };
-	sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
-	CP_Font_DrawText(buffer, 100.0f, 40.0f);*/
-
-	//timer(20.0f, 40.0f, &totalElapsedTime);
+	
+	death_count();
 
 	levelNext(&playerpos, map2S, map2, map2X);
 
