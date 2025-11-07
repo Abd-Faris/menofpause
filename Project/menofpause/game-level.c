@@ -32,6 +32,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			2 - player
 			3 - lock (stays open on death)
 			5 - end
+			7 - checkpoint
 			*/
 			//default background
 			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
@@ -50,7 +51,10 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				break;
-			
+			case 7: //checkpoint
+				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				break;			
 			default://defaults to playable area
 				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 				break;

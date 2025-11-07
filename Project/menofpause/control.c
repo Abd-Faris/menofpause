@@ -39,6 +39,40 @@ void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* player
 	}
 }
 
+void cp_collide(CP_Vector* player1, int mapS, int map[], int mapX) {
+
+	//init tileS and playerS
+	float tileS = mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+	//init corner bounds of player
+	int L_x, R_x, T_y, B_y;
+	//calc current corner bounds
+	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+
+	//init num of corners intersect with lock
+	int hit_cp = 0;
+
+	//if corners collides with cp, increment count by 1
+	if (map[T_y * mapX + R_x] == 7) ++hit_cp;
+	if (map[T_y * mapX + L_x] == 7) ++hit_cp;
+	if (map[B_y * mapX + R_x] == 7) ++hit_cp;
+	if (map[B_y * mapX + R_x] == 7) ++hit_cp;
+
+	//hit endpoint if count is 2 or more
+	if (hit_cp > 2) {
+		//open gate
+		map[T_y * mapX + R_x] = 0;
+		map[T_y * mapX + L_x] = 0;
+		map[B_y * mapX + R_x] = 0;
+		map[B_y * mapX + R_x] = 0;
+	}
+	player1->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;
+	player1->y = (B_y * 100) - 35 - 0.001f;
+}
+
 //detects player collision with end point and triggers next level
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//init tileS and playerS
@@ -69,10 +103,10 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	int hit_end = 0;
 
 	//if corners collides with endpt, increment count by 1
-	if (map[T_y * mapX + R_x] == 6) ++hit_end;
-	if (map[T_y * mapX + L_x] == 6) ++hit_end;
-	if (map[B_y * mapX + R_x] == 6) ++hit_end;
-	if (map[B_y * mapX + R_x] == 6) ++hit_end;
+	if (map[T_y * mapX + R_x] == 5) ++hit_end;
+	if (map[T_y * mapX + L_x] == 5) ++hit_end;
+	if (map[B_y * mapX + R_x] == 5) ++hit_end;
+	if (map[B_y * mapX + R_x] == 5) ++hit_end;
 
 	//hit endpoint if count is 2 or more
 	if (hit_end > 1) {
@@ -202,7 +236,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		player1->y = (B_y * 100) - 35 - 0.001f;
+		player1->y = (B_y * tileS) - (playerS / 2.0) - 0.001f;
 		dy = 0;
 		//player1->y -= speed * CP_System_GetDt();
 	}
@@ -210,7 +244,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		player1->y = (B_y * 100) + 35 + 0.001f;
+		player1->y = (B_y * tileS) + (playerS / 2.0) + 0.001f;
 		dy = 0;
 		//player1->y += speed * CP_System_GetDt();
 	}
@@ -274,7 +308,10 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//init dy and dx (velocity vectors)
 	int dx = 0, dy = 0;
 	//handle change in x and y (movement)
-	if (CP_Input_KeyDown(KEY_D)) dx += speed * dt;  // Right
+	if (CP_Input_KeyDown(KEY_D)) 
+	{
+		dx += speed * dt;  // Right
+	}
 	if (CP_Input_KeyDown(KEY_A)) dx -= speed * dt;  // Left
 	if (CP_Input_KeyDown(KEY_S)) dy += speed * dt;  // Down
 	if (CP_Input_KeyDown(KEY_W)) dy -= speed * dt;  // Up
@@ -340,7 +377,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		player1->y = (B_y * 100) - 35 - 0.001f;
+		player1->y = (B_y * tileS) - (playerS / 2.0) - 0.001f;
 		dy = 0;
 		//player1->y -= speed * CP_System_GetDt();
 	}
@@ -348,7 +385,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		player1->y = (B_y * 100) + 35 + 0.001f;
+		player1->y = (B_y * tileS) + (playerS / 2.0) + 0.001f;
 		dy = 0;
 		//player1->y += speed * CP_System_GetDt();
 	}

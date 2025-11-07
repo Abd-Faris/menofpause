@@ -11,14 +11,14 @@ struct obj {
 #define Max_entity 100
 //enums
 enum state {
-	ground,
-	wall,
-	user,
-	gate,
-	key,
-	enemy,
-	end,
-	checkpoint
+	ground,		//0
+	wall,		//1
+	user,		//2
+	gate,		//3
+	key,		//4
+	enemy,		//5
+	end,		//6
+	checkpoint	//7
 };
 
 

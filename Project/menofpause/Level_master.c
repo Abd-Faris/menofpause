@@ -4,6 +4,7 @@
 #include "enemy.h"
 #include "Levels.h"
 #include "Levels_Var.h"
+#include "newmainmenu.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -24,7 +25,6 @@ void Level_master_Init(void) {}
 void Level_master_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
 	//change level
-
 	level_select();
 
 }
@@ -37,11 +37,13 @@ void level_select(void) {
 	case 1: //level screen
 		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); break;
 	case 11: //level 1
-		//CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
+		CP_Engine_SetNextGameState(Level_1_Init, Level_1_Update, Level_1_Exit); break;
 	case 21: //level 2
 		CP_Engine_SetNextGameState(Level_2_Init, Level_2_Update, Level_2_Exit); break;
 	case 31: //level 3
 		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+	default: //default case
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 }
 //triggers next level
