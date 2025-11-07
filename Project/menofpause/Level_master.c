@@ -6,11 +6,13 @@
 #include "Levels_Var.h"
 #include <stdlib.h>
 #include <stdio.h>
+
 CP_Font pixel;
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
 int screen = 1;
 int diff;
+int die = 0;
 
 
 //declarations (we need this trust me frfr)
@@ -84,3 +86,12 @@ void difficulty(int game_diff) {
 int game_difficulty(void) {
 	return diff;
 }
+
+void death_count(void) {
+
+	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+	CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
+	char buffer[255] = { 0 };
+	sprintf_s(buffer, 255, "Deaths : %d", die);
+	CP_Font_DrawText(buffer, 1400, 50);
+	}

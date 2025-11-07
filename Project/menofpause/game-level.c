@@ -62,17 +62,12 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 
 }
 
-//DUE FOR REMOVAL
 void drawkey(CP_Vector* key, int* mapS) {
 
 	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
-	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
-	//CP_Settings_Fill(yellow);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
 }
 
 void drawkeyabove(CP_Vector* key, int* mapS) {
@@ -82,10 +77,6 @@ void drawkeyabove(CP_Vector* key, int* mapS) {
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, (key->y) - posK, szX, szY, 255);
-	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
-	//CP_Settings_Fill(yellow);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
 }
 
 void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys) {
@@ -107,10 +98,6 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
-	//CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
-	//CP_Settings_Fill(yellow);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(key->x, key->y, 50.0f, 50.0f);
 }
 
 void drawgate(CP_Vector* gate, int* mapS) {
@@ -119,10 +106,6 @@ void drawgate(CP_Vector* gate, int* mapS) {
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
-	//CP_Color red = CP_Color_Create(255, 0, 0, 255);
-	//CP_Settings_Fill(red);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(gate->x, gate->y, 25.0f, 100.0f);
 }
 
 void drawgend(CP_Vector* end, int* mapS) {
@@ -131,10 +114,6 @@ void drawgend(CP_Vector* end, int* mapS) {
 	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
-	//CP_Color green = CP_Color_Create(0, 255, 0, 255);
-	//CP_Settings_Fill(green);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(end->x, end->y, 100.0f, 100.0f);
 }
 
 void drawgportal (CP_Vector* portal, int* mapS) {
@@ -156,11 +135,6 @@ void drawgportal (CP_Vector* portal, int* mapS) {
 		case 2: CP_Image_Draw(portalpng, portal->x, portal->y, 130, 130, 255); break;
 		case 3: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
 	}
-	
-	//CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
-	//CP_Settings_Fill(turquoise);
-	//CP_Settings_RectMode(CP_POSITION_CENTER);
-	//CP_Graphics_DrawRect(portal->x, portal->y, 100.0f, 100.0f);
 }
 
 void drawportalkey(CP_Vector* key, int* mapS) {
