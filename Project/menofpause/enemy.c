@@ -141,10 +141,10 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 	}
 }
 
-int collisionenemy(CP_Vector * player, struct enemy* pos) {
+int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	
-	float halfA = 70 / 2.0;
-	float halfB = 70 / 2.0;
+	float halfA = (size * 0.7) / 2.0;
+	float halfB = (size * 0.7) / 2.0;
 
 	// Check overlap along x and y axes
 	if (fabs(player->x - pos->x) <= (halfA + halfB) &&

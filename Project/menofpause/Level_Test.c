@@ -16,13 +16,14 @@ struct obj {
 	CP_Vector position;
 };
 
-int dir0 = 0;
-int usercount = 0;
-int keycount = 0;
-int gatecount = 0;
-int endcount = 0;
-int enemycount = 0;
-int playerKeys0 = 0;
+int usercount;
+int keycount;
+int gatecount;
+int endcount;
+int enemycount;
+int playerKeys0;
+float currentElapsedTime ;
+static float totalElapsedTime ;
 
 struct obj userinfo, gateinfo[Max_entity], endinfo;
 struct Position keyinfo[Max_entity];
@@ -31,9 +32,16 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Assets/map3.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Assets/map4.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAP_SIZE, mapfile);
 	fclose(mapfile);
+
+	usercount = 0;
+	keycount = 0;
+	gatecount = 0;
+	endcount = 0;
+	enemycount = 0;
+	playerKeys0 = 0;
 
 	userinfo.id = 0;
 	userinfo.position.x = -1000;
@@ -129,17 +137,25 @@ void Level_Test_Update(void)
 
 	for (int i = 0; i < enemycount; i++) {
 		enemytest(&enemyinfo[i], mapS, map0, mapX);
-		if (collisionenemy(&userinfo.position, &enemyinfo[i]) == 1) {
+		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
 			player_death(keyinfo, keycount, &playerKeys0);
 			userinfo.position = spawnpos;
 		};
 	}
 	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	//player(&playerpos, map2S, map2, map2X);
-	if (collisionenemy(&userinfo.position, &enemyinfo[0]) == 1) {
+	if (collisionenemy(&userinfo.position, mapS, &enemyinfo[0]) == 1) {
 		player_death(keyinfo, keycount, &playerKeys0);
 		userinfo.position = spawnpos;
 	};
+
+	currentElapsedTime = CP_System_GetDt();
+	totalElapsedTime = 0;
+	totalElapsedTime += currentElapsedTime;
+	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+	char buffer[16] = { 0 };
+	sprintf_s(buffer, 16, "%.2f", totalElapsedTime);
+	CP_Font_DrawText(buffer, 100.0f, 40.0f);
 
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
@@ -161,4 +177,6 @@ void Level_Test_Exit(void)
 		enemyinfo[i].x = -1000;
 		enemyinfo[i].y = -1000;
 	}
+	currentElapsedTime = 0;
+	totalElapsedTime = 0;
 }

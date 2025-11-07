@@ -77,14 +77,14 @@ void Level_2_Update(void)
 
 	for (int i = 0; i < 2; i++) {
 		enemytest(&enemylvl2[i], map2S, map2, map2X);
-		if (collisionenemy(&playerpos, &enemylvl2[i]) == 1) {
+		if (collisionenemy(&playerpos, map2S, &enemylvl2[i]) == 1) {
 			player_death(level2K, KEYS, &playerKeys2);
 			playerpos = CP_Vector_Set(150, 450);
 		};
 	}
 	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	//player(&playerpos, map2S, map2, map2X);
-	if (collisionenemy(&playerpos, &enemypos) == 1) {
+	if (collisionenemy(&playerpos,map2, &enemypos) == 1) {
 		player_death(level2K, KEYS, &playerKeys2);
 		playerpos = CP_Vector_Set(150, 450);
 	};

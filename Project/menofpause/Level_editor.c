@@ -22,6 +22,20 @@ int buttonsize = 130;
 int map[144] = { 0 };
 int angle = 0;
 
+void Button(int type,CP_Color buttonC, CP_Color textC, CP_Vector position, int size, char const* text) {
+	if (numberstate == type) {
+		CP_Settings_Stroke(textC);
+	}
+	else CP_Settings_NoStroke();
+
+	CP_Settings_Fill(buttonC);
+	CP_Graphics_DrawRect(position.x, position.y, size, size); //easy button
+	CP_Settings_NoFill();
+
+	CP_Settings_Fill(textC);
+	CP_Font_DrawText(text, position.x, position.y - 30);
+	CP_Settings_NoFill();
+}
 
 
 void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
@@ -361,93 +375,16 @@ void Level_editor_Update(void) {
 			numberstate = end;
 		}
 	}
-	
-	if (numberstate == wall) {
-		CP_Settings_Stroke(black);
-	}else CP_Settings_NoStroke();
-
-		CP_Settings_Fill(white);
-		CP_Graphics_DrawRect(wallbutton.x, wallbutton.y, buttonsize, buttonsize); //easy button
-		CP_Settings_NoFill();
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("wall", wallbutton.x, wallbutton.y - 30);
-		CP_Settings_NoFill();
-	
-
-	if (numberstate == user) {
-		CP_Settings_Stroke(black);
-	}else CP_Settings_NoStroke();
-
-	CP_Settings_Fill(blue);
-	CP_Graphics_DrawRect(userbutton.x, userbutton.y, buttonsize, buttonsize); //easy button
-	CP_Settings_NoFill();
-
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("player", userbutton.x, userbutton.y - 30);
-	CP_Settings_NoFill();
-	
-
-	if (numberstate == gate) {
-		CP_Settings_Stroke(black);
-	}
-	else CP_Settings_NoStroke();
-
-
-	CP_Settings_Fill(gold);
-	CP_Graphics_DrawRect(gatebutton.x, gatebutton.y, buttonsize, buttonsize); //easy button
-	CP_Settings_NoFill();
-
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("gate", gatebutton.x, gatebutton.y - 30);
-	CP_Settings_NoFill();
-
-	if (numberstate == key) {
-		CP_Settings_Stroke(black);
-	}
-	else CP_Settings_NoStroke();
-
-	CP_Settings_Fill(yellow);
-	CP_Graphics_DrawRect(keybutton.x, keybutton.y, buttonsize, buttonsize); //easy button
-	CP_Settings_NoFill();
-
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("key", keybutton.x, keybutton.y - 30);
-	CP_Settings_NoFill();
-
-	if (numberstate == enemy) {
-		CP_Settings_Stroke(black);
-	}
-	else CP_Settings_NoStroke();
-
-
-	CP_Settings_Fill(red);
-	CP_Graphics_DrawRect(enemybutton.x, enemybutton.y, buttonsize, buttonsize); //easy button
-	CP_Settings_NoFill();
-
+	Button(wall,white, black, wallbutton, buttonsize, "wall");
+	Button(user,blue, black, userbutton, buttonsize, "player");
+	Button(gate,gold, black, gatebutton, buttonsize, "gate");
+	Button(key,yellow, black, keybutton, buttonsize, "key");
+	Button(enemy,red, black, enemybutton, buttonsize, "enemy");
 	CP_Settings_Stroke(black);
 	CP_Settings_Fill(black);
 	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10) - 30, enemybutton.x - 20, (enemybutton.y + 10) + 15, enemybutton.x + 20, (enemybutton.y + 10) + 15, angle);
-
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("enemy", enemybutton.x, enemybutton.y - 30);
-	CP_Settings_NoFill();
-
-	if (numberstate == end) {
-		CP_Settings_Stroke(black);
-	}
-	else CP_Settings_NoStroke();
-
-
-	CP_Settings_Fill(green);
-	CP_Graphics_DrawRect(endbutton.x, endbutton.y, buttonsize, buttonsize); //easy button
-	CP_Settings_NoFill();
-
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("end", endbutton.x, endbutton.y - 30);
-	CP_Settings_NoFill();
 	
-
+	Button(end,green, black, endbutton, buttonsize, "end");
 	
 	if (CP_Input_KeyDown(KEY_S)) {
 		FILE* mapfile = fopen("Assets/map4.txt", "w");
@@ -460,6 +397,7 @@ void Level_editor_Update(void) {
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;
 	}
+	
 }
 
 void Level_editor_Exit(void) {
