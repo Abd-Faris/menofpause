@@ -99,5 +99,8 @@ void timer(void) {
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	char buffer[16] = { 0 };
 	sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
-	CP_Font_DrawText(buffer, 150.0f, 40.0f);
+	CP_Color black = CP_Color_Create(255, 255, 255, 255);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(buffer, 125.0f, 40.0f);
+
 }
