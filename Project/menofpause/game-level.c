@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "Levels.h"
+#include <stdio.h>
 
 CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
 
@@ -22,6 +23,9 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 		for (x = 0; x < *mapX; x++) {//check for collum
 
 			CP_Settings_ImageMode(CP_POSITION_CENTER);
+			CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+			CP_Settings_TextSize(30.f);
 			CP_Settings_NoStroke();
 			
 			xo = (x * *mapS);
@@ -50,6 +54,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			case 5: //endpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
 				break;
 			case 7: //checkpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);

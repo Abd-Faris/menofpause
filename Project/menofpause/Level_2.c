@@ -15,7 +15,7 @@ int map2[] =
 {
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-	1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+	1,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,
 	1,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,
 	1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,
 	1,0,0,0,0,0,0,0,0,0,0,0,3,0,5,1,
@@ -27,13 +27,17 @@ int map2[] =
 
 //KEYS
 int playerKeys2; //num of keys player has
-#define KEYS (1) //change this to match num of keys in level
-struct Position level2K[KEYS] = {
+#define KEYS2 (1) //change this to match num of keys in level
+struct Position level2K[KEYS2] = {
 	{ 1450.0f, 350.0f, 1 },
 };
 struct enemy enemylvl2[2] = {
 	{1050, 450, 3, 0},
 	{950, 450, 3, 1},
+};
+#define CP2 (1)
+struct Position chkpt2[CP2] = {
+	{ 1450.0f, 250.0f },
 };
 
 void Level_2_Init(void)
@@ -65,7 +69,7 @@ void Level_2_Update(void)
 	
 	// --------------------------- DRAWING ------------------------
 	// Keys
-	for (int i = 0; i < KEYS; i++) {
+	for (int i = 0; i < KEYS2; i++) {
 		drawkeygame(&playerpos, &(level2K[i]), &map2S, &playerKeys2);
 	}
 	// Lock
@@ -79,13 +83,13 @@ void Level_2_Update(void)
 	for (int i = 0; i < 2; i++) {
 		enemytest(&enemylvl2[i], map2S, map2, map2X);
 		if (collisionenemy(&playerpos, map2S, &enemylvl2[i]) == 1) {
-			player_death(level2K, KEYS, &playerKeys2);
+			player_death(level2K, KEYS2, &playerKeys2);
 			playerpos = CP_Vector_Set(150, 450);
 		};
 	}
 	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	if (collisionenemy(&playerpos,map2, &enemypos) == 1) {
-		player_death(level2K, KEYS, &playerKeys2);
+		player_death(level2K, KEYS2, &playerKeys2);
 		playerpos = CP_Vector_Set(150, 450);
 	};
 	timer();
@@ -98,7 +102,7 @@ void Level_2_Update(void)
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		player_death(level2K, KEYS, &playerKeys2);
+		player_death(level2K, KEYS2, &playerKeys2);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 	}
 }
