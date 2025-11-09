@@ -14,13 +14,12 @@ CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,endbutton;
 
 int numberstate;
 //int mapX = 32, mapY = 18, mapS = 50;
-//int map[576] = { 0 };
+int mapX , mapY, mapS;
+int map[MAX_MAP_SIZE] = { 0 };
 int tempcount[5] = { 0,0,0,0,0 };
-int mapX = 16, mapY = 9, mapS = 100;
-int mapSe = 90;
+int mapSe;
 int buttonsize = 130;
-int map[144] = { 0 };
-int angle = 0;
+int angle;
 
 void Button(int type,CP_Color buttonC, CP_Color textC, CP_Vector position, int size, char const* text) {
 	if (numberstate == type) {
@@ -214,10 +213,6 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
-
-				CP_Settings_TextSize(30.f);
-				CP_Settings_Fill(black);
-				CP_Font_DrawText("player", xo + *mapS / 2, yo + *mapS / 2);
 				break;
 			case gate:
 				CP_Settings_Fill(gold);   //gate
@@ -226,10 +221,6 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
-
-				CP_Settings_TextSize(30.f);
-				CP_Settings_Fill(black);
-				CP_Font_DrawText("gate", xo + *mapS / 2, yo + *mapS / 2);
 				break;
 			case key:
 				CP_Settings_Fill(yellow); //key
@@ -238,10 +229,6 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
-
-				CP_Settings_TextSize(30.f);
-				CP_Settings_Fill(black);
-				CP_Font_DrawText("key", xo + *mapS / 2, yo + *mapS / 2);
 				break;
 			case enemy:
 				CP_Settings_Fill(red);    //enemy
@@ -251,11 +238,8 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
 
-				CP_Settings_TextSize(30.f);
-				CP_Settings_Fill(black);
-				CP_Font_DrawText("enemy", xo + *mapS / 2, (yo + *mapS / 2)-15);
 				int smallangle;
-				int Mx= ((map[y * *mapX + x]) % 100)/10;
+				int Mx= ((map[y * *mapX + x]) % 100) / 10;
 				int My= ((map[y * *mapX + x]) % 100) % 10;
 				if (Mx==3 && My==1) {
 					smallangle =0;
@@ -281,9 +265,11 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				if (Mx == 1 && My == 1) {
 					smallangle = 315;
 				}
+				float trix = xo + *mapS / 2;
+				float triy = yo + *mapS / 2;
 				CP_Settings_Stroke(black);
 				CP_Settings_Fill(black);
-				CP_Graphics_DrawTriangleAdvanced(xo + *mapS / 2, (((yo + *mapS / 2) + 15) + 15) - 40, xo + *mapS / 2 - 15, (((yo + *mapS / 2) + 15) + 10), xo + *mapS / 2 + 15, (((yo + *mapS / 2) + 15) + 10), smallangle);
+				CP_Graphics_DrawTriangleAdvanced(trix, triy - ((*mapS / 10)*4), trix - (*mapS / 4), triy + ((*mapS /10) * 2), trix + (*mapS / 4), triy + ((*mapS / 10) * 2), smallangle);
 				break;
 			case end:
 				CP_Settings_Fill(green);  //end
@@ -292,10 +278,6 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
-
-				CP_Settings_TextSize(30.f);
-				CP_Settings_Fill(black);
-				CP_Font_DrawText("end", xo + *mapS / 2, yo + *mapS / 2);
 				break;
 			default:
 				CP_Settings_Fill(grey);
@@ -312,14 +294,22 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 
 void Level_editor_Init(void) {
 	int x = 0, y = 0;
+	mapS = 50;
+	mapX = 1600/mapS;
+	mapY = 900/mapS; 
+	mapSe = (mapS*0.9);
+	angle = 0;
 	numberstate = wall;
+
 	for (y = 0; y < mapY; y++) {// check for row
 		for (x = 0; x < mapX; x++) {//check for collum
 			map[y * mapX + x]=wall;
 		}
 	}
+
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+
 	float buttonscale = 0.09;
 	wallbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * buttonscale); // vector of button 1
 	userbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale+0.16)); // vector of button 2
@@ -334,7 +324,7 @@ void Level_editor_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
 	if (CP_Input_KeyDown(KEY_R)) {
 		FILE* mapfile = fopen("Assets/map4.txt", "r");
-		fread(map, sizeof(int), MAP_SIZE, mapfile);
+		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 	}
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
@@ -388,12 +378,12 @@ void Level_editor_Update(void) {
 	
 	if (CP_Input_KeyDown(KEY_S)) {
 		FILE* mapfile = fopen("Assets/map4.txt", "w");
-		fwrite(map,sizeof(int), MAP_SIZE,mapfile);
+		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
 			FILE* mapfile = fopen("Assets/map4.txt", "w");
-			fwrite(map, sizeof(int), MAP_SIZE, mapfile);
+			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;
 	}

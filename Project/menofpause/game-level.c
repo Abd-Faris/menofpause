@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "Levels.h"
+#include "Levels_Var.h"
 #include <stdio.h>
 
 CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;

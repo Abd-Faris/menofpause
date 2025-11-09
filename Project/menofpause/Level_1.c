@@ -5,6 +5,7 @@
 #include "control.h" //player(), levelNext()
 #include "enemy.h"
 #include "Levels.h" //drawmap(), drawkey(), drawgate(), drawgend()
+#include "Levels_Var.h"
 #include "newmainmenu.h"
 
 //int dir1 = 0;, key = 0;

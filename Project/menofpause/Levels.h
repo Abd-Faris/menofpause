@@ -1,25 +1,4 @@
-//structs
-struct Position {
-	float x;
-	float y;
-	int print; //boolean to print asset
-};
-struct obj {
-	int id;
-	CP_Vector position;
-};
-#define Max_entity 100
-//enums
-enum state {
-	ground,		//0
-	wall,		//1
-	user,		//2
-	gate,		//3
-	key,		//4
-	enemy,		//5
-	end,		//6
-	checkpoint	//7
-};
+
 
 
 //Level_Menu.c

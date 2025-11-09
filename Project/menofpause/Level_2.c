@@ -5,6 +5,7 @@
 #include "control.h"
 #include "enemy.h"
 #include "Levels.h"
+#include "Levels_Var.h"
 #include "newmainmenu.h"
 #include <stdio.h>
 
