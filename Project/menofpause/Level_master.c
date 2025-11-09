@@ -43,6 +43,7 @@ void level_select(void) {
 	case 31: //level 3
 		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
 	default: //default case
+		screen = 1, die = 0;
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 }
@@ -67,9 +68,10 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	for (int i = 0; i < keysize; i++) {
 		keys[i].print = 1;
 	}
-	//remove keys from
+	//remove keys from player
 	*playerkeys = 0;
-	//respawn player
+	//increment death count
+	die++;
 }
 
 

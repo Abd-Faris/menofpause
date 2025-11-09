@@ -25,9 +25,10 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 
 	float dt = CP_System_GetDt(); // finds deltatime
 
+	//determines game difficulty
 	int speed_scalar = 1;
 	int diff = game_difficulty();
-	if (diff > 0) {
+	if (diff > 0) { //increases enemy speed if diff is not easy
 		speed_scalar *= 1.5;
 	}
 	int speed = (300 * (tileS / 100.0f)) * speed_scalar;
@@ -68,7 +69,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 
 
 	//D MOVEMENT RIGHT
-//if wall is present on the right of TR || BR corners
+	//if wall is present on the right of TR || BR corners
 	if (dx > 0 && (TR == 1 || BR == 1)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
@@ -162,8 +163,9 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 
 int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	
-	float halfA = (size * 0.7) / 2.0;
-	float halfB = (size * 0.7) / 2.0;
+	float scalar = size / 100.0f;
+	float halfA = (scalar * 0.7) / 2.0;
+	float halfB = (scalar * 0.7) / 2.0;
 
 	// Check overlap along x and y axes
 	if (fabs(player->x - pos->x) <= (halfA + halfB) &&

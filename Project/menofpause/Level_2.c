@@ -75,11 +75,12 @@ void Level_2_Update(void)
 	// Lock
 	if (playerKeys2) drawkeyabove(&playerpos, &map2S);
 	//Player
-	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
-	//player(&playerpos, map2S, map2, map2X); //OLD player function
+	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);	
+	//Checkpoint
+	//cp_collide(&playerpos, map2S, map2, map2X);
 	//Endpoint
 	levelNext(&playerpos, map2S, map2, map2X);
-
+	//Enemy
 	for (int i = 0; i < 2; i++) {
 		enemytest(&enemylvl2[i], map2S, map2, map2X);
 		if (collisionenemy(&playerpos, map2S, &enemylvl2[i]) == 1) {
@@ -87,16 +88,10 @@ void Level_2_Update(void)
 			playerpos = CP_Vector_Set(150, 450);
 		};
 	}
-	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
-	if (collisionenemy(&playerpos,map2, &enemypos) == 1) {
-		player_death(level2K, KEYS2, &playerKeys2);
-		playerpos = CP_Vector_Set(150, 450);
-	};
+	//Time
 	timer();
-	
+	//Deaths
 	death_count();
-
-	levelNext(&playerpos, map2S, map2, map2X);
 
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))

@@ -308,10 +308,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//init dy and dx (velocity vectors)
 	int dx = 0, dy = 0;
 	//handle change in x and y (movement)
-	if (CP_Input_KeyDown(KEY_D)) 
-	{
-		dx += speed * dt;  // Right
-	}
+	if (CP_Input_KeyDown(KEY_D)) dx += speed * dt;  // Right
 	if (CP_Input_KeyDown(KEY_A)) dx -= speed * dt;  // Left
 	if (CP_Input_KeyDown(KEY_S)) dy += speed * dt;  // Down
 	if (CP_Input_KeyDown(KEY_W)) dy -= speed * dt;  // Up

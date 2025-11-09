@@ -29,7 +29,7 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Assets/map11.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Assets/map4.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAP_SIZE, mapfile);
 	fclose(mapfile);
 
