@@ -102,7 +102,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		pos->y = (B_y * 100) - 35 - 0.001f;
+		pos->y = (B_y * tileS) - (playerS / 2.0) - 0.001f;
 		dy = 0;
 
 		pos->movementY = 1;
@@ -112,7 +112,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		pos->y = (B_y * 100) + 35 + 0.001f;
+		pos->y = (B_y * tileS) + (playerS / 2.0) + 0.001f;
 		dy = 0;
 		pos->movementY = 0;
 		//player1->y += speed * CP_System_GetDt();
@@ -121,6 +121,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 
 }
 
+//NOT IN USE
 void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 
 	CP_Color red = CP_Color_Create(255, 0, 0, 255);
