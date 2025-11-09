@@ -5,11 +5,20 @@
 
 CP_Font myfont;
 CP_Vector ebutton, mbutton, hbutton, hcbutton, leveltbutton, levelebutton;
-CP_Image levelmenubg;
+CP_Image levelmenubg, levelbutton1, levelbutton2, levelbutton3, levelbutton4;
 
 
 void Level_Menu_Init(void)
+
 {
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	levelmenubg = CP_Image_Load("Assets/graphics/walltexture.png");
+	levelbutton1 = CP_Image_Load("Assets/graphics/levelmenubutton1.png");
+	levelbutton2 = CP_Image_Load("Assets/graphics/levelmenubutton2.png");
+	levelbutton3 = CP_Image_Load("Assets/graphics/levelmenubutton3.png");
+	levelbutton4 = CP_Image_Load("Assets/graphics/levelmenubutton4.png");
+
+
 	myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
 
 	CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
@@ -31,56 +40,43 @@ void Level_Menu_Init(void)
 
 void Level_Menu_Update(void)
 {
-	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255)); // makes background grey
+	CP_Image_Draw(levelmenubg, 800, 450, CP_Image_GetWidth(levelmenubg), CP_Image_GetHeight(levelmenubg), 255);
 
 	CP_Font_Set(myfont);// sets the font
-
 	
 	//new buttons
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(ebutton.x, ebutton.y, 275, 275); //easy button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton1, 237.5, 230, 300, 300, 255); //easybutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Easy", ebutton.x, ebutton.y);
 	CP_Settings_NoFill();
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(mbutton.x, mbutton.y, 275, 275); //medium button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton1, 612.5, 230, 300, 300, 255); //mediumbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Medium", mbutton.x, mbutton.y);
 	CP_Settings_NoFill();
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(hbutton.x, hbutton.y, 275, 275); //hard button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton1, 987.5, 230, 300, 300, 255); //hardbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Hard", hbutton.x, hbutton.y);
 	CP_Settings_NoFill();
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(hcbutton.x, hcbutton.y, 275, 275); //hc button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton1, 1362.5, 230, 300, 300, 255); //hcbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Hardcore", hcbutton.x, hcbutton.y);
 	CP_Settings_NoFill();
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(levelebutton.x, levelebutton.y, 400, 300); //level edit button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton3, 450, 650, 500, 300, 255); //testbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Level Editor",levelebutton.x, levelebutton.y);
 	CP_Settings_NoFill();
 
-	CP_Settings_Fill(CP_Color_Create(255, 50, 50, 255));
-	CP_Graphics_DrawRect(leveltbutton.x, leveltbutton.y, 400, 300); //level test button
-	CP_Settings_NoFill();
+	CP_Image_Draw(levelbutton3, 1150, 650, 500, 300, 255); //editbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("Level Testor", leveltbutton.x, leveltbutton.y);

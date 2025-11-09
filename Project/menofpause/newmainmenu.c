@@ -4,8 +4,9 @@
 #include "mainmenu.h"
 #include "debugmenu.h"
 
-CP_Image mainmenubg, playbutton, exitbutton, creditbutton, playbutton2, exitbutton2, creditbutton2, gamelogo, playeridle, enemyidle;
+CP_Image mainmenubg, mainmenubutton, mainmenubutton2, gamelogo, playeridle, enemyidle;
 CP_Sound menu = NULL;
+CP_Font myfont;
 int opacity, opacity2, opacity3;
 
 //frees music
@@ -15,16 +16,16 @@ void freeMusic(void) {
 
 void New_Main_Menu_Init(void){
 
+	myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
+	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+	CP_Settings_TextSize(CP_System_GetWindowWidth() / 21.0f);
+
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	mainmenubg = CP_Image_Load("Assets/graphics/walltexture.png");
-	playbutton = CP_Image_Load("Assets/graphics/play button_1.png");
-	exitbutton = CP_Image_Load("Assets/graphics/exit_1.png");
-	creditbutton = CP_Image_Load("Assets/graphics/credits_1.png");
+	mainmenubutton = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	enemyidle = CP_Image_Load("Assets/graphics/enemy idle.png");
-	playbutton2 = CP_Image_Load("Assets/graphics/play button_2.png");
-	exitbutton2 = CP_Image_Load("Assets/graphics/exit_2.png");
-	creditbutton2 = CP_Image_Load("Assets/graphics/credits_2.png");
+	mainmenubutton2 = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
 	gamelogo = CP_Image_Load("Assets/graphics/game logo.png");
 	static float opacity = 0;
 	static float opacity2 = 0;
@@ -38,7 +39,7 @@ void New_Main_Menu_Init(void){
 
 void New_Main_Menu_Update(void) {
 
-
+	CP_Font_Set(myfont);
 	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 	float dt = CP_System_GetDt();
 
@@ -71,23 +72,42 @@ void New_Main_Menu_Update(void) {
 		if (opacity3 > 255) opacity3 = 255;
 	}
 	*/
+	
 
-	CP_Image_Draw(playbutton, 120, 630, 350, 130, 255);//(int)opacity3
-	CP_Image_Draw(exitbutton, 1120, 630, 350, 130, 255);// (int)opacity3)
-	CP_Image_Draw(creditbutton, 620, 630, 350, 130, 255); //fade buttons (int)opacity3
+	CP_Image_Draw(mainmenubutton, 120, 630, 350, 130, 255);//(int)opacity3
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("PLAY", 295, 715);
+	CP_Settings_NoFill();
+
+	CP_Image_Draw(mainmenubutton, 1120, 630, 350, 130, 255);// (int)opacity3)
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("EXIT", 1295, 715);
+	CP_Settings_NoFill();
+
+	CP_Image_Draw(mainmenubutton, 620, 630, 350, 130, 255); //fade buttons (int)opacity3
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("CREDITS", 800, 715);
+	CP_Settings_NoFill();
 
 	//if (opacity3 == 255) {
 
 		if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Image_Draw(playbutton2, 120, 630, 350, 130, 255);
+			CP_Image_Draw(mainmenubutton2, 120, 630, 350, 130, 255);
+			CP_Font_DrawText("PLAY", 295, 715);
 		}
 
 		if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Image_Draw(exitbutton2, 1120, 630, 350, 130, 255);
+			CP_Image_Draw(mainmenubutton2, 1120, 630, 350, 130, 255);
+			CP_Font_DrawText("EXIT", 1295, 715);
 		}
 
 		if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			CP_Image_Draw(creditbutton2, 620, 630, 350, 130, 255);
+			CP_Image_Draw(mainmenubutton2, 620, 630, 350, 130, 255);
+			CP_Font_DrawText("CREDITS", 800, 715);
+
 		}
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click

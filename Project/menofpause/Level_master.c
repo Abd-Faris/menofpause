@@ -24,7 +24,6 @@ void level_select(void);
 void Level_master_Init(void) {}
 
 void Level_master_Update(void) {
-	CP_Graphics_ClearBackground(CP_Color_Create(200, 200, 240, 255));
 	//change level
 	level_select();
 
