@@ -31,33 +31,27 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			
 			xo = (x * *mapS);
 			yo = (y * *mapS);
-			/*
-			0 - playable area
-			1 - wall
-			2 - player
-			3 - lock (stays open on death)
-			5 - end
-			7 - checkpoint
-			*/
+
+			//SEE LEVELS_VAR FOR TYPE ENUM
 			//default background
 			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 			switch (map[y * *mapX + x]) {
-			case 0: //playable area
+			case ground: //playable area
 				break;
-			case 1: //wall
+			case wall: //wall
 				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
 				break;
 			
-			case 3: //lock over playable area
+			case gate: //lock over playable area
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(lock, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				break;
-			case 5: //endpoint
+			case end: //endpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
 				break;
-			case 7: //checkpoint
+			case checkpoint: //checkpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				break;			

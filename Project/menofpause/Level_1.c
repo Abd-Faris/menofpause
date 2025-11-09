@@ -19,7 +19,7 @@ map1[ARRAY_SIZE] = { 0 };
 CP_Vector playerpos, gatepos, endpos;
 
 //sets spawn coords
-struct Position *home1 = {0};
+struct Position *home1;
 
 //KEYS
 int playerKeys1; //num of keys player has
@@ -36,7 +36,7 @@ void resetMap1(int mapL[]) {
 		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 		1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
 		1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
-		1,0,0,1,0,1,0,0,0,0,0,0,0,3,5,1,
+		1,0,0,1,0,1,0,0,0,0,0,0,0,3,6,1,
 		1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
 		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
