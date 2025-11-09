@@ -59,13 +59,29 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 	if (map[T_y * mapX + R_x] == checkpoint) ++hit_cp;
 	if (map[T_y * mapX + L_x] == checkpoint) ++hit_cp;
 	if (map[B_y * mapX + R_x] == checkpoint) ++hit_cp;
-	if (map[B_y * mapX + R_x] == checkpoint) ++hit_cp;
+	if (map[B_y * mapX + L_x] == checkpoint) ++hit_cp;
 
-	//end function computation if less than 2 corners intersect
-	if (hit_cp < 2) return;
+	//end function computation if less than 1 corner intersect
+	if (hit_cp < 1) return;
 	//set player home to x and y of cp
 	//B_y * tileS
 	//R_x * tileS
+	if (map[T_y * mapX + R_x] == checkpoint) {
+		home->x = R_x * tileS + (tileS / 2);
+		home->y = T_y * tileS + (tileS / 2);
+	}
+	if (map[T_y * mapX + L_x] == checkpoint) {
+		home->x = L_x * tileS + (tileS / 2);
+		home->y = T_y * tileS + (tileS / 2);
+	}
+	if (map[B_y * mapX + R_x] == checkpoint) {
+		home->x = R_x * tileS + (tileS / 2);
+		home->y = B_y * tileS + (tileS / 2);
+	}
+	if (map[B_y * mapX + L_x] == checkpoint) {
+		home->x = L_x * tileS + (tileS / 2);
+		home->y = B_y * tileS + (tileS / 2);
+	}
 
 }
 
@@ -105,7 +121,7 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	if (map[B_y * mapX + R_x] == end) ++hit_end;
 
 	//hit endpoint if count is 2 or more
-	if (hit_end > 1) {
+	if (hit_end >= 2) {
 		//trigger next level
 		next_level();
 	}
