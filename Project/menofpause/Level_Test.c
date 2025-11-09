@@ -134,14 +134,14 @@ void Level_Test_Update(void)
 	for (int i = 0; i < enemycount; i++) {
 		enemytest(&enemyinfo[i], mapS, map0, mapX);
 		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
-			player_death(keyinfo, keycount, &playerKeys0);
+			player_death(&userinfo.position, keyinfo, keycount, &playerKeys0);
 			userinfo.position = spawnpos;
 		};
 	}
 	//enemyvert(&enemypos, 70.0f, map2, map2X, &dir2);
 	//player(&playerpos, map2S, map2, map2X);
 	if (collisionenemy(&userinfo.position, mapS, &enemyinfo[0]) == 1) {
-		player_death(keyinfo, keycount, &playerKeys0);
+		player_death(&userinfo.position, keyinfo, keycount, &playerKeys0);
 		userinfo.position = spawnpos;
 	};
 
@@ -157,7 +157,7 @@ void Level_Test_Update(void)
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		player_death(keyinfo, keycount, &playerKeys0);
+		player_death(&userinfo.position, keyinfo, keycount, &playerKeys0);
 		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
 	}
 

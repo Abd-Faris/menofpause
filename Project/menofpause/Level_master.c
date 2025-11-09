@@ -68,7 +68,7 @@ void reset_game(void) {
 	level_select();
 }
 
-void player_death(struct Position keys[], int keysize, int *playerkeys) {
+void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int *playerkeys) {
 	//respawn all keys
 	for (int i = 0; i < keysize; i++) {
 		keys[i].print = 1;
@@ -77,6 +77,9 @@ void player_death(struct Position keys[], int keysize, int *playerkeys) {
 	*playerkeys = 0;
 	//increment death count
 	die++;
+	//reset player pos
+	playerpos->x = home.x;
+	playerpos->y = home.y;
 }
 
 

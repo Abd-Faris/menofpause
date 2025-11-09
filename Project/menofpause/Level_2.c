@@ -44,9 +44,12 @@ struct Position* home2;
 
 void Level_2_Init(void)
 {
+	home2 = fetchHome();
+	home2->x = 150;
+	home2->y = 450;
 	playerKeys2 = 0;
 
-	playerpos = CP_Vector_Set(150, 450);
+	playerpos = CP_Vector_Set(home2->x, home2->y);
 
 	//enemypos = CP_Vector_Set(1050, 350);
 
@@ -79,15 +82,15 @@ void Level_2_Update(void)
 	//Player
 	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);	
 	//Checkpoint
-	//cp_collide(&playerpos, map2S, map2, map2X);
+	cp_collide(&playerpos, home2, map2S, map2, map2X);
 	//Endpoint
 	levelNext(&playerpos, map2S, map2, map2X);
 	//Enemy
 	for (int i = 0; i < 2; i++) {
 		enemytest(&enemylvl2[i], map2S, map2, map2X);
 		if (collisionenemy(&playerpos, map2S, &enemylvl2[i]) == 1) {
-			player_death(level2K, KEYS2, &playerKeys2);
-			playerpos = CP_Vector_Set(150, 450);
+			player_death(&playerpos, level2K, KEYS2, &playerKeys2);
+			//playerpos = CP_Vector_Set(150, 450);
 		};
 	}
 	//Time
@@ -99,7 +102,7 @@ void Level_2_Update(void)
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		player_death(level2K, KEYS2, &playerKeys2);
+		player_death(&playerpos, level2K, KEYS2, &playerKeys2);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 	}
 }

@@ -91,7 +91,7 @@ void Level_1_Update(void)
 	{
 		resetMap1(map1);
 		reset_game();
-		player_death(level1K, KEYS, &playerKeys1);
+		player_death(&playerpos, level1K, KEYS, &playerKeys1);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 	}
 }
