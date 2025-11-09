@@ -26,6 +26,7 @@ void drawportalkey(CP_Vector* key, int* mapS);
 void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
+struct Position* fetchHome(void);
 void next_level(void);
 void next_screen(int num);
 void reset_game(void);

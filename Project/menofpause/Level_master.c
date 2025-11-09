@@ -14,6 +14,7 @@ CP_Font pixel;
 int screen = 1;
 int diff;
 int die = 0;
+struct Position home = {0, 0};
 
 
 //declarations (we need this trust me frfr)
@@ -30,6 +31,10 @@ void Level_master_Update(void) {
 }
 
 void Level_master_Exit(void) {}
+
+struct Position* fetchHome(void) {
+	return &home;
+}
 
 //checks the current level and displays the corresponding screen
 void level_select(void) {

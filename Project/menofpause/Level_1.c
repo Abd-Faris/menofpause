@@ -19,7 +19,7 @@ map1[ARRAY_SIZE] = { 0 };
 CP_Vector playerpos, gatepos, endpos;
 
 //sets spawn coords
-struct Position home1 = {0};
+struct Position *home1 = {0};
 
 //KEYS
 int playerKeys1; //num of keys player has
@@ -47,17 +47,17 @@ void resetMap1(int mapL[]) {
 	for (int i = 0; i < ARRAY_SIZE; i++) {
 		mapL[i] = map[i];
 	}
-
+	home1 = fetchHome();
 	//resets home location
-	home1.x = 150;
-	home1.y = 450;
+	home1->x = 150;
+	home1->y = 450;
 }
 
 void Level_1_Init(void)
 {
 	resetMap1(map1);
 
-	playerpos = CP_Vector_Set(home1.x, home1.y);
+	playerpos = CP_Vector_Set(home1->x, home1->y);
 
 	//keypos = CP_Vector_Set(750, 350);
 
