@@ -55,6 +55,8 @@ void resetMap1(int mapL[]) {
 
 void Level_1_Init(void)
 {
+	playerKeys1 = 0;
+
 	resetMap1(map1);
 
 	playerpos = CP_Vector_Set(home1->x, home1->y);

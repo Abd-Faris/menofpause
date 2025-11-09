@@ -1,6 +1,6 @@
 #pragma once
 void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
-void cp_collide(CP_Vector* player1, int mapS, int map[], int mapX);
+void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], int mapX);
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX);
 void player(CP_Vector* player1, int mapS, int map[], int mapX);
 void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys);
