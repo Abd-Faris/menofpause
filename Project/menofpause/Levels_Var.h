@@ -11,6 +11,10 @@ struct obj {
 	int id;
 	CP_Vector position;
 };
+struct Portal {
+	struct Position position;
+	struct Position destination;
+};
 //enums
 enum state {
 	ground,		//0

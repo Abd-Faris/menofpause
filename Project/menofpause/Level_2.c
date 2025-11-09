@@ -40,6 +40,11 @@ struct enemy enemylvl2[2] = {
 struct Position chkpt2[CP2] = {
 	{ 1450.0f, 250.0f },
 };
+#define PORT2 (2)
+struct Portal portal2[PORT2] = {
+	{{150.0f, 250.0f}, {550.0f, 250.0f}},
+	{{550.0f, 250.0f}, {150.0f, 250.0f}},
+};
 struct Position* home2;
 
 void Level_2_Init(void)
@@ -80,7 +85,11 @@ void Level_2_Update(void)
 	// Lock
 	if (playerKeys2) drawkeyabove(&playerpos, &map2S);
 	//Player
-	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);	
+	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
+	//Portals
+	//for (int i = 0; i < PORT2; i++) {
+	//	drawportal();
+	//}
 	//Checkpoint
 	cp_collide(&playerpos, home2, map2S, map2, map2X);
 	//Endpoint
