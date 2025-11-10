@@ -45,6 +45,7 @@ struct Portal portal2[PORT2] = {
 	{{150.0f, 250.0f}, {550.0f, 250.0f}},
 	{{550.0f, 250.0f}, {150.0f, 250.0f}},
 };
+float cooldown;
 struct Position* home2;
 
 void Level_2_Init(void)
@@ -55,6 +56,7 @@ void Level_2_Init(void)
 	playerKeys2 = 0;
 
 	playerpos = CP_Vector_Set(home2->x, home2->y);
+	cooldown = 0;
 
 	//enemypos = CP_Vector_Set(1050, 350);
 
@@ -77,19 +79,15 @@ void Level_2_Update(void)
 	
 	drawmap(map2, &map2X, &map2Y, &map2S);
 	
-	// --------------------------- DRAWING ------------------------
-	// Keys
+	// --------------------------- DRAWING ------------------------ //
+	// Keys on Map
 	for (int i = 0; i < KEYS2; i++) {
 		drawkeygame(&playerpos, &(level2K[i]), &map2S, &playerKeys2);
 	}
-	// Lock
+	// Key Above Player
 	if (playerKeys2) drawkeyabove(&playerpos, &map2S);
-	//Player
-	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
 	//Portals
-	//for (int i = 0; i < PORT2; i++) {
-	//	drawportal();
-	//}
+	drawportal(&playerpos, portal2, PORT2, map2S, &cooldown);
 	//Checkpoint
 	cp_collide(&playerpos, home2, map2S, map2, map2X);
 	//Endpoint
@@ -102,6 +100,10 @@ void Level_2_Update(void)
 			//playerpos = CP_Vector_Set(150, 450);
 		};
 	}
+	//Player - ALWAYS LAST TO BE PRINTED
+	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
+	
+	// -------------- ADMIN MECHANICS -------------- //
 	//Time
 	timer();
 	//Deaths

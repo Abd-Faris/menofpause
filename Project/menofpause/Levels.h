@@ -17,6 +17,8 @@ void drawmap(int map[], int* mapX, int* mapY, int* mapS);
 void drawkey(CP_Vector* key, int* mapS);
 void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys);
 void drawkeyabove(CP_Vector* key, int* mapS);
+void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
+
 void drawgate(CP_Vector* gate, int* mapS); 
 void drawgend(CP_Vector* end, int* mapS); 
 void drawgportal(CP_Vector* portal, int* mapS); 

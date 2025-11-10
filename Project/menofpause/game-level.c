@@ -8,6 +8,8 @@ CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portal
 
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
+// ------------------------------------ MAP -------------------------------- //
+
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
@@ -66,13 +68,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 
 }
 
-void drawkey(CP_Vector* key, int* mapS) {
-
-	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
-	keypng = CP_Image_Load("Assets/graphics/key.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
-}
+// ----------------------------------- KEYS -------------------------------- //
 
 void drawkeyabove(CP_Vector* key, int* mapS) {
 
@@ -104,52 +100,60 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
 }
 
-void drawgate(CP_Vector* gate, int* mapS) {
+// --------------------------------- PORTALS ------------------------------- //
 
-	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	lock = CP_Image_Load("Assets/graphics/lock.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
-}
-
-void drawgend(CP_Vector* end, int* mapS) {
-
-	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
-}
-
-void drawgportal (CP_Vector* portal, int* mapS) {
-
-
-	float szX = 150.0f * (*mapS / 100.0f), szY = 150.0f * (*mapS / 100.0f);
+void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown) {
+	
+	//load sprites and size
+	float szX = 150.0f * (mapS / 100.0f), szY = 150.0f * (mapS / 100.0f);
 	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
 	portalpng2 = CP_Image_Load("Assets/graphics/portal_2.png");
-
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-
+	//get delta time
 	static float totalelapsed = 0.0f;
 	float dt = CP_System_GetDt();
 	totalelapsed += dt;
+	//subtract dt from cooldown if more than 0
+	if (*cooldown > 0) *cooldown -= dt;
 
-	switch ((int)totalelapsed % 4) {
-		case 0: CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255); break;
-		case 1: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
-		case 2: CP_Image_Draw(portalpng, portal->x, portal->y, 130, 130, 255); break;
-		case 3: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
+
+	//cycles and prints each portal
+	for (int i = 0; i < size; i++) {
+		//portal animation
+		switch ((int)totalelapsed % 4) {
+		case 0: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, szX, szY, 255); break;
+		case 1: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93 * szX), (0.93 * szY), 255); break;
+		case 2: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, (0.86 * szX), (0.86 * szY), 255); break;
+		case 3: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93 * szX), (0.93 * szY), 255); break;
+		}
+
+		float playerS = 70.0f * (mapS / 100.0f);
+		//if player and portal DONT collide OR cooldown not over, continue
+		if (*cooldown > 0 || !collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX, szY)) {
+			continue;
+		}
+		//teleport player to paired portal
+		switch (i % 2) {
+		case 0: //tp to i+1
+			playerpos->x = port[i + 1].position.x;
+			playerpos->y = port[i + 1].position.y;
+			break;
+		case 1: //tp to i-1
+			playerpos->x = port[i - 1].position.x;
+			playerpos->y = port[i - 1].position.y;
+			break;
+		}
+		//sets cooldown to 3 seconds
+		*cooldown = 180.0f;
 	}
+	
+	
+	
+
+	
 }
 
-void drawportalkey(CP_Vector* key, int* mapS) {
-	float szX = 50.0f * (*mapS / 100.0f), szY = 50.0f * (*mapS / 100.0f);
-	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
-
-	CP_Settings_Fill(turquoise);
-	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
-}
-
+//general collision function [ INTERNAL FUNCTION ]
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
 	//determine left right up down limit for A
 	int aleft, aright, aup, adown;
@@ -172,4 +176,65 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 	if (intersectx && intersecty) return 1;
 	return 0;
 }
+
+//TO BE DELETED
+void drawkey(CP_Vector* key, int* mapS) {
+
+	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
+}
+
+//TO BE DELETED
+void drawgate(CP_Vector* gate, int* mapS) {
+
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	lock = CP_Image_Load("Assets/graphics/lock.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
+}
+
+//TO BE DELETED
+void drawgend(CP_Vector* end, int* mapS) {
+
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
+}
+
+//TO BE DELETED
+void drawgportal (CP_Vector* portal, int* mapS) {
+
+
+	float szX = 150.0f * (*mapS / 100.0f), szY = 150.0f * (*mapS / 100.0f);
+	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
+	portalpng2 = CP_Image_Load("Assets/graphics/portal_2.png");
+
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+
+	static float totalelapsed = 0.0f;
+	float dt = CP_System_GetDt();
+	totalelapsed += dt;
+
+	switch ((int)totalelapsed % 4) {
+		case 0: CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255); break;
+		case 1: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
+		case 2: CP_Image_Draw(portalpng, portal->x, portal->y, 130, 130, 255); break;
+		case 3: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
+	}
+}
+
+//TO BE DELETED
+void drawportalkey(CP_Vector* key, int* mapS) {
+	float szX = 50.0f * (*mapS / 100.0f), szY = 50.0f * (*mapS / 100.0f);
+	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
+
+	CP_Settings_Fill(turquoise);
+	CP_Settings_RectMode(CP_POSITION_CENTER);
+	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
+}
+
+
 
