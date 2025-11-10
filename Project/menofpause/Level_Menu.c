@@ -12,7 +12,7 @@ void Level_Menu_Init(void)
 
 {
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	levelmenubg = CP_Image_Load("Assets/graphics/walltexture.png");
+	levelmenubg = CP_Image_Load("Assets/graphics/mainmenubg.png");
 	levelbutton1 = CP_Image_Load("Assets/graphics/levelmenubutton1.png");
 	levelbutton2 = CP_Image_Load("Assets/graphics/levelmenubutton2.png");
 	levelbutton3 = CP_Image_Load("Assets/graphics/levelmenubutton3.png");

@@ -21,7 +21,7 @@ void New_Main_Menu_Init(void){
 	CP_Settings_TextSize(CP_System_GetWindowWidth() / 21.0f);
 
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
-	mainmenubg = CP_Image_Load("Assets/graphics/walltexture.png");
+	mainmenubg = CP_Image_Load("Assets/graphics/mainmenubg.png");
 	mainmenubutton = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	enemyidle = CP_Image_Load("Assets/graphics/enemy idle.png");

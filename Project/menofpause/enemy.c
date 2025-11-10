@@ -29,7 +29,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	int speed_scalar = 1;
 	int diff = game_difficulty();
 	if (diff > 0) { //increases enemy speed if diff is not easy
-		speed_scalar *= 1.5;
+		speed_scalar *= 2;
 	}
 	int speed = (300 * (tileS / 100.0f)) * speed_scalar;
 	int L_x, R_x, T_y, B_y;
