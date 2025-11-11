@@ -27,10 +27,10 @@ void New_Main_Menu_Init(void){
 	enemyidle = CP_Image_Load("Assets/graphics/enemy idle.png");
 	mainmenubutton2 = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
 	gamelogo = CP_Image_Load("Assets/graphics/game logo.png");
+
 	static float opacity = 0;
 	static float opacity2 = 0;
 	static float opacity3 = 0;
-
 
 	//music assets
 	menu = CP_Sound_LoadMusic("Assets/music/menu.wav");
@@ -38,6 +38,9 @@ void New_Main_Menu_Init(void){
 }
 
 void New_Main_Menu_Update(void) {
+
+
+	//--------DRAW BUTTONS----------//
 
 	CP_Font_Set(myfont);
 	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -92,6 +95,8 @@ void New_Main_Menu_Update(void) {
 	CP_Font_DrawText("CREDITS", 800, 715);
 	CP_Settings_NoFill();
 
+	//---------IMAGE OVERLAY----------//
+
 	//if (opacity3 == 255) {
 
 		if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
@@ -109,6 +114,8 @@ void New_Main_Menu_Update(void) {
 			CP_Font_DrawText("CREDITS", 800, 715);
 
 		}
+
+		//--------BUTTON PRESS----------//
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
 			if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
