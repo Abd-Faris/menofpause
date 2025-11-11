@@ -51,6 +51,7 @@ void level_select(void) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 }
+
 //triggers next level
 void next_level(void) {
 	screen = ((screen / 10)*10) + 11;
@@ -80,7 +81,6 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 	playerpos->x = home.x;
 	playerpos->y = home.y;
 }
-
 
 
 void difficulty(int game_diff) {

@@ -4,7 +4,8 @@
 #include "newmainmenu.h" //freeMusic()
 
 CP_Font myfont;
-CP_Image levelmenubg, levelbutton1, levelbutton2, levelbutton3, levelbutton4;
+CP_Image levelmenubg, levelbutton1, levelbutton2, levelbutton3, levelbutton4, backbutton1, backbutton2;
+//int opacity1, opacity2;
 
 void Level_Menu_Init(void) {
 
@@ -14,15 +15,22 @@ void Level_Menu_Init(void) {
 	levelbutton2 = CP_Image_Load("Assets/graphics/levelmenubutton2.png");
 	levelbutton3 = CP_Image_Load("Assets/graphics/levelmenubutton3.png");
 	levelbutton4 = CP_Image_Load("Assets/graphics/levelmenubutton4.png");
+	backbutton1 = CP_Image_Load("Assets/graphics/backbutton1.png");
+	backbutton2 = CP_Image_Load("Assets/graphics/backbutton2.png");
 
 	myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
 
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
 
 	CP_Settings_TextSize(35.0f);
+
+	//float opacity1 = 255;
+	//float opacity2 = 0;
 }
 
 void Level_Menu_Update(void) {
+
+	float dt = CP_System_GetDt();
 
 	CP_Image_Draw(levelmenubg, 800, 450, CP_Image_GetWidth(levelmenubg), CP_Image_GetHeight(levelmenubg), 255); //draws background
 
@@ -31,7 +39,16 @@ void Level_Menu_Update(void) {
 
 	//---------DRAW BUTTONS-----------//
 
-
+	/*if (opacity1 == 255) {
+		if (opacity2 < 255) {
+			opacity2 += 350 * dt;
+		}
+		if (opacity2 > 255) {
+			opacity2 = 255;
+		}
+	}
+	*/
+	
 	CP_Image_Draw(levelbutton1, 237.5, 230, 300, 300, 255); //easybutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 139, 0, 255));
@@ -63,9 +80,11 @@ void Level_Menu_Update(void) {
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("LEVEL EDITOR", 1100, 660);
 
+	CP_Image_Draw(backbutton1, 120, 750, 100, 100, 255); //backbutton
+
 
 	//--------IMAGE OVERLAY-----------//
-	
+
 
 	if (IsAreaClicked(237.5, 230, 300, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Image_Draw(levelbutton2, 237.5, 230, 300, 300, 255);
@@ -109,6 +128,10 @@ void Level_Menu_Update(void) {
 		CP_Font_DrawText("LEVEL EDITOR", 1100, 660);
 	}
 
+	if (IsAreaClicked(120, 750, 100, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		CP_Image_Draw(backbutton2, 120, 750, 100, 100, 255);
+	}
+
 
 	//---------BUTTON PRESS----------//
 
@@ -147,9 +170,11 @@ void Level_Menu_Update(void) {
 			freeMusic();
 			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit);//level testor state
 		}
-	}
-	if (CP_Input_KeyTriggered(KEY_Q)) {
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+
+		if (IsAreaClicked(120, 750, 100, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			freeMusic();
+			CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);//back to mainmenu
+		}
 	}
 }
 
