@@ -5,7 +5,6 @@
 
 CP_Font myfont;
 CP_Image levelmenubg, levelbutton1, levelbutton2, levelbutton3, levelbutton4, backbutton1, backbutton2;
-//int opacity1, opacity2;
 
 void Level_Menu_Init(void) {
 
@@ -23,9 +22,6 @@ void Level_Menu_Init(void) {
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
 
 	CP_Settings_TextSize(35.0f);
-
-	//float opacity1 = 255;
-	//float opacity2 = 0;
 }
 
 void Level_Menu_Update(void) {
@@ -38,16 +34,6 @@ void Level_Menu_Update(void) {
 
 
 	//---------DRAW BUTTONS-----------//
-
-	/*if (opacity1 == 255) {
-		if (opacity2 < 255) {
-			opacity2 += 350 * dt;
-		}
-		if (opacity2 > 255) {
-			opacity2 = 255;
-		}
-	}
-	*/
 	
 	CP_Image_Draw(levelbutton1, 237.5, 230, 300, 300, 255); //easybutton
 
@@ -81,8 +67,8 @@ void Level_Menu_Update(void) {
 	CP_Font_DrawText("LEVEL EDITOR", 1100, 660);
 
 	CP_Image_Draw(backbutton1, 120, 750, 100, 100, 255); //backbutton
-
-
+	
+	
 	//--------IMAGE OVERLAY-----------//
 
 
