@@ -103,6 +103,7 @@ void Level_Test_Init(void)
 				portalinfo[(map0[y * mapX + x] % 100)].position.y = -1;
 				portalinfo[(map0[y * mapX + x] % 100)].destination.x = -1;
 				portalinfo[(map0[y * mapX + x] % 100)].destination.y = -1;
+				portalinfo[(map0[y * mapX + x] % 100)].cooldown = 0;
 				++portalcount;
 			}
 
@@ -141,11 +142,7 @@ void Level_Test_Init(void)
 void Level_Test_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	
 	drawmap_Wall_floor(map0, &mapX, &mapY, &mapS);
-	
-
-
 	// Lock
 	for (int i = 0; i < gatecount; i++) {
 		drawgate(&gateinfo[i].position, &mapS);
@@ -161,23 +158,16 @@ void Level_Test_Update(void)
 	for (int i = 0; i < endcount; i++) {
 		drawgend(&endinfo.position, &mapS);
 	}
-	
-
 	//key
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerKeys0);
 	}
 	if (playerKeys0) drawkeyabove(&userinfo.position, &mapS);
-
 	// portal
-	
 	int portalpair = portalcount / 2;
-	for (int i = 0; i < portalcount; i++) {
-		drawportal(&userinfo.position, &portalinfo, portalpair, mapS, &cooldown0);
+	for (int i = 0; i < portalpair; i++) {
+		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
-	
-	
-
 	//Checkpoint
 	for (int i = 0; i < checkpointcount; ++i) {
 		drawcheckpoint(&checkpointinfo[i], &mapS);
@@ -191,8 +181,6 @@ void Level_Test_Update(void)
 			player_deathtest(&userinfo.position,&spawnpos, keyinfo, keycount, &playerKeys0);
 		};
 	}
-
-
 	//player
 	if (usercount >= 1) {
 		playerGame(&userinfo.position, mapS, map0, mapX, &playerKeys0);
@@ -220,6 +208,12 @@ void Level_Test_Exit(void)
 	for (int i = 0; i < enemycount; ++i) {
 		enemyinfo[i].x = -1000;
 		enemyinfo[i].y = -1000;
+	}
+	for (int i = 0; i < portalcount; ++i) {
+		portalinfo[i].position.x = -1000;
+		portalinfo[i].position.y = -1000;
+		portalinfo[i].destination.x = -1000;
+		portalinfo[i].destination.y = -1000;
 	}
 	currentElapsedTime = 0;
 	totalElapsedTime = 0;
