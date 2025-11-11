@@ -41,10 +41,9 @@ struct enemy enemylvl2[2] = {
 struct Position chkpt2[CP2] = {
 	{ 1450.0f, 250.0f },
 };
-#define PORT2 (2)
+#define PORT2 (1)
 struct Portal portal2[PORT2] = {
 	{{150.0f, 250.0f}, {550.0f, 250.0f}},
-	{{550.0f, 250.0f}, {150.0f, 250.0f}},
 };
 float cooldown;
 struct Position* home2;

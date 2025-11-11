@@ -178,23 +178,28 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		case 2: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, (0.86 * szX), (0.86 * szY), 255); break;
 		case 3: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93 * szX), (0.93 * szY), 255); break;
 		}
+		//portal animation
+		switch ((int)totalelapsed % 4) {
+		case 0: CP_Image_Draw(portalpng, port[i].destination.x, port[i].destination.y, szX, szY, 255); break;
+		case 1: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93 * szX), (0.93 * szY), 255); break;
+		case 2: CP_Image_Draw(portalpng, port[i].destination.x, port[i].destination.y, (0.86 * szX), (0.86 * szY), 255); break;
+		case 3: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93 * szX), (0.93 * szY), 255); break;
+		}
 
 		float playerS = 70.0f * (mapS / 100.0f);
-		//if player and portal DONT collide OR cooldown not over, continue
-		if (*cooldown > 0 || !collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX, szY)) {
-			continue;
+		//if cooldown not over, continue
+		if (*cooldown > 0) continue;
+
+		//else teleport player to paired portal
+		if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX, szY)) {
+			playerpos->x = port[i].destination.x;
+			playerpos->y = port[i].destination.y;
 		}
-		//teleport player to paired portal
-		switch (i % 2) {
-		case 0: //tp to i+1
-			playerpos->x = port[i + 1].position.x;
-			playerpos->y = port[i + 1].position.y;
-			break;
-		case 1: //tp to i-1
-			playerpos->x = port[i - 1].position.x;
-			playerpos->y = port[i - 1].position.y;
-			break;
+		else if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].destination.x, port[i].destination.y, szX, szY)) {
+			playerpos->x = port[i].position.x;
+			playerpos->y = port[i].position.y;
 		}
+		else continue;
 		//sets cooldown to 3 seconds
 		*cooldown = 180.0f;
 	}
