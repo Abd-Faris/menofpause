@@ -84,7 +84,7 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 
 
 void difficulty(int game_diff) {
-	diff = game_diff;
+	diff = game_diff; //0, 1, 2 or 3
 }
 
 int game_difficulty(void) {
@@ -98,6 +98,18 @@ void death_count(void) {
 	char buffer[255] = { 0 };
 	sprintf_s(buffer, 255, "Deaths : %d", die);
 	CP_Font_DrawText(buffer, 1400, 50);
+}
+
+void life_count(void) {
+
+	if (diff == 2) {
+		int lives = 10;
+		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+		CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+		char buffer[255] = { 0 };
+		sprintf_s(buffer, 255, "Lives : %d", lives);
+		CP_Font_DrawText(buffer, 100, 700);
+	}
 }
 
 void timer(void) {
