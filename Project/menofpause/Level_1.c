@@ -9,7 +9,7 @@
 #include "newmainmenu.h"
 
 //int dir1 = 0;, key = 0;
-
+BOOL isMenu = FALSE;
 //level config, 16x9 grid, 100px tiles
 int map1X = 16, map1Y = 9, map1S = 100;
 //defines ARRAY_SIZE; 16 * 9 = 144
@@ -86,6 +86,7 @@ void Level_1_Update(void)
 	//Checkpoint
 	levelNext(&playerpos, map1S, map1, map1X);
 
+	escape(&isMenu);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{
