@@ -7,6 +7,7 @@
 CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
 CP_Color blur, grey, red, green;
 CP_Image playeridle;
+CP_Font myfont;
 
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
@@ -179,11 +180,12 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 	return 0;
 }
 
-void escape(BOOL * isMenu, CP_Vector * playerpos) {
+int escape(BOOL * isMenu, CP_Vector * playerpos) {
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	
 	if (*isMenu == TRUE) {
-		blur = CP_Color_Create(255, 255, 255, 100);
+		myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
+		blur = CP_Color_Create(0, 0, 0, 100);
 		grey = CP_Color_Create(180, 180, 180, 255);
 		red = CP_Color_Create(255, 0, 0, 255);
 		green = CP_Color_Create(0, 255, 0, 255);
@@ -196,13 +198,26 @@ void escape(BOOL * isMenu, CP_Vector * playerpos) {
 		CP_Graphics_DrawRect(800, 450, 500, 750);
 		CP_Settings_NoFill;
 		CP_Settings_Fill(red);
-		CP_Graphics_DrawRect(800, 200, 300, 100);
+		CP_Graphics_DrawRect(800, 300, 300, 200);
+		CP_Settings_Fill(red);
+		CP_Graphics_DrawRect(800, 600, 300, 200);
 		CP_Settings_NoFill;
 		CP_Settings_NoStroke;
+		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+		CP_Font_DrawText("Back to level", 800, 300);
+		CP_Font_DrawText("Give Up", 800, 600);
+		CP_Settings_NoFill;
 
-		if (IsAreaClicked(800, 200, 300, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(800, 300, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			if (CP_Input_MouseClicked() == 1) {
 				*isMenu = FALSE;
+			}
+		}
+
+		if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			if (CP_Input_MouseClicked() == 1) {
+				*isMenu = FALSE;
+				return 1;
 			}
 		}
 

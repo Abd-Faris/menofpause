@@ -111,7 +111,16 @@ void Level_2_Update(void)
 	timer();
 	//Deaths
 	death_count();
-	escape(&isMenu, &playerpos);
+
+	int exit = escape(&isMenu, &playerpos);
+
+	if (exit == 1) {
+		
+		reset_game();
+		player_death(&playerpos, level2K, KEYS2, &playerKeys2);
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+	}
+
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
 	{

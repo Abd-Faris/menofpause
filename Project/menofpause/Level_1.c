@@ -88,7 +88,15 @@ void Level_1_Update(void)
 	//Checkpoint
 	levelNext(&playerpos, map1S, map1, map1X);
 
-	escape(&isMenu, &playerpos);
+	int exit = escape(&isMenu, &playerpos);
+
+	if (exit == 1) {
+		resetMap1(map1);
+		reset_game();
+		player_death(&playerpos, level1K, KEYS, &playerKeys1);
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+	}
+
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{
@@ -97,6 +105,8 @@ void Level_1_Update(void)
 		player_death(&playerpos, level1K, KEYS, &playerKeys1);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
 	}
+
+
 }
 
 void Level_1_Exit(void)
