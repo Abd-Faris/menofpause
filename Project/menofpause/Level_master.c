@@ -12,7 +12,7 @@ CP_Font pixel;
 //------------GLOBAL VARS----------------
 //default level 1, screen 1
 int screen = 1;
-int diff;
+int diff = 0, lives = 0;
 int die = 0;
 struct Position home = {0, 0};
 
@@ -77,6 +77,12 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 	*playerkeys = 0;
 	//increment death count
 	die++;
+	//decrement death count
+	lives--;
+	//anchor lives to 0
+	if (lives < 0) {
+		lives = 0;
+	}
 	//reset player pos
 	playerpos->x = home.x;
 	playerpos->y = home.y;
@@ -85,6 +91,13 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 
 void difficulty(int game_diff) {
 	diff = game_diff; //0, 1, 2 or 3
+
+	if (diff == 2) { //hard mode 10 lives
+		lives = 10;
+	}
+	else if (diff == 3) { //hc mode  1 life
+		lives = 1;
+	}
 }
 
 int game_difficulty(void) {
@@ -93,22 +106,20 @@ int game_difficulty(void) {
 
 void death_count(void) {
 
-	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	char buffer[255] = { 0 };
-	sprintf_s(buffer, 255, "Deaths : %d", die);
-	CP_Font_DrawText(buffer, 1400, 50);
-}
+	if (diff == 0 || diff == 1) { //print death count for easy and medium
+		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+		CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+		char buffer[255] = { 0 };
+		sprintf_s(buffer, 255, "Deaths : %d", die);
+		CP_Font_DrawText(buffer, 1400, 50);
+	}
 
-void life_count(void) {
-
-	if (diff == 2) {
-		int lives = 10;
+	if (diff == 2 || diff == 3) { //print life count for hard and hc
 		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 		CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Lives : %d", lives);
-		CP_Font_DrawText(buffer, 100, 700);
+		CP_Font_DrawText(buffer, 1400, 50);
 	}
 }
 
