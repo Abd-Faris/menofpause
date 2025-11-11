@@ -82,11 +82,13 @@ void Level_1_Update(void)
 	// Lock
 	if (playerKeys1) drawkeyabove(&playerpos, &map1S);
 	//Player
-	playerGame(&playerpos, map1S, map1, map1X, &playerKeys1);
+	if (isMenu == FALSE) {
+		playerGame(&playerpos, map1S, map1, map1X, &playerKeys1);
+	}
 	//Checkpoint
 	levelNext(&playerpos, map1S, map1, map1X);
 
-	escape(&isMenu);
+	escape(&isMenu, &playerpos);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q)) 
 	{

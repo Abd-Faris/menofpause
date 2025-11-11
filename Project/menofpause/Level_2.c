@@ -12,6 +12,7 @@
 //int dir2 = 0, dir21=1;
 CP_Vector playerpos, enemypos, gatepos, endpos, enemypos2, temp;
 int map2X = 16, map2Y = 9, map2S = 100;
+extern BOOL isMenu;
 int map2[] =
 {
 	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -101,14 +102,16 @@ void Level_2_Update(void)
 		};
 	}
 	//Player - ALWAYS LAST TO BE PRINTED
-	playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
+	if (isMenu == FALSE) {
+		playerGame(&playerpos, map2S, map2, map2X, &playerKeys2);
+	}
 	
 	// -------------- ADMIN MECHANICS -------------- //
 	//Time
 	timer();
 	//Deaths
 	death_count();
-
+	escape(&isMenu, &playerpos);
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
 	{
