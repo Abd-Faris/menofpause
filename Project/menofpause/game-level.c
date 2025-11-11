@@ -5,6 +5,7 @@
 #include <stdio.h>
 
 CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
+CP_Color blur;
 
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
@@ -175,6 +176,27 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 
 	if (intersectx && intersecty) return 1;
 	return 0;
+}
+
+void escape(BOOL * isMenu) {
+	
+
+	if (*isMenu == TRUE) {
+		blur = CP_Color_Create(255, 255, 255, 100);
+		CP_Settings_Fill(blur);
+		CP_Graphics_DrawRect(800, 450, 1600, 900);
+		CP_Settings_NoFill;
+		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+			*isMenu = FALSE;
+		}
+	}
+	else if (*isMenu == FALSE) {
+		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+			*isMenu = TRUE;
+		}
+	}
+
+	
 }
 
 //TO BE DELETED
