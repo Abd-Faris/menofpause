@@ -1,21 +1,28 @@
 #pragma once
-#define MAX_MAP_SIZE 1000
-#define Max_entity 100
 //structs
 struct Position {
 	float x;
 	float y;
 	int print; //boolean to print asset
 };
-struct obj {
-	int id;
-	CP_Vector position;
-};
 struct Portal {
 	struct Position position;
 	struct Position destination;
 };
+struct Portal_w_id {
+	int id;
+	struct Portal portals;
+};
+struct obj {
+	int id;
+	CP_Vector position;
+};
 //enums
+enum {
+	Max_entity = 100,
+	MAX_MAP_SIZE = 1000,
+};
+
 enum state {
 	ground,		//0
 	wall,		//1
@@ -24,7 +31,8 @@ enum state {
 	key,		//4
 	enemy,		//5
 	end,		//6
-	checkpoint	//7
+	checkpoint,	//7
+	portal,     //8
 };
 extern int mapX, mapY, mapS;
 extern int map[MAX_MAP_SIZE];

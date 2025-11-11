@@ -12,7 +12,56 @@ CP_Font myfont;
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
 // ------------------------------------ MAP -------------------------------- //
+void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
+	int x, y, xo, yo;
+	float szX, szY;
 
+	levelwall = CP_Image_Load("Assets/graphics/wall.png");
+	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
+	lock = CP_Image_Load("Assets/graphics/lock.png");
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+
+
+
+	for (y = 0; y < *mapY; y++) {// check for row
+		for (x = 0; x < *mapX; x++) {//check for collum
+
+			CP_Settings_ImageMode(CP_POSITION_CENTER);
+			CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+			CP_Settings_TextSize(30.f);
+			CP_Settings_NoStroke();
+
+			xo = (x * *mapS);
+			yo = (y * *mapS);
+			/*
+			0 - playable area
+			1 - wall
+			2 - player
+			3 - lock (stays open on death)
+			5 - end
+			7 - checkpoint
+			*/
+			//default background
+			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+			switch (map[y * *mapX + x]) {
+			case 0: //playable area
+				break;
+			case 1: //wall
+				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				break;
+
+			default://defaults to playable area
+				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				break;
+			}
+
+		}
+
+	}
+
+}
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
@@ -149,12 +198,8 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		//sets cooldown to 3 seconds
 		*cooldown = 180.0f;
 	}
-	
-	
-	
-
-	
 }
+
 
 //general collision function [ INTERNAL FUNCTION ]
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
@@ -260,7 +305,12 @@ void drawgend(CP_Vector* end, int* mapS) {
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
-
+void drawcheckpoint(CP_Vector* end, int* mapS) {
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
+}
 //TO BE DELETED
 void drawgportal (CP_Vector* portal, int* mapS) {
 
@@ -284,7 +334,7 @@ void drawgportal (CP_Vector* portal, int* mapS) {
 }
 
 //TO BE DELETED
-void drawportalkey(CP_Vector* key, int* mapS) {
+void drawportalkey(struct Position* key, int* mapS) {
 	float szX = 50.0f * (*mapS / 100.0f), szY = 50.0f * (*mapS / 100.0f);
 	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 

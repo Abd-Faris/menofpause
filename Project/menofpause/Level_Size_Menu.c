@@ -1,0 +1,72 @@
+#include "cprocessing.h"
+#include "utils.h"
+#include "Levels.h" //all level declarations
+#include "Levels_Var.h"
+#include "newmainmenu.h" //freeMusic()
+
+CP_Font myfont;
+CP_Image levelmenusizebg, levelbutton1, levelbutton2, levelbutton3, levelbutton4;
+CP_Vector bigbutton, smallbutton;
+
+
+void Level_Menu_Size_Init(void)
+
+{
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	levelmenusizebg = CP_Image_Load("Assets/graphics/mainmenubg.png");
+	levelbutton3 = CP_Image_Load("Assets/graphics/levelmenubutton3.png");
+
+
+	myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
+
+	CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
+
+	CP_Settings_RectMode(CP_POSITION_CENTER); // draws rectangle from its center
+
+	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
+
+	CP_Settings_TextSize(CP_System_GetWindowWidth() / 25.0f); // text size
+
+	smallbutton = CP_Vector_Set(450, 450);
+	bigbutton = CP_Vector_Set(1150, 450);
+
+}
+
+void Level_Menu_Size_Update(void)
+{
+	CP_Image_Draw(levelmenusizebg, 800, 450, CP_Image_GetWidth(levelmenusizebg), CP_Image_GetHeight(levelmenusizebg), 255);
+
+	CP_Font_Set(myfont);// sets the font
+	
+	CP_Image_Draw(levelbutton3, 450, 450, 500, 300, 255);
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("small", smallbutton.x, smallbutton.y);
+	CP_Settings_NoFill();
+
+	CP_Image_Draw(levelbutton3, 1150, 450, 500, 300, 255); //editbutton
+
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("big", bigbutton.x, bigbutton.y);
+	CP_Settings_NoFill();
+
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
+		if (IsAreaClicked(bigbutton.x, bigbutton.y, 400, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			freeMusic();
+			mapS = 50;
+			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
+		}
+
+		if (IsAreaClicked(smallbutton.x, smallbutton.y, 400, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			freeMusic();
+			mapS = 100;
+			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
+		}
+	}
+	if (CP_Input_KeyTriggered(KEY_Q)) {
+		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+	}
+}
+
+void Level_Menu_Size_Exit(void){
+}

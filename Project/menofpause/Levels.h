@@ -6,6 +6,11 @@ void Level_Menu_Init(void);
 void Level_Menu_Update(void);
 void Level_Menu_Exit(void);
 
+//Level_Menu_Size
+void Level_Menu_Size_Init(void);
+void Level_Menu_Size_Update(void);
+void Level_Menu_Size_Exit(void);
+
 //Level_editor.c
 void Level_editor_Init(void);
 void Level_editor_Update(void);
@@ -14,14 +19,14 @@ void Level_editor_Exit(void);
 //game-level.c
 void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void drawmap(int map[], int* mapX, int* mapY, int* mapS);
+void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS);
 void drawkey(CP_Vector* key, int* mapS);
 void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys);
 void drawkeyabove(CP_Vector* key, int* mapS);
-void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
-
 void drawgate(CP_Vector* gate, int* mapS); 
+void drawcheckpoint(CP_Vector* end, int* mapS);
 void drawgend(CP_Vector* end, int* mapS); 
-void drawgportal(CP_Vector* portal, int* mapS); 
+void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
 void drawportalkey(CP_Vector* key, int* mapS);
 
 //Level_master.c
@@ -33,9 +38,11 @@ void next_level(void);
 void next_screen(int num);
 void reset_game(void);
 void player_death(CP_Vector* playerpos, struct Position keys[], int keysize, int *playerkeys);
+void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys);
 void difficulty(int game_diff);
 int game_difficulty(void);
 //void timer(float x, float y);
+void timer(void);
 void death_count(void);
 
 //Level_Test.c

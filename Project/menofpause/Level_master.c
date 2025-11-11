@@ -67,7 +67,19 @@ void reset_game(void) {
 	screen = 1;
 	level_select();
 }
-
+void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys) {
+	//respawn all keys
+	for (int i = 0; i < keysize; i++) {
+		keys[i].print = 1;
+	}
+	//remove keys from player
+	*playerkeys = 0;
+	//increment death count
+	die++;
+	//reset player pos
+	playerpos->x = spawn->x;
+	playerpos->y = spawn->y;
+}
 void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int *playerkeys) {
 	//respawn all keys
 	for (int i = 0; i < keysize; i++) {

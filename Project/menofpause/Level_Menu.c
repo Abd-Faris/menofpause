@@ -149,12 +149,12 @@ void Level_Menu_Update(void) {
 
 		if (IsAreaClicked(500, 650, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			freeMusic();
-			CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit); //level editor state
+			CP_Engine_SetNextGameState(Level_Menu_Size_Init, Level_Menu_Size_Update, Level_Menu_Size_Exit); // go to game state
 		}
 
 		if (IsAreaClicked(1100, 650, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			freeMusic();
-			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit);//level testor state
+			CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit); //level editor state
 		}
 
 		if (IsAreaClicked(120, 750, 100, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
