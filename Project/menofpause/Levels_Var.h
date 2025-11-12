@@ -47,7 +47,8 @@ enum state {
 	checkpoint,	//7
 	portal,     //8
 };
-extern int mapS;
+extern int mapX, mapY, mapS;
+extern int map[MAX_MAP_SIZE];
 extern int usercount;
 extern int keycount;
 extern int gatecount;
@@ -55,3 +56,4 @@ extern int endcount;
 extern int enemycount;
 extern int checkpointcount;
 extern int portalcount;
+extern int playerkeys;

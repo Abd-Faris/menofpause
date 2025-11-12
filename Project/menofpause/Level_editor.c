@@ -13,8 +13,6 @@ CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,checkpointbutt
 CP_Image bg;
 
 int numberstate;
-int mapX , mapY, mapS;
-int map[MAX_MAP_SIZE] = { 0 };
 int tempcount[5] = { 0,0,0,0,0 };
 int mapSe;
 int buttonsize;

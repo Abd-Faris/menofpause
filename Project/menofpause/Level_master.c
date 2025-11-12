@@ -16,6 +16,8 @@ int diff = 0, lives = 0;
 int die = 0;
 struct Position home = {0, 0};
 
+int mapX =0, mapY=0, mapS=0;
+int map[MAX_MAP_SIZE] = { 0 };
 int usercount = 0;
 int keycount = 0;
 int gatecount = 0;
@@ -23,6 +25,7 @@ int endcount = 0;
 int enemycount = 0;
 int checkpointcount = 0;
 int portalcount = 0;
+int playerkeys = 0;
 
 
 //declarations (we need this trust me frfr)
