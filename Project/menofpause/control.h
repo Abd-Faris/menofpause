@@ -1,3 +1,11 @@
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	control.h
+// Authors:	[Men of Pause]
+// Brief:	This file contains the function declarations involved in player 
+//			movement and collision.
+// 
+// ------------------------------------------------------------------------- //
+
 #pragma once
 void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], int mapX);

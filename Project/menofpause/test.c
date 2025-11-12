@@ -1,12 +1,11 @@
 
-//-----------------Men-Of-Pause------------------
-// file:	test.c
-// author:	[Men of Pause]
-// 
-// brief:	prints screen 1 for level 1
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	test.c
+// Authors:	[Men of Pause]
+// Brief:	prints screen 1 for level 1
 //			CP_Vector here is created in test_utils.c
 // 
-//-----------------------------------------------
+// ------------------------------------------------------------------------- //
 
 #include "cprocessing.h"
 #include "debugmenu.h" //previous menu
