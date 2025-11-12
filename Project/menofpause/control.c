@@ -1,11 +1,44 @@
+
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	control.c
+// Authors:	[Men of Pause]
+// Brief:	This file contains the function definitions involved in player 
+//			movement and collision.
+// 
+// ------------------------------------------------------------------------- //
+
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
-#include "Levels.h"
-#include "Levels_Var.h"
+#include "Levels.h"		//home header file
+#include "Levels_Var.h" //structs and enums
 
 CP_Image playeridle, playerup, playerdown, playerleft, playerright;
 
-void calcCorners(struct collision* pColl, int map[], int mapX, CP_Vector* player1);
+// ------COMPUTATION-------------------------------------------------------- //
 
+// ~ Brief:	Takes in a pointer to a collision struct and computes the coordinates
+//			of the corners of a square on a grid. It stores the data within the 
+//			coords to a member of the struct
+void calcCorners(struct collision *pColl, int map[], int mapX, CP_Vector* player1) {
+	//calc current corner bounds
+	pColl->leftX = (int)(player1->x - (pColl->playerSize / 2.0)) / pColl->tileSize;
+	pColl->rightX = (int)(player1->x + (pColl->playerSize / 2.0)) / pColl->tileSize;
+	pColl->topY = (int)(player1->y - (pColl->playerSize / 2.0)) / pColl->tileSize;
+	pColl->bottomY = (int)(player1->y + (pColl->playerSize / 2.0)) / pColl->tileSize;
+
+	//determine data in corners, top bottom left right
+	pColl->TR = map[pColl->topY * mapX + pColl->rightX];
+	pColl->TL = map[pColl->topY * mapX + pColl->leftX];
+	pColl->BR = map[pColl->bottomY * mapX + pColl->rightX];
+	pColl->BL = map[pColl->bottomY * mapX + pColl->leftX];
+}
+
+// ------COLLISION DETECTION------------------------------------------------ //
+
+// ~ Brief:	Detects if the player collides with a given lock and has the key 
+//			needed to unlock it. It replaces the lock with a playable area if
+//			the player has a lock.
 void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys) {
 	if (!(*playerKeys)) return;
 
@@ -41,6 +74,8 @@ void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* player
 	}
 }
 
+// ~ Brief:	Detects if the player collides with a given checkpoint. Sets the
+//			home coordinates to the center of the checkpoint square
 void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], int mapX) {
 
 	//init tileS and playerS
@@ -87,40 +122,25 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 
 }
 
-//detects player collision with end point and triggers next level
+// ~ Brief:	Detects if the player collides with the endpoint. Triggers the next
+//			level if 2 corners of the player are within the end point
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
-	//init tileS and playerS
-	float tileS = mapS;
-	float playerS = 70.0f * (tileS/100.0f);
-	//init corner bounds of player
-	int L_x, R_x, T_y, B_y;
-	//calc current corner bounds
-	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
-
-	//determine data in corners, top bottom left right
-	int TR = map[T_y * mapX + R_x];
-	int TL = map[T_y * mapX + L_x];
-	int BR = map[B_y * mapX + R_x];
-	int BL = map[B_y * mapX + L_x];
-
-	//determine collision booleans for corners
-	//1 if hits wall [1] or hits lock [3] without key
-	int boolTR = (TR == wall) || (TR == gate);
-	int boolTL = (TL == wall) || (TL == gate);
-	int boolBR = (BR == wall) || (BR == gate);
-	int boolBL = (BL == wall) || (BL == gate);
+	//init collision struct
+	struct collision pColl;
+	pColl.playerSize = 70.0f * (mapS / 100.0f);
+	pColl.tileSize = mapS;
+	
+	//calculate corners
+	calcCorners(&pColl, map, mapX, player1);
 
 	//init num of corners intersect with endpt
 	int hit_end = 0;
 
 	//if corners collides with endpt, increment count by 1
-	if (map[T_y * mapX + R_x] == end) ++hit_end;
-	if (map[T_y * mapX + L_x] == end) ++hit_end;
-	if (map[B_y * mapX + R_x] == end) ++hit_end;
-	if (map[B_y * mapX + R_x] == end) ++hit_end;
+	if (map[pColl.topY * mapX + pColl.rightX] == end) ++hit_end;
+	if (map[pColl.topY * mapX + pColl.leftX] == end) ++hit_end;
+	if (map[pColl.bottomY * mapX + pColl.rightX] == end) ++hit_end;
+	if (map[pColl.bottomY * mapX + pColl.leftX] == end) ++hit_end;
 
 	//hit endpoint if count is 2 or more
 	if (hit_end >= 2) {
@@ -136,7 +156,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	pColl.playerSize = 70.0f * (mapS / 100.0f);
 	pColl.tileSize = mapS;
 
-	//prints player
+	//loads player sprites
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	playerright = CP_Image_Load("Assets/graphics/player right.png");
 	playerleft = CP_Image_Load("Assets/graphics/player left.png");
@@ -144,7 +164,9 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	playerup = CP_Image_Load("Assets/graphics/player up.png");
 
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(playeridle, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255);
+
+	//prints player
+	//CP_Image_Draw(playeridle, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255);
 
 
 	//player movement
@@ -260,20 +282,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	}
 }
 
-//calculate corner bounds
-void calcCorners(struct collision *pColl, int map[], int mapX, CP_Vector* player1) {
-	//calc current corner bounds
-	pColl->leftX = (int)(player1->x - (pColl->playerSize / 2.0)) / pColl->tileSize;
-	pColl->rightX = (int)(player1->x + (pColl->playerSize / 2.0)) / pColl->tileSize;
-	pColl->topY = (int)(player1->y - (pColl->playerSize / 2.0)) / pColl->tileSize;
-	pColl->bottomY = (int)(player1->y + (pColl->playerSize / 2.0)) / pColl->tileSize;
 
-	//determine data in corners, top bottom left right
-	pColl->TR = map[pColl->topY * mapX + pColl->rightX];
-	pColl->TL = map[pColl->topY * mapX + pColl->leftX];
-	pColl->BR = map[pColl->bottomY * mapX + pColl->rightX];
-	pColl->BL = map[pColl->bottomY * mapX + pColl->leftX];
-}
 
 //TO BE DELETED
 void movePlayer(float *posX, float *posY) {
