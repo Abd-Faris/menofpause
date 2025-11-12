@@ -66,6 +66,8 @@ void Level_1_Init(void)
 	gatepos = CP_Vector_Set(1350, 450);
 		
 	endpos = CP_Vector_Set(1450, 450);
+
+	
 }
 
 
@@ -93,7 +95,7 @@ void Level_1_Update(void)
 	if (exit == 1) {
 		resetMap1(map1);
 		reset_game();
-		player_death(&playerpos, level1K, KEYS, &playerKeys1);
+		keyreset(level1K, KEYS, &playerKeys1);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 
@@ -111,5 +113,5 @@ void Level_1_Update(void)
 
 void Level_1_Exit(void)
 {
-
+	keyreset(level1K, KEYS, &playerKeys1);
 }
