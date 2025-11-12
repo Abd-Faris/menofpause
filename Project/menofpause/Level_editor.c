@@ -13,17 +13,16 @@ CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,checkpointbutt
 CP_Image bg;
 
 int numberstate;
-int mapX , mapY, mapS;
-int map[MAX_MAP_SIZE] = { 0 };
 int tempcount[5] = { 0,0,0,0,0 };
 int mapSe;
 int buttonsize;
 int angle;
 int portalid = 0;
 
-void Button(int type,CP_Color buttonC, CP_Color textC, CP_Vector position, int size, char const* text) {
+void Button(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, int size, char const* text) {
 	if (numberstate == type) {
-		CP_Settings_Stroke(textC);
+		CP_Settings_StrokeWeight(7.0);
+		CP_Settings_Stroke(outline);
 	}
 	else CP_Settings_NoStroke();
 
@@ -80,137 +79,137 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 	else {
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_RIGHT) || CP_Input_MouseDragged(MOUSE_BUTTON_RIGHT)) {
-			if (map[y * *mapX + x] == end) {
+			if (map[(y * *mapX + x)] == end) {
 				tempcount[4] = 0;
 			}
-			if (map[y * *mapX + x] == user) {
+			if (map[(y * *mapX + x)] == user) {
 				tempcount[0] = 0;
 			}
-			if ((map[y * *mapX + x] / 100) == portal) {
+			if ((map[(y * *mapX + x)] / 100) == portal) {
 				--tempcount[1];
 			}
-			map[y * *mapX + x] = ground;
+			map[(y * *mapX + x)] = ground;
 		}
 
 		if (*num == wall) {
 			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
-				map[y * *mapX + x] = wall;
+				map[(y * *mapX + x)] = wall;
 			}
 		}
 		if (*num == user) {
 			if ((tempcount[0] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				if (map[y * *mapX + x] == 6) {
+				if (map[(y * *mapX + x)] == 6) {
 					tempcount[4] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
 				tempcount[0] += 1;
-				map[y * *mapX + x] = user;
+				map[(y * *mapX + x)] = user;
 			}
 		}
 		if (*num == gate) {
 			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
-				map[y * *mapX + x] = gate;
+				map[(y * *mapX + x)] = gate;
 			}
 		}
 		if (*num == key) {
 			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
-				map[y * *mapX + x] = key;
+				map[(y * *mapX + x)] = key;
 			}
 		}
 		if (*num == enemy) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
 				if (angle == 0) {
-					map[y * *mapX + x] = (enemy * 100) + (3 * 10) + (1 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (1 * 1);
 				}
 				if (angle == 45) {
-					map[y * *mapX + x] = (enemy * 100) + (0 * 10) + (1 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (1 * 1);
 				}
 				if (angle == 90) {
-					map[y * *mapX + x] = (enemy * 100) + (0 * 10) + (3 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (3 * 1);
 				}
 				if (angle == 135) {
-					map[y * *mapX + x] = (enemy * 100) + (0 * 10) + (0 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (0 * 1);
 				}
 				if (angle == 180) {
-					map[y * *mapX + x] = (enemy * 100) + (3 * 10) + (0 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (0 * 1);
 				}
 				if (angle == 225) {
-					map[y * *mapX + x] = (enemy * 100) + (1 * 10) + (0 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (0 * 1);
 				}
 				if (angle == 270) {
-					map[y * *mapX + x] = (enemy * 100) + (1 * 10) + (3 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (3 * 1);
 				}
 				if (angle == 315) {
-					map[y * *mapX + x] = (enemy * 100) + (1 * 10) + (1 * 1);
+					map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (1 * 1);
 				}
 			}
 		}
 		if (*num == checkpoint) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
-				map[y * *mapX + x] = checkpoint;
+				map[(y * *mapX + x)] = checkpoint;
 			}
 		}
 		if (*num == portal) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
 				int portalid = tempcount[1] / 2;
-				if (map[y * *mapX + x] == end) {
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x]/100) == portal) {
+				if ((map[(y * *mapX + x)]/100) == portal) {
 					tempcount[1] = tempcount[1];
 				}
 				else {
-					map[y * *mapX + x] = (portal * 100) + (portalid);
+					map[(y * *mapX + x)] = (portal * 100) + (portalid);
 					++tempcount[1];
 				}
 				
@@ -218,14 +217,14 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 		}
 		if (*num == end) {
 			if ((tempcount[4] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				if (map[y * *mapX + x] == user) {
+				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
 				}
-				if ((map[y * *mapX + x] / 100) == portal) {
+				if ((map[(y * *mapX + x)] / 100) == portal) {
 					--tempcount[1];
 				}
 				tempcount[4] += 1;
-				map[y * *mapX + x] = end;
+				map[(y * *mapX + x)] = end;
 			}
 		}
 	}
@@ -249,7 +248,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 
 	for (y = 0; y < *mapY; y++) {// check for row
 		for (x = 0; x < *mapX; x++) {//check for collum
-			temp = (map[y * *mapX + x] > 10)? ((map[y * *mapX + x])/100): map[y * *mapX + x];
+			temp = (map[(y * *mapX + x)] > 10)? ((map[(y * *mapX + x)])/100): map[(y * *mapX + x)];
 			switch (temp) {	
 			case ground:
 				CP_Settings_Fill(grey);   //ground
@@ -300,8 +299,8 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
 
 				int smallangle;
-				int Mx= ((map[y * *mapX + x]) % 100) / 10;
-				int My= ((map[y * *mapX + x]) % 100) % 10;
+				int Mx= ((map[(y * *mapX + x)]) % 100) / 10;
+				int My= ((map[(y * *mapX + x)]) % 100) % 10;
 				if (Mx==3 && My==1) {
 					smallangle =0;
 				}
@@ -344,7 +343,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_Fill(turquoise);  //end
 				xo = (x * *mapS);
 				yo = (y * *mapS);
-				int id = ((map[y * *mapX + x]) % 100);
+				int id = ((map[(y * *mapX + x)+1]) % 100);
 				int idtext[16] = { 0 };
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
@@ -388,10 +387,9 @@ void Level_editor_Init(void) {
 	float buttongap = 0.12;
 	for (y = 0; y < mapY; y++) {// check for row
 		for (x = 0; x < mapX; x++) {//check for collum
-			map[y * mapX + x]=wall;
+			map[(y * mapX + x)]=wall;
 		}
 	}
-
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 
@@ -410,12 +408,12 @@ void Level_editor_Init(void) {
 void Level_editor_Update(void) {
 	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 	if (CP_Input_KeyDown(KEY_R)) {
-		FILE* mapfile = fopen("Assets/map4.txt", "r");
+		FILE* mapfile = fopen("Maps/maptest.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 	}
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
-	CP_Color grey = CP_Color_Create(125, 125, 125, 255);
+	CP_Color outline = CP_Color_Create(200, 200, 200, 255);
 	CP_Color blue = CP_Color_Create(0, 100, 255, 255);
 	CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
 	CP_Color gold = CP_Color_Create(255, 215, 0, 255);
@@ -427,6 +425,7 @@ void Level_editor_Update(void) {
 
 	CP_Image_Draw(bg, 0.f, 0.f, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
+	CP_Settings_StrokeWeight(1.0);
 	drawmapstroke(map, &mapX, &mapY, &mapSe);
 	CP_Settings_TextSize(20.0f);
 
@@ -460,26 +459,26 @@ void Level_editor_Update(void) {
 			numberstate = end;
 		}
 	}
-	Button(wall,white, black, wallbutton, buttonsize, "wall");
-	Button(user,blue, black, userbutton, buttonsize, "player");
-	Button(gate,gold, black, gatebutton, buttonsize, "gate");
-	Button(key,yellow, black, keybutton, buttonsize, "key");
-	Button(enemy,red, black, enemybutton, buttonsize, "enemy");
-	Button(checkpoint, offgreen, black, checkpointbutton, buttonsize, "checkpoint");
-	Button(portal, turquoise, black, portalbutton, buttonsize, "portal");
+	Button(wall,white, black, outline, wallbutton, buttonsize, "wall");
+	Button(user,blue, black, outline, userbutton, buttonsize, "player");
+	Button(gate,gold, black, outline, gatebutton, buttonsize, "gate");
+	Button(key,yellow, black, outline, keybutton, buttonsize, "key");
+	Button(enemy,red, black, outline, enemybutton, buttonsize, "enemy");
+	Button(checkpoint, offgreen, black, outline, checkpointbutton, buttonsize, "checkpoint");
+	Button(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
 	CP_Settings_Stroke(black);
 	CP_Settings_Fill(black);
 	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10) - 30, enemybutton.x - 20, (enemybutton.y + 10) + 15, enemybutton.x + 20, (enemybutton.y + 10) + 15, angle);
 	
-	Button(end,green, black, endbutton, buttonsize, "end");
+	Button(end,green, black, outline, endbutton, buttonsize, "end");
 	
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Assets/map4.txt", "w");
+		FILE* mapfile = fopen("Maps/maptest.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Assets/map4.txt", "w");
+			FILE* mapfile = fopen("Maps/maptest.txt", "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;

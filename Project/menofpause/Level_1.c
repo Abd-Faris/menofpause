@@ -1,111 +1,191 @@
 #pragma once
-
 #include "cprocessing.h"
 #include "utils.h"
-#include "control.h" //player(), levelNext()
+#include "control.h"
 #include "enemy.h"
-#include "Levels.h" //drawmap(), drawkey(), drawgate(), drawgend()
+#include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
+#include <stdio.h>
+#include <stdlib.h>
 
-//int dir1 = 0;, key = 0;
+
+float currentElapsedTime;
+static float totalElapsedTime;
+
 BOOL isMenu = FALSE;
-//level config, 16x9 grid, 100px tiles
-int map1X = 16, map1Y = 9, map1S = 100;
-//defines ARRAY_SIZE; 16 * 9 = 144
-#define ARRAY_SIZE (144)
-map1[ARRAY_SIZE] = { 0 };
 
-CP_Vector playerpos, gatepos, endpos;
+struct obj userinfo, gateinfo[Max_entity], endinfo;
+struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
+struct Portal portalinfo[Max_entity];
+struct enemy enemyinfo[Max_entity];
 
-//sets spawn coords
-struct Position *home1;
-
-//KEYS
-int playerKeys1; //num of keys player has
-#define KEYS (1) //change this to match num of keys in level
-struct Position level1K[KEYS] = {
-	{ 750.0f, 350.0f, 1 },
-};
-
-//resets map to default state
-void resetMap1(int mapL[]) {
-	int map[ARRAY_SIZE] =
-	{
-		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-		1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
-		1,1,0,1,0,1,0,0,0,0,0,0,0,1,1,1,
-		1,0,0,1,0,1,0,0,0,0,0,0,0,3,6,1,
-		1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,
-		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-		1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-
-	};
-
-	for (int i = 0; i < ARRAY_SIZE; i++) {
-		mapL[i] = map[i];
-	}
-	home1 = fetchHome();
-	//resets home location
-	home1->x = 150;
-	home1->y = 450;
-}
-
+CP_Vector spawnpos;
 void Level_1_Init(void)
 {
-	playerKeys1 = 0;
+	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
+	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
+	fclose(mapfile);
 
-	resetMap1(map1);
+	mapS = 100;
+	mapX = 1600 / mapS;
+	mapY = 900 / mapS;
 
-	playerpos = CP_Vector_Set(home1->x, home1->y);
+	userinfo.id = 0;
+	userinfo.position.x = -1000;
+	userinfo.position.y = -1000;
 
-	//keypos = CP_Vector_Set(750, 350);
+	keyinfo[keycount].x = -1000;
+	keyinfo[keycount].y = -1000;
 
-	gatepos = CP_Vector_Set(1350, 450);
-		
-	endpos = CP_Vector_Set(1450, 450);
+	gateinfo[gatecount].id = 0;
+	gateinfo[gatecount].position.x = -1000;
+	gateinfo[gatecount].position.y = -1000;
+
+
+	endinfo.id = 0;
+	endinfo.position.x = -1000;
+	endinfo.position.y = 1000;
+
+	enemyinfo[enemycount].x = -1000;
+	enemyinfo[enemycount].y = -1000;
+
+	for (int y = 0; y < mapY; y++) {// check for row
+		for (int x = 0; x < mapX; x++) {//check for collum
+			if (map[(y * mapX + x)] == user) {
+				userinfo.id += 1;
+				userinfo.position.x = (x * mapS) + mapS / 2;
+				userinfo.position.y = (y * mapS) + mapS / 2;
+				++usercount;
+			}
+			if (map[(y * mapX + x)] == gate) {
+				gateinfo[gatecount].id += 1;
+				gateinfo[gatecount].position.x = (x * mapS) + mapS / 2;
+				gateinfo[gatecount].position.y = (y * mapS) + mapS / 2;
+				++gatecount;
+			}
+			if (map[(y * mapX + x)] == key) {
+				keyinfo[keycount].x = (x * mapS) + mapS / 2;
+				keyinfo[keycount].y = (y * mapS) + mapS / 2;
+				keyinfo[keycount].print = 1;
+				++keycount;
+			}
+			if ((map[(y * mapX + x)] / 100) == enemy) {
+				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
+				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
+				enemyinfo[enemycount].movementX = ((map[(y * mapX + x)] % 100)) / 10;
+				enemyinfo[enemycount].movementY = ((map[(y * mapX + x)] % 100)) % 10;
+				++enemycount;
+			}
+
+			if ((map[(y * mapX + x)] / 100) == portal) {
+				portalinfo[(map[(y * mapX + x)] % 100)].position.x = -1;
+				portalinfo[(map[(y * mapX + x)] % 100)].position.y = -1;
+				portalinfo[(map[(y * mapX + x)] % 100)].destination.x = -1;
+				portalinfo[(map[(y * mapX + x)] % 100)].destination.y = -1;
+				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
+				++portalcount;
+			}
+
+			if (map[(y * mapX + x)] == checkpoint) {
+				checkpointinfo[checkpointcount].x = (x * mapS) + mapS / 2;
+				checkpointinfo[checkpointcount].y = (y * mapS) + mapS / 2;
+				++checkpointcount;
+			}
+			if (map[(y * mapX + x)] == end) {
+				endinfo.id += 1;
+				endinfo.position.x = (x * mapS) + mapS / 2;
+				endinfo.position.y = (y * mapS) + mapS / 2;
+				++endcount;
+			}
+		}
+	}
+
+	for (int y = 0; y < mapY; y++) {// check for row
+		for (int x = 0; x < mapX; x++) {//check for collum
+			if ((map[(y * mapX + x)] / 100) == portal) {
+				if (portalinfo[(map[(y * mapX + x)] % 100)].position.x == -1 && portalinfo[(map[(y * mapX + x)] % 100)].position.y == -1) {
+					portalinfo[(map[(y * mapX + x)] % 100)].position.x = (x * mapS) + mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].position.y = (y * mapS) + mapS / 2;
+				}
+				else {
+					portalinfo[(map[(y * mapX + x)] % 100)].destination.x = (x * mapS) + mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].destination.y = (y * mapS) + mapS / 2;
+				}
+			}
+		}
+	}
+
+
+	spawnpos = CP_Vector_Set(userinfo.position.x, userinfo.position.y);
+
 }
-
-
 void Level_1_Update(void)
 {
 	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
-	drawmap(map1, &map1X, &map1Y, &map1S);
-
-	// --------------------------- DRAWING ------------------------
-	// Keys
-	for (int i = 0; i < KEYS; i++) {
-		drawkeygame(&playerpos, &(level1K[i]), &map1S, &playerKeys1);
-	}
+	drawmap_Wall_floor(map, &mapX, &mapY, &mapS);
 	// Lock
-	if (playerKeys1) drawkeyabove(&playerpos, &map1S);
-	//Player
-	if (isMenu == FALSE) {
-		playerGame(&playerpos, map1S, map1, map1X, &playerKeys1);
+	for (int i = 0; i < gatecount; i++) {
+		drawgate(&gateinfo[i].position, &mapS);
+	}
+	for (int i = 0; i < gatecount; i++) {
+		int ngx = (gateinfo[i].position.x - (mapS / 2)) / mapS;
+		int ngy = (gateinfo[i].position.y - (mapS / 2)) / mapS;
+		if (map[ngy * mapX + ngx] == ground) {
+			gatecount = ground;
+		}
+	}
+	//end
+	for (int i = 0; i < endcount; i++) {
+		drawgend(&endinfo.position, &mapS);
+	}
+	//key
+	for (int i = 0; i < keycount; i++) {
+		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
+	}
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
+	// portal
+	int portalpair = portalcount / 2;
+	for (int i = 0; i < portalpair; i++) {
+		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
 	//Checkpoint
-	levelNext(&playerpos, map1S, map1, map1X);
+	for (int i = 0; i < checkpointcount; ++i) {
+		drawcheckpoint(&checkpointinfo[i], &mapS);
+	}
+	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
 
-	int exit = escape(&isMenu, &playerpos);
+	//enemy
+	for (int i = 0; i < enemycount; i++) {
+		enemytest(&enemyinfo[i], mapS, map, mapX);
+		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
+			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
+		};
+	}
+	//player
+	if (usercount >= 1) {
+		playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
+		//Checkpoint
+	}
+	levelNext(&userinfo.position, mapS, map, mapX);
+
+	timer();
+	death_count();
 
 	if (exit == 1) {
-		resetMap1(map1);
 		reset_game();
 		player_death(&playerpos, level1K, KEYS, &playerKeys1);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 
-	// Return to debug menu if Q is pressed
-	if (CP_Input_KeyDown(KEY_Q)) 
-	{
-		resetMap1(map1);
-		reset_game();
-		player_death(&playerpos, level1K, KEYS, &playerKeys1);
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
-	}
 
+	// Return to debug menu if Q is pressed
+	if (CP_Input_KeyDown(KEY_Q))
+	{
+		reset_game();
+		//player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerKeys0);
+		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
+	}
 
 }
 

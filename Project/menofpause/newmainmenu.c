@@ -102,17 +102,17 @@ void New_Main_Menu_Update(void) {
 
 	//if (opacity3 == 255) {
 
-	if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+	if (IsAreaClicked(295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Image_Draw(mainmenubutton2, 120, 630, 350, 130, 255);
 		CP_Font_DrawText("PLAY", 295, 715);
 	}
 
-	if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+	if (IsAreaClicked(1295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Image_Draw(mainmenubutton2, 1120, 630, 350, 130, 255);
 		CP_Font_DrawText("EXIT", 1295, 715);
 	}
 
-	if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+	if (IsAreaClicked(795, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Image_Draw(mainmenubutton2, 620, 630, 350, 130, 255);
 		CP_Font_DrawText("CREDITS", 800, 715);
 
@@ -125,7 +125,7 @@ void New_Main_Menu_Update(void) {
 			// 
 			//if (fading == 0) {
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-		if (IsAreaClicked(295, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			//fading = 1;
 		//}
 	//}
@@ -149,13 +149,13 @@ void New_Main_Menu_Update(void) {
 
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-			if (IsAreaClicked(1315, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			if (IsAreaClicked(1295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 				CP_Engine_Terminate();//exits
 			}
 		}
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-			if (IsAreaClicked(815, 665, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			if (IsAreaClicked(795, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 				CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to credit
 			}
 		}

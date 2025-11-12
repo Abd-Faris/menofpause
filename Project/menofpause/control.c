@@ -376,10 +376,10 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
 	
 	//determine data in corners, top bottom left right
-	int TR = map[T_y * mapX + R_x];
-	int TL = map[T_y * mapX + L_x];
-	int BR = map[B_y * mapX + R_x];
-	int BL = map[B_y * mapX + L_x];
+	int TR = map[(T_y * mapX + R_x)];
+	int TL = map[(T_y * mapX + L_x)];
+	int BR = map[(B_y * mapX + R_x)];
+	int BL = map[(B_y * mapX + L_x)];
 
 	//determine collision booleans for corners
 	//1 if hits wall [1] or hits lock [3] without key

@@ -114,7 +114,6 @@ void Level_2_Update(void)
 	int exit = escape(&isMenu, &playerpos);
 
 	if (exit == 1) {
-		
 		reset_game();
 		player_death(&playerpos, level2K, KEYS2, &playerKeys2);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);

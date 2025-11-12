@@ -4,7 +4,7 @@
 #include "Levels_Var.h"
 #include <stdio.h>
 
-CP_Image levelwall, levelbg, endpoint, keypng, lock, unlocked, portalpng, portalpng2;
+CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2;
 CP_Color blur, grey, red, green;
 CP_Image playeridle;
 CP_Font myfont;
@@ -16,11 +16,11 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
 
-	levelwall = CP_Image_Load("Assets/graphics/wall.png");
+	levelwall = CP_Image_Load("Assets/graphics/wall_2.png");
 	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
 
 
 
@@ -45,7 +45,7 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 			*/
 			//default background
 			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
-			switch (map[y * *mapX + x]) {
+			switch (map[(y * *mapX + x)]) {
 			case 0: //playable area
 				break;
 			case 1: //wall
@@ -66,11 +66,14 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
 	
-	levelwall = CP_Image_Load("Assets/graphics/wall.png");
+	levelwall = CP_Image_Load("Assets/graphics/wall_2.png");
 	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
+	checkpoint1 = CP_Image_Load("Assets/graphics/redcheckpoint.png");
+	checkpoint2 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
+
 
 
 
@@ -103,11 +106,11 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 			case end: //endpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
-				CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
+				//CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
 				break;
 			case checkpoint: //checkpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				CP_Image_Draw(checkpoint1, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
 				break;			
 			default://defaults to playable area
 				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
@@ -310,6 +313,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
+
 void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
