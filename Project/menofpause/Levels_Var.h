@@ -18,6 +18,18 @@ struct obj {
 	int id;
 	CP_Vector position;
 };
+struct collision {	//struct 
+	int leftX;
+	int rightX;
+	int topY;
+	int bottomY;
+	int TR;
+	int TL;
+	int BR;
+	int BL;
+	int tileSize;
+	int playerSize;
+};
 //enums
 enum {
 	Max_entity = 100,
