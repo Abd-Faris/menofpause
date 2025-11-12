@@ -45,7 +45,7 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 			*/
 			//default background
 			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
-			switch (map[y * *mapX + x]) {
+			switch (map[(y * *mapX + x)]) {
 			case 0: //playable area
 				break;
 			case 1: //wall
@@ -310,6 +310,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
+
 void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
