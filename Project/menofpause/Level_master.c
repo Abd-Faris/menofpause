@@ -111,6 +111,14 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 	playerpos->y = home.y;
 }
 
+void keyreset(struct Position keys[], int keysize, int* playerkeys) {
+	for (int i = 0; i < keysize; i++) {
+		keys[i].print = 1;
+	}
+	//remove keys from player
+	*playerkeys = 0;
+}
+
 
 void difficulty(int game_diff) {
 	diff = game_diff; //0, 1, 2 or 3
