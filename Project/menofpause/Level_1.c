@@ -164,7 +164,9 @@ void Level_1_Update(void)
 	}
 	//player
 	if (usercount >= 1) {
-		playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
+		if (isMenu == FALSE) {
+			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
+		}
 		//Checkpoint
 	}
 	levelNext(&userinfo.position, mapS, map, mapX);
