@@ -153,13 +153,14 @@ void death_count(void) {
 		CP_Font_DrawText(buffer, 1400, 50);
 	}
 }
-
+int inttime;
+int min;
 void timer(void) {
 	float currentElapsedTime = CP_System_GetDt();
 	static float totalElapsedTime = 0;
 	totalElapsedTime += currentElapsedTime;
-	int inttime = (int)totalElapsedTime % 60;
-	int min = (int)totalElapsedTime / 60;
+	inttime = (int)totalElapsedTime % 60;
+	 min = (int)totalElapsedTime / 60;
 
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	char buffer[16] = { 0 };

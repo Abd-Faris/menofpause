@@ -2,13 +2,17 @@
 //#include "Levels.h"
 #include <stdio.h>
 
-extern int die;
+extern int die, inttime, min;
 CP_Vector text;
 CP_Font myFont;
+float fade;
+
+
 
 void lose_Init(void) {
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));
+    fade = 255.0f;
 }
 
 void lose_Update(void) {
@@ -17,11 +21,24 @@ void lose_Update(void) {
     text = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
 
     CP_Settings_TextSize(CP_System_GetWindowWidth() / 20.0f);
+    
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You died %d times", die);
+    sprintf_s(lose, 100, "You Lose \n Death: %d\n Time: %02d:%02d", die,min,inttime);
     CP_Font_DrawText(lose, text.x, text.y);
+    fade -= 2.0f;
+    if (fade <= 0.0f) {
+        fade = 0.0f;
+    }
+    if (fade > 0.0f) {
+        CP_Settings_RectMode(CP_POSITION_CORNER);
+        CP_Settings_Fill(CP_Color_Create(255, 50, 50, ((int)fade)));
+        CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
+
+    }
+       
+
 }
 
 void lose_Exit(void) {

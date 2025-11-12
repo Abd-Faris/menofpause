@@ -57,11 +57,11 @@ void debug_Menu_Update(void)
 	CP_Font_Set(myFont); // sets the font
 	
 	//-------------PRINTS ALL BUTTONS--------------------
-	print_Button(buttonA.x, buttonA.y, 400, 100, "Keylock");
+	print_Button(buttonA.x, buttonA.y, 400, 100, "Lose");
 	print_Button(buttonB.x, buttonB.y, 400, 100, "Flip Screen");
 	print_Button(buttonC.x, buttonC.y, 400, 100, "credits");
-	print_Button(buttonD.x, buttonD.y, 400, 100, "placeholder");
-	print_Button(buttonE.x, buttonE.y, 400, 100, "placeholder");
+	print_Button(buttonD.x, buttonD.y, 400, 100, "i giveup");
+	print_Button(buttonE.x, buttonE.y, 400, 100, "win");
 	print_Button(buttonF.x, buttonF.y, 400, 100, "placeholder");
 	print_Button(buttonG.x, buttonG.y, 400, 100, "placeholder");
 	print_Button(buttonH.x, buttonH.y, 400, 100, "placeholder");
@@ -114,10 +114,10 @@ void triggerMenu(void) {
 		CP_Engine_SetNextGameState(credits_Init, credits_Update, credits_Exit); // loads <insert name here>
 	}
 	else if (IsAreaClicked(buttonD.x, buttonD.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
+		CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit); // loads <insert name here>
 	}
 	else if (IsAreaClicked(buttonE.x, buttonE.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
+		CP_Engine_SetNextGameState(win_Init, win_Update, win_Exit); // loads <insert name here>
 	}
 	else if (IsAreaClicked(buttonF.x, buttonF.y, 400, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 		CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // loads <insert name here>
