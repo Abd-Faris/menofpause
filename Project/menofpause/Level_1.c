@@ -172,9 +172,11 @@ void Level_1_Update(void)
 	timer();
 	death_count();
 
+	int exit = escape(&isMenu, &userinfo.position);
+
 	if (exit == 1) {
 		reset_game();
-		player_death(&playerpos, level1K, KEYS, &playerKeys1);
+		playerkeys = 0;
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 

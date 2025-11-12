@@ -309,7 +309,7 @@ void drawgate(CP_Vector* gate, int* mapS) {
 void drawgend(CP_Vector* end, int* mapS) {
 
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
