@@ -187,7 +187,6 @@ void Level_1_Update(void)
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		//player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerKeys0);
 		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
 	}
 
@@ -195,5 +194,29 @@ void Level_1_Update(void)
 
 void Level_1_Exit(void)
 {
+	for (int i = 0; i < keycount; ++i) {
+		keyinfo[i].x = -1000;
+		keyinfo[i].y = -1000;
+	}
+	for (int i = 0; i < enemycount; ++i) {
+		enemyinfo[i].x = -1000;
+		enemyinfo[i].y = -1000;
+	}
+	for (int i = 0; i < portalcount; ++i) {
+		portalinfo[i].position.x = -1000;
+		portalinfo[i].position.y = -1000;
+		portalinfo[i].destination.x = -1000;
+		portalinfo[i].destination.y = -1000;
+	}
+	currentElapsedTime = 0;
+	totalElapsedTime = 0;
 
+	usercount = 0;
+	keycount = 0;
+	gatecount = 0;
+	endcount = 0;
+	enemycount = 0;
+	checkpointcount = 0;
+	portalcount = 0;
+	playerkeys = 0;
 }

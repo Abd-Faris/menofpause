@@ -26,7 +26,7 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Maps/maptest.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -202,4 +202,13 @@ void Level_Test_Exit(void)
 	}
 	currentElapsedTime = 0;
 	totalElapsedTime = 0;
+
+	usercount = 0;
+	keycount = 0;
+	gatecount = 0;
+	endcount = 0;
+	enemycount = 0;
+	checkpointcount = 0;
+	portalcount = 0;
+	playerkeys = 0;
 }

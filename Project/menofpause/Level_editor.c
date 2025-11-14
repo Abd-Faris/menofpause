@@ -20,12 +20,14 @@ int angle;
 int portalid = 0;
 
 void Button(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, int size, char const* text) {
+	CP_Settings_StrokeWeight(4.0);
 	if (numberstate == type) {
-		CP_Settings_StrokeWeight(7.0);
+		CP_Settings_Stroke(textC);
+	}
+	else {
 		CP_Settings_Stroke(outline);
 	}
-	else CP_Settings_NoStroke();
-
+	
 	CP_Settings_Fill(buttonC);
 	CP_Graphics_DrawRect(position.x, position.y, size, size); //easy button
 	CP_Settings_NoFill();
@@ -33,6 +35,7 @@ void Button(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vect
 	CP_Settings_Fill(textC);
 	CP_Font_DrawText(text, position.x, position.y - 30);
 	CP_Settings_NoFill();
+
 }
 
 void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
@@ -407,13 +410,15 @@ void Level_editor_Init(void) {
 
 void Level_editor_Update(void) {
 	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
+
 	if (CP_Input_KeyDown(KEY_R)) {
 		FILE* mapfile = fopen("Maps/maptest.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 	}
+
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
-	CP_Color outline = CP_Color_Create(200, 200, 200, 255);
+	CP_Color outline = CP_Color_Create(200,200, 200, 255);
 	CP_Color blue = CP_Color_Create(0, 100, 255, 255);
 	CP_Color yellow = CP_Color_Create(255, 255, 0, 255);
 	CP_Color gold = CP_Color_Create(255, 215, 0, 255);
@@ -425,9 +430,7 @@ void Level_editor_Update(void) {
 
 	CP_Image_Draw(bg, 0.f, 0.f, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
-	CP_Settings_StrokeWeight(1.0);
-	drawmapstroke(map, &mapX, &mapY, &mapSe);
-	CP_Settings_TextSize(20.0f);
+	
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
 		if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
@@ -459,6 +462,7 @@ void Level_editor_Update(void) {
 			numberstate = end;
 		}
 	}
+	CP_Settings_TextSize(20.0f);
 	Button(wall,white, black, outline, wallbutton, buttonsize, "wall");
 	Button(user,blue, black, outline, userbutton, buttonsize, "player");
 	Button(gate,gold, black, outline, gatebutton, buttonsize, "gate");
@@ -466,12 +470,17 @@ void Level_editor_Update(void) {
 	Button(enemy,red, black, outline, enemybutton, buttonsize, "enemy");
 	Button(checkpoint, offgreen, black, outline, checkpointbutton, buttonsize, "checkpoint");
 	Button(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
-	CP_Settings_Stroke(black);
+	Button(end, green, black, outline, endbutton, buttonsize, "end");
+
+	CP_Settings_NoStroke();
 	CP_Settings_Fill(black);
 	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10) - 30, enemybutton.x - 20, (enemybutton.y + 10) + 15, enemybutton.x + 20, (enemybutton.y + 10) + 15, angle);
 	
-	Button(end,green, black, outline, endbutton, buttonsize, "end");
 	
+
+	CP_Settings_StrokeWeight(1.0);
+	drawmapstroke(map, &mapX, &mapY, &mapSe);
+
 	if (CP_Input_KeyDown(KEY_S)) {
 		FILE* mapfile = fopen("Maps/maptest.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
