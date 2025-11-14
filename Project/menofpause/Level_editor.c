@@ -13,7 +13,7 @@ CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,checkpointbutt
 CP_Image bg;
 
 int numberstate;
-int tempcount[5] = { 0,0,0,0,0 };
+int tempcount[5];
 int mapSe;
 int buttonsize;
 int angle;
@@ -346,7 +346,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_Fill(turquoise);  //end
 				xo = (x * *mapS);
 				yo = (y * *mapS);
-				int id = ((map[(y * *mapX + x)+1]) % 100);
+				int id = ((map[(y * *mapX + x)]) % 100);
 				int idtext[16] = { 0 };
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
@@ -386,6 +386,11 @@ void Level_editor_Init(void) {
 	buttonsize = 100;
 	angle = 0;
 	numberstate = wall;
+	tempcount[0] = 0;
+	tempcount[1] = 0;
+	tempcount[2] = 0;
+	tempcount[3] = 0;
+	tempcount[4] = 0;
 	float buttonscale = 0.08;
 	float buttongap = 0.12;
 	for (y = 0; y < mapY; y++) {// check for row
