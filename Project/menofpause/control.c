@@ -137,10 +137,10 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	int hit_end = 0;
 
 	//if corners collides with endpt, increment count by 1
-	if (map[pColl.topY * mapX + pColl.rightX] == end) ++hit_end;
-	if (map[pColl.topY * mapX + pColl.leftX] == end) ++hit_end;
-	if (map[pColl.bottomY * mapX + pColl.rightX] == end) ++hit_end;
-	if (map[pColl.bottomY * mapX + pColl.leftX] == end) ++hit_end;
+	if (pColl.TR == end) ++hit_end;
+	if (pColl.TL == end) ++hit_end;
+	if (pColl.BR == end) ++hit_end;
+	if (pColl.BL == end) ++hit_end;
 
 	//hit endpoint if count is 2 or more
 	if (hit_end >= 2) {
@@ -149,7 +149,8 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	}
 }
 
-// use a CP_Vector thx, mapS=100 for 16x9 grid
+// ~ Brief:	Handles player movement and player-wall collision. Prints direction
+//			specific sprites
 void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys) {
 	//init collision struct
 	struct collision pColl;

@@ -9,6 +9,7 @@ CP_Color blur, grey, red, green;
 CP_Image playeridle;
 CP_Font myfont;
 
+//function for general collision (in this file)
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
 // ------------------------------------ MAP -------------------------------- //
@@ -62,6 +63,8 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	}
 
 }
+
+//TO BE DELETED AFTER LEVEL EDITOR INTEGRATION
 void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	int x, y, xo, yo;
 	float szX, szY;
@@ -155,6 +158,35 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
 }
 
+// ----------------------------------- LOCK -------------------------------- //
+
+void drawgate(CP_Vector* gate, int* mapS) {
+
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	lock = CP_Image_Load("Assets/graphics/lock.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
+}
+
+// ----------------------------------- ENDPT -------------------------------- //
+
+void drawgend(CP_Vector* end, int* mapS) {
+
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
+}
+
+// ----------------------------------- CHECKPT -------------------------------- //
+
+void drawcheckpoint(CP_Vector* end, int* mapS) {
+	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
+}
+
 // --------------------------------- PORTALS ------------------------------- //
 
 void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown) {
@@ -208,34 +240,11 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 	}
 }
 
+// ----------------------------------- ESC MENU -------------------------------- //
 
-//general collision function [ INTERNAL FUNCTION ]
-int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
-	//determine left right up down limit for A
-	int aleft, aright, aup, adown;
-	aleft  = ax - (asizex / 2.0f);
-	aright = ax + (asizex / 2.0f);
-	aup    = ay - (asizex / 2.0f);
-	adown  = ay + (asizex / 2.0f);
-	//determine left right up down limit for B
-	int bleft, bright, bup, bdown;
-	bleft  = bx - (bsizex / 2.0f);
-	bright = bx + (bsizex / 2.0f);
-	bup    = by - (bsizex / 2.0f);
-	bdown  = by + (bsizex / 2.0f);
-
-	//booleans to check for intersection in separate coords
-	int intersectx, intersecty;
-	intersectx = (bleft < aleft && aleft < bright) || (bleft < aright && aright < bright);
-	intersecty = (bup < aup && aup < bdown) || (bup < adown && adown < bdown);
-
-	if (intersectx && intersecty) return 1;
-	return 0;
-}
-
-int escape(BOOL * isMenu, CP_Vector * playerpos) {
+int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
-	
+
 	if (*isMenu == TRUE) {
 		myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
 		blur = CP_Color_Create(0, 0, 0, 100);
@@ -284,42 +293,35 @@ int escape(BOOL * isMenu, CP_Vector * playerpos) {
 		}
 	}
 
-	
+
 }
 
-//TO BE DELETED
-void drawkey(CP_Vector* key, int* mapS) {
+// ----------------------------------- COMPUTATION -------------------------------- //
 
-	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
-	keypng = CP_Image_Load("Assets/graphics/key.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
+//general collision function [ INTERNAL FUNCTION ]
+int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
+	//determine left right up down limit for A
+	int aleft, aright, aup, adown;
+	aleft  = ax - (asizex / 2.0f);
+	aright = ax + (asizex / 2.0f);
+	aup    = ay - (asizex / 2.0f);
+	adown  = ay + (asizex / 2.0f);
+	//determine left right up down limit for B
+	int bleft, bright, bup, bdown;
+	bleft  = bx - (bsizex / 2.0f);
+	bright = bx + (bsizex / 2.0f);
+	bup    = by - (bsizex / 2.0f);
+	bdown  = by + (bsizex / 2.0f);
+
+	//booleans to check for intersection in separate coords
+	int intersectx, intersecty;
+	intersectx = (bleft < aleft && aleft < bright) || (bleft < aright && aright < bright);
+	intersecty = (bup < aup && aup < bdown) || (bup < adown && adown < bdown);
+
+	if (intersectx && intersecty) return 1;
+	return 0;
 }
 
-//TO BE DELETED
-void drawgate(CP_Vector* gate, int* mapS) {
-
-	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	lock = CP_Image_Load("Assets/graphics/lock.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
-}
-
-//TO BE DELETED
-void drawgend(CP_Vector* end, int* mapS) {
-
-	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
-}
-
-void drawcheckpoint(CP_Vector* end, int* mapS) {
-	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
-}
 //TO BE DELETED
 void drawgportal (CP_Vector* portal, int* mapS) {
 
@@ -352,5 +354,12 @@ void drawportalkey(struct Position* key, int* mapS) {
 	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
 }
 
+//TO BE DELETED
+void drawkey(CP_Vector* key, int* mapS) {
 
+	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
+	keypng = CP_Image_Load("Assets/graphics/key.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
+}
 
