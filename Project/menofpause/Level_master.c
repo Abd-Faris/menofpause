@@ -143,6 +143,7 @@ void death_count(void) {
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Deaths : %d", die);
 		CP_Font_DrawText(buffer, 1400, 50);
+		lives = 1000;
 	}
 
 	if (diff == 2 || diff == 3) { //print life count for hard and hc
@@ -151,6 +152,7 @@ void death_count(void) {
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Lives : %d", lives);
 		CP_Font_DrawText(buffer, 1400, 50);
+
 	}
 }
 int inttime;

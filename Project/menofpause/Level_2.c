@@ -8,8 +8,10 @@
 #include "Levels_Var.h"
 #include "newmainmenu.h"
 #include <stdio.h>
+#include "lose.h"
 
 //int dir2 = 0, dir21=1;
+extern lives;
 CP_Vector playerpos, enemypos, gatepos, endpos, enemypos2, temp;
 int map2X = 16, map2Y = 9, map2S = 100;
 extern BOOL isMenu;
@@ -119,12 +121,17 @@ void Level_2_Update(void)
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 
+	if (lives == 0) {
+		CP_Engine_SetNextGameState(lose_Init, lose_Update, lose_Exit);
+	}
+
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		player_death(&playerpos, level2K, KEYS2, &playerKeys2);
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
+		//CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
+		CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
+
 	}
 }
 

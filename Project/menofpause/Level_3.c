@@ -7,7 +7,9 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
+#include "lose.h"
 
+extern lives;
 int dir3 = 0;
 CP_Vector playerpos, enemypos, keypos, gatepos, endpos, portalkey, portalpos1, portalpos2;
 int map3X = 16, map3Y = 9, map3S = 100;
@@ -57,10 +59,17 @@ void Level_3_Update(void)
 	drawgportal(&portalpos2, &map3S);
 	enemyvert(&enemypos, 70.0f, map3, map3X, &dir3);
 	player(&playerpos, map3S, map3, map3X);
+	if (lives == 0) {
+		CP_Engine_SetNextGameState(lose_Init, lose_Update, lose_Exit);
+	}
+
+	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
 	{
 		reset_game();
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // go to game state
+		//CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
+		CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
+
 	}
 }
 

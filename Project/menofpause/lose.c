@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 //#include "Levels.h"
 #include <stdio.h>
+#include "levels.h"
 
 extern int die, inttime, min;
 CP_Vector text;
@@ -37,10 +38,14 @@ void lose_Update(void) {
         CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
 
     }
+    if (CP_Input_KeyTriggered(KEY_Q))
+    {
+        CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+    }
        
 
 }
 
 void lose_Exit(void) {
-
+    die = 0;
 }

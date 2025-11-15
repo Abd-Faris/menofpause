@@ -8,8 +8,9 @@
 #include "newmainmenu.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "lose.h"
 
-
+extern lives;
 float currentElapsedTime;
 static float totalElapsedTime;
 
@@ -182,13 +183,25 @@ void Level_1_Update(void)
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 
-
+	
+	if (lives == 0) {
+		CP_Engine_SetNextGameState(lose_Init, lose_Update, lose_Exit);
+	}
+	
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))
 	{
-		reset_game();
-		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
-	}
+			reset_game();
+			//CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
+			 CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
+			 
+		}
+		/*else {
+			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+			quit = 0;
+		}
+		
+	}*/
 
 }
 
