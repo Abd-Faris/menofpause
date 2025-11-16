@@ -57,3 +57,10 @@ extern int enemycount;
 extern int checkpointcount;
 extern int portalcount;
 extern int playerkeys;
+
+extern struct obj userinfo, gateinfo[Max_entity], endinfo;
+extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
+extern struct Portal portalinfo[Max_entity];
+extern struct enemy enemyinfo[Max_entity];
+
+extern CP_Vector spawnpos;

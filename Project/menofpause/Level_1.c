@@ -1,4 +1,6 @@
 #pragma once
+#include <stdio.h>
+#include <stdlib.h>
 #include "cprocessing.h"
 #include "utils.h"
 #include "control.h"
@@ -6,22 +8,19 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
-#include <stdio.h>
-#include <stdlib.h>
 #include "lose.h"
 
 extern lives;
-float currentElapsedTime;
-static float totalElapsedTime;
+
+
+//struct obj userinfo, gateinfo[Max_entity], endinfo;
+//struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
+//struct Portal portalinfo[Max_entity];
+//struct enemy enemyinfo[Max_entity];
 
 BOOL isMenu = FALSE;
 
-struct obj userinfo, gateinfo[Max_entity], endinfo;
-struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
-struct Portal portalinfo[Max_entity];
-struct enemy enemyinfo[Max_entity];
-
-CP_Vector spawnpos;
+//CP_Vector spawnpos;
 void Level_1_Init(void)
 {
 	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
@@ -221,8 +220,6 @@ void Level_1_Exit(void)
 		portalinfo[i].destination.x = -1000;
 		portalinfo[i].destination.y = -1000;
 	}
-	currentElapsedTime = 0;
-	totalElapsedTime = 0;
 
 	usercount = 0;
 	keycount = 0;
