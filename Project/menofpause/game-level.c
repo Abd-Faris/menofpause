@@ -1,3 +1,13 @@
+#pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	game-level.c
+// Authors:	[Men of Pause]
+// Brief:	This file contains the function definitions of all functions
+//			responsible for drawing assets onto the screen. This includes the
+//			map, locks, keys, portals, checkpoints, ect.
+// 
+// ------------------------------------------------------------------------- //
+
 #include "cprocessing.h"
 #include "utils.h"
 #include "Levels.h"

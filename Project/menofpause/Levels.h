@@ -1,5 +1,12 @@
-
-
+#pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	Levels.h
+// Authors:	[Men of Pause]
+// Brief:	This file contains the function declarations of any and all files
+//			that deal with the game levels. It includes drawing game assets
+//			onto the map, storing data to be read later by other functions, etc
+// 
+// ------------------------------------------------------------------------- //
 
 //Level_Menu.c
 void Level_Menu_Init(void);
@@ -16,7 +23,7 @@ void Level_editor_Init(void);
 void Level_editor_Update(void);
 void Level_editor_Exit(void);
 
-//game-level.c
+//game-level.c - DRAWING
 void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void drawmap(int map[], int* mapX, int* mapY, int* mapS);
 void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS);
@@ -27,9 +34,9 @@ void drawgate(CP_Vector* gate, int* mapS);
 void drawcheckpoint(CP_Vector* end, int* mapS);
 void drawgend(CP_Vector* end, int* mapS); 
 void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
-void drawportalkey(CP_Vector* key, int* mapS);
+void drawportalkey(struct Position* key, int* mapS);
 
-//Level_master.c
+//Level_master.c - GAME STATE CONFIGURATION
 void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
@@ -41,7 +48,6 @@ void player_death(CP_Vector* playerpos, struct Position keys[], int keysize, int
 void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys);
 void difficulty(int game_diff);
 int game_difficulty(void);
-//void timer(float x, float y);
 void timer(void);
 void death_count(void);
 
