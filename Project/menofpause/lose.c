@@ -9,10 +9,14 @@ CP_Vector text;
 CP_Sound loseSFX = NULL;
 CP_Font myFont;
 float fade;
+extern CP_Sound bgmusic;
 
 
 
 void lose_Init(void) {
+    // cuts bg music
+    CP_Sound_Free(bgmusic);
+
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));
     fade = 255.0f;

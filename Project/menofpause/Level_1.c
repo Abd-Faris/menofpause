@@ -23,11 +23,16 @@
 extern lives;
 BOOL isMenu = FALSE;
 CP_Image wasd;
+CP_Sound bgmusic = NULL;
 
 void Level_1_Init(void)
 {
-	// Load Tutorial Images
+	// ---------LOAD ASSETS------------------------------------------------- //
+
+	// Tutorial Images
 	wasd = CP_Image_Load("Assets/graphics/wasd.png");
+	bgmusic = CP_Sound_LoadMusic("Assets/music/background.wav");
+	CP_Sound_PlayMusic(bgmusic);
 
 	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels

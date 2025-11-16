@@ -1,4 +1,5 @@
 #pragma once
+#include "cprocessing.h"
 //structs
 struct Position {
 	float x;
@@ -47,6 +48,9 @@ enum state {
 	checkpoint,	//7
 	portal,     //8
 };
+
+//externs
+//map info externs
 extern int mapX, mapY, mapS;
 extern int map[MAX_MAP_SIZE];
 extern int usercount;
@@ -58,9 +62,10 @@ extern int checkpointcount;
 extern int portalcount;
 extern int playerkeys;
 
+//asset externs
 extern struct obj userinfo, gateinfo[Max_entity], endinfo;
 extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
 extern struct Portal portalinfo[Max_entity];
 extern struct enemy enemyinfo[Max_entity];
-
+//player pos extern
 extern CP_Vector spawnpos;
