@@ -1,5 +1,5 @@
 #include "cprocessing.h"
-#include "utils.h"
+#include "control.h"
 
 #include "newmainmenu.h"
 #include "keylock.h"
