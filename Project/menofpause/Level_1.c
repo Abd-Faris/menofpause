@@ -180,7 +180,7 @@ void Level_1_Update(void)
 	if (exit == 1) {
 		reset_game();
 		playerkeys = 0;
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+		CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
 	}
 
 	
