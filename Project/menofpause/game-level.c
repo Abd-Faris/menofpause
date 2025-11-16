@@ -245,7 +245,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 
 	if (*isMenu == TRUE) {
-		CP_Settings_ImageMode(CP_POSITION_CENTER);
+		CP_Settings_RectMode(CP_POSITION_CENTER);
 		myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
 		blur = CP_Color_Create(0, 0, 0, 100);
 		grey = CP_Color_Create(180, 180, 180, 255);
