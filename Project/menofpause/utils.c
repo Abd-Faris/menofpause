@@ -1,7 +1,7 @@
 #include <math.h>
 #include "cprocessing.h"
 
-int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y)
+/*int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y)
 {
 	float xmax = (area_center_x + area_width / 2); // max x value of rectangle
 	float xmin = (area_center_x - area_width / 2); // min x value of rectangle
@@ -38,4 +38,4 @@ int AreCirclesIntersecting(float c1_x, float c1_y, float r1, float c2_x, float c
 		return 1;
 	}
 	else return 0;
-}
+}*/

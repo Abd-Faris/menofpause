@@ -1,5 +1,5 @@
 #include "cprocessing.h"
-#include "utils.h"
+#include "control.h"
 #include "Levels.h" //all level declarations
 #include "Levels_Var.h"
 #include "newmainmenu.h" //freeMusic()

@@ -34,6 +34,23 @@ void calcCorners(struct collision *pColl, int map[], int mapX, CP_Vector* player
 	pColl->BL = map[pColl->bottomY * mapX + pColl->leftX];
 }
 
+int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y)
+{
+	float xmax = (area_center_x + area_width / 2); // max x value of rectangle
+	float xmin = (area_center_x - area_width / 2); // min x value of rectangle
+	float ymin = (area_center_y + area_height / 2); // max y value of rectangle
+	float ymax = (area_center_y - area_height / 2); // min value of rectangle
+	if (xmax >= click_x && click_x >= xmin) { // when cursor is within the x values of the rectangle
+		if (ymax <= click_y && click_y <= ymin) { // when cursor is within the y values of the rectangle
+			return 1;
+		}
+		else return 0;
+
+	}
+	else return 0;
+
+}
+
 // ------COLLISION DETECTION------------------------------------------------ //
 
 // ~ Brief:	Detects if the player collides with a given lock and has the key 
@@ -438,3 +455,4 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 		//player1->y += speed * CP_System_GetDt();
 	}
 }
+
