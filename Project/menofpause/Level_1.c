@@ -22,9 +22,13 @@
 // Global Variables
 extern lives;
 BOOL isMenu = FALSE;
+CP_Image wasd;
 
 void Level_1_Init(void)
 {
+	// Load Tutorial Images
+	wasd = CP_Image_Load("Assets/graphics/wasd.png");
+
 	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
 	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
@@ -188,6 +192,38 @@ void Level_1_Update(void)
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
 	}
+
+	// ---------------------------DRAW TUTORIAL--------------------------- //
+
+	CP_Image_Draw(wasd, 200, 700, 120, 120, 255); 
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("W", 200, 700);
+	CP_Font_DrawText("UP", 200, 720);
+
+	CP_Image_Draw(wasd, 200, 820, 120, 120, 255); 
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("S", 200, 820);
+	CP_Font_DrawText("DOWN", 200, 840);
+
+	CP_Image_Draw(wasd, 80, 820, 120, 120, 255); 
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("A", 80, 820);
+	CP_Font_DrawText("LEFT", 80, 840);
+
+	CP_Image_Draw(wasd, 320, 820, 120, 120, 255); 
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("D", 320, 820);
+	CP_Font_DrawText("RIGHT", 320, 840);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawTextBox("GET KEY!", 900, 250, 100);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("UNLOCK!", 1360, 380);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawTextBox("END HERE!", 1500, 440, 100);
+
 
 	// -----------------------------COMPUTATION----------------------------- //
 
