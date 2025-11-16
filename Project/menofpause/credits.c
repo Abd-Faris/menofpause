@@ -1,4 +1,5 @@
 #include "cprocessing.h"
+#include "newmainmenu.h"
 
 CP_Font pixel;
 CP_Image digipen;
@@ -47,6 +48,13 @@ void credits_Update(void) {
 	CP_Font_DrawText("Name Placeholder", text[4].x, text[4].y);
 	CP_Font_DrawText("Name Placeholder", text[5].x, text[5].y);
 	CP_Settings_NoFill();
+
+	if (text[5].y <= -100) {
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+	}
+	if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+	}
 }
 void credits_Exit(void) {
 
