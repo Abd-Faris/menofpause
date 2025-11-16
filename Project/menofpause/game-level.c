@@ -4,7 +4,7 @@
 #include "Levels_Var.h"
 #include <stdio.h>
 
-CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2;
+CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile;
 CP_Color blur, grey, red, green;
 CP_Image playeridle;
 CP_Font myfont;
@@ -74,8 +74,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
-	checkpoint1 = CP_Image_Load("Assets/graphics/redcheckpoint.png");
-	checkpoint2 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
+	checkpoint1 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
 
 
 
@@ -182,7 +181,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
@@ -226,11 +225,11 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		if (*cooldown > 0) continue;
 
 		//else teleport player to paired portal
-		if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX, szY)) {
+		if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX/2, szY/2)) {
 			playerpos->x = port[i].destination.x;
 			playerpos->y = port[i].destination.y;
 		}
-		else if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].destination.x, port[i].destination.y, szX, szY)) {
+		else if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].destination.x, port[i].destination.y, szX/2, szY/2)) {
 			playerpos->x = port[i].position.x;
 			playerpos->y = port[i].position.y;
 		}
@@ -283,12 +282,12 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
-		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = FALSE;
 		}
 	}
 	else if (*isMenu == FALSE) {
-		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = TRUE;
 		}
 	}
