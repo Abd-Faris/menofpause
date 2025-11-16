@@ -1,4 +1,13 @@
 #pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	Level_1.c
+// Authors:	[Men of Pause]
+// Brief:	This file contains Level 1
+// 
+// ------------------------------------------------------------------------- //
+
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include <stdio.h>
 #include <stdlib.h>
 #include "cprocessing.h"
@@ -10,66 +19,73 @@
 #include "newmainmenu.h"
 #include "lose.h"
 
+// Global Varaibles
 extern lives;
-
-
-//struct obj userinfo, gateinfo[Max_entity], endinfo;
-//struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
-//struct Portal portalinfo[Max_entity];
-//struct enemy enemyinfo[Max_entity];
-
 BOOL isMenu = FALSE;
 
-//CP_Vector spawnpos;
 void Level_1_Init(void)
 {
+	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
 	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
+
+	// ---------INITIALISES VARIABLES--------------------------------------- //
+	
+	//	Resets Map Scale, Initialises number of tiles in X and Y directions
 	mapS = 100;
 	mapX = 1600 / mapS;
 	mapY = 900 / mapS;
 
+	//	Resets Player Position
 	userinfo.id = 0;
 	userinfo.position.x = -1000;
 	userinfo.position.y = -1000;
 
+	//	Resets Number of Keys the player has
 	keyinfo[keycount].x = -1000;
 	keyinfo[keycount].y = -1000;
 
+	//	Resets Number of Gates on the map
 	gateinfo[gatecount].id = 0;
 	gateinfo[gatecount].position.x = -1000;
 	gateinfo[gatecount].position.y = -1000;
 
-
+	//	Resets Endpoint Information
 	endinfo.id = 0;
 	endinfo.position.x = -1000;
 	endinfo.position.y = 1000;
 
+	//	Resets Number of Enemies
 	enemyinfo[enemycount].x = -1000;
 	enemyinfo[enemycount].y = -1000;
 
-	for (int y = 0; y < mapY; y++) {// check for row
-		for (int x = 0; x < mapX; x++) {//check for collum
+	//	Counts Number of Assets from map array and assigns to array of structs
+	for (int y = 0; y < mapY; y++) {//		Cycles thru Row
+		for (int x = 0; x < mapX; x++) {//	Cycles thru Column
+			//	Finds and Stores Position of Player
 			if (map[(y * mapX + x)] == user) {
 				userinfo.id += 1;
 				userinfo.position.x = (x * mapS) + mapS / 2;
 				userinfo.position.y = (y * mapS) + mapS / 2;
 				++usercount;
 			}
+			//	Finds and Stores Position of All gates
 			if (map[(y * mapX + x)] == gate) {
 				gateinfo[gatecount].id += 1;
 				gateinfo[gatecount].position.x = (x * mapS) + mapS / 2;
 				gateinfo[gatecount].position.y = (y * mapS) + mapS / 2;
 				++gatecount;
 			}
+			//	Finds and Stores Position of All Keys
 			if (map[(y * mapX + x)] == key) {
 				keyinfo[keycount].x = (x * mapS) + mapS / 2;
 				keyinfo[keycount].y = (y * mapS) + mapS / 2;
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
+			//	Finds and Stores Position of All Enemies
 			if ((map[(y * mapX + x)] / 100) == enemy) {
 				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
 				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
@@ -77,7 +93,7 @@ void Level_1_Init(void)
 				enemyinfo[enemycount].movementY = ((map[(y * mapX + x)] % 100)) % 10;
 				++enemycount;
 			}
-
+			//	Finds and Stores Number of Portals
 			if ((map[(y * mapX + x)] / 100) == portal) {
 				portalinfo[(map[(y * mapX + x)] % 100)].position.x = -1;
 				portalinfo[(map[(y * mapX + x)] % 100)].position.y = -1;
@@ -86,12 +102,13 @@ void Level_1_Init(void)
 				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
 				++portalcount;
 			}
-
+			//	Finds and Stores Position of All Checkpoints
 			if (map[(y * mapX + x)] == checkpoint) {
 				checkpointinfo[checkpointcount].x = (x * mapS) + mapS / 2;
 				checkpointinfo[checkpointcount].y = (y * mapS) + mapS / 2;
 				++checkpointcount;
 			}
+			//	Finds and Stores Position of Endpoint
 			if (map[(y * mapX + x)] == end) {
 				endinfo.id += 1;
 				endinfo.position.x = (x * mapS) + mapS / 2;
@@ -101,8 +118,9 @@ void Level_1_Init(void)
 		}
 	}
 
-	for (int y = 0; y < mapY; y++) {// check for row
-		for (int x = 0; x < mapX; x++) {//check for collum
+	//	Sets Actual Position of All Portals
+	for (int y = 0; y < mapY; y++) {//		Cycles thru Row
+		for (int x = 0; x < mapX; x++) {//	Cycles thru Column
 			if ((map[(y * mapX + x)] / 100) == portal) {
 				if (portalinfo[(map[(y * mapX + x)] % 100)].position.x == -1 && portalinfo[(map[(y * mapX + x)] % 100)].position.y == -1) {
 					portalinfo[(map[(y * mapX + x)] % 100)].position.x = (x * mapS) + mapS / 2;
@@ -116,15 +134,17 @@ void Level_1_Init(void)
 		}
 	}
 
-
+	//	Initialises Player Spawn Location
 	spawnpos = CP_Vector_Set(userinfo.position.x, userinfo.position.y);
 
 }
 void Level_1_Update(void)
 {
-	CP_Graphics_ClearBackground(CP_Color_Create(128, 128, 128, 255));
+	// ---------------------------DRAWING THE MAP--------------------------- //
+
+	//	Draw Map
 	drawmap_Wall_floor(map, &mapX, &mapY, &mapS);
-	// Lock
+	//	Draw Lock
 	for (int i = 0; i < gatecount; i++) {
 		drawgate(&gateinfo[i].position, &mapS);
 	}
@@ -135,45 +155,50 @@ void Level_1_Update(void)
 			gatecount = ground;
 		}
 	}
-	//end
+	//	Draw End
 	for (int i = 0; i < endcount; i++) {
 		drawgend(&endinfo.position, &mapS);
 	}
-	//key
+	//	Draw Key
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
 	}
 	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
-	// portal
+	//	Draw Portal
 	int portalpair = portalcount / 2;
 	for (int i = 0; i < portalpair; i++) {
 		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
-	//Checkpoint
+	//	Draw Checkpoint
 	for (int i = 0; i < checkpointcount; ++i) {
 		drawcheckpoint(&checkpointinfo[i], &mapS);
 	}
 	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
 
-	//enemy
+	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
 		enemytest(&enemyinfo[i], mapS, map, mapX);
 		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
 			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
 		};
 	}
-	//player
+	//	Draw Player
 	if (usercount >= 1) {
 		if (isMenu == FALSE) {
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
-		//Checkpoint
 	}
+
+	// -----------------------------COMPUTATION----------------------------- //
+
+	//	Detect Player-Endpoint Collision to trigger next level
 	levelNext(&userinfo.position, mapS, map, mapX);
+	timer();		// Updates and Displays Timer
+	death_count();	// Updates and Displays Death Count
 
-	timer();
-	death_count();
+	// -----------------------------ESCAPE MENU----------------------------- //
 
+	// Escape Menu
 	int exit = escape(&isMenu, &userinfo.position);
 
 	if (exit == 1) {
@@ -181,20 +206,18 @@ void Level_1_Update(void)
 		playerkeys = 0;
 		CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
 	}
-
-	
 	if (lives == 0) {
 		CP_Engine_SetNextGameState(lose_Init, lose_Update, lose_Exit);
 	}
 	
 	// Return to debug menu if Q is pressed
-	if (CP_Input_KeyDown(KEY_Q))
-	{
-			reset_game();
-			//CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
-			 CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
-			 
-		}
+	//if (CP_Input_KeyDown(KEY_Q))
+	//{
+	//		reset_game();
+	//		//CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
+	//		 CP_Engine_SetNextGameState(giveup_Init, giveup_Update, giveup_Exit);
+	//		 
+	//	}
 		/*else {
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
 			quit = 0;
@@ -206,14 +229,17 @@ void Level_1_Update(void)
 
 void Level_1_Exit(void)
 {
+	//	Resets Key Info Array
 	for (int i = 0; i < keycount; ++i) {
 		keyinfo[i].x = -1000;
 		keyinfo[i].y = -1000;
 	}
+	//	Resets Enemy Info Array
 	for (int i = 0; i < enemycount; ++i) {
 		enemyinfo[i].x = -1000;
 		enemyinfo[i].y = -1000;
 	}
+	//	Resets Portal Info Array
 	for (int i = 0; i < portalcount; ++i) {
 		portalinfo[i].position.x = -1000;
 		portalinfo[i].position.y = -1000;
@@ -221,6 +247,7 @@ void Level_1_Exit(void)
 		portalinfo[i].destination.y = -1000;
 	}
 
+	//	Resets Count of Assets to 0
 	usercount = 0;
 	keycount = 0;
 	gatecount = 0;
