@@ -225,11 +225,11 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		if (*cooldown > 0) continue;
 
 		//else teleport player to paired portal
-		if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX, szY)) {
+		if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].position.x, port[i].position.y, szX/2, szY/2)) {
 			playerpos->x = port[i].destination.x;
 			playerpos->y = port[i].destination.y;
 		}
-		else if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].destination.x, port[i].destination.y, szX, szY)) {
+		else if (collide(playerpos->x, playerpos->y, playerS, playerS, port[i].destination.x, port[i].destination.y, szX/2, szY/2)) {
 			playerpos->x = port[i].position.x;
 			playerpos->y = port[i].position.y;
 		}
