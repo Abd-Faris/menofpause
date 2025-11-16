@@ -5,6 +5,7 @@
 
 extern int die, inttime, min;
 CP_Vector text;
+CP_Sound loseSFX = NULL;
 CP_Font myFont;
 float fade;
 
@@ -14,6 +15,10 @@ void lose_Init(void) {
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));
     fade = 255.0f;
+
+    //music assets
+    loseSFX = CP_Sound_Load("Assets/music/lose.wav");
+    CP_Sound_Play(loseSFX);
 }
 
 void lose_Update(void) {
