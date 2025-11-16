@@ -193,7 +193,7 @@ void Level_1_Update(void)
 		}
 	}
 
-	// ---------------------------DRAW TUTORIAL--------------------------- //
+	// ---------------------------DRAW TUTORIAL TEXTS------------------------ //
 
 	CP_Image_Draw(wasd, 200, 700, 120, 120, 255); 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
@@ -223,6 +223,9 @@ void Level_1_Update(void)
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 	CP_Font_DrawTextBox("END HERE!", 1500, 440, 100);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("PRESS ESC TO PAUSE", 1400, 860);
 
 
 	// -----------------------------COMPUTATION----------------------------- //

@@ -21,9 +21,12 @@
 // Global Variables
 extern lives;
 extern BOOL isMenu;
+CP_Image enemypng;
 
 void Level_2_Init(void)
 {
+	enemypng = CP_Image_Load("Assets/graphics/enemy idle.png");
+
 	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen("Maps/map2.txt", "r");  //change number beside map for levels
 	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
@@ -189,6 +192,19 @@ void Level_2_Update(void)
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
 	}
+
+	// ------------------------------DRAW TEXTS----------------------------- //
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawTextBox("AVOID ENEMIES!", 200, 240, 200);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawTextBox("END HERE!", 1400, 440, 100);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("PRESS ESC TO PAUSE", 1400, 860);
+
+	CP_Image_Draw(enemypng, 430, 250, 80, 80, 255);
 
 	// -----------------------------COMPUTATION----------------------------- //
 
