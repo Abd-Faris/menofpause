@@ -45,18 +45,18 @@ void lose_Update(void) {
     }
     CP_Color red = CP_Color_Create(255, 0, 0, 255);
     CP_Settings_RectMode(CP_POSITION_CENTER);
-    CP_Graphics_DrawRect(800, 600, 300, 200);
-    CP_Color black = CP_Color_Create(0, 0, 0, 255);
-    CP_Settings_Fill(black);
+    //CP_Graphics_DrawRect(800, 600, 300, 200);
+    //CP_Color black = CP_Color_Create(0, 0, 0, 255);
+    //CP_Settings_Fill(black);
     CP_Settings_TextSize(65.0f);
-    CP_Font_DrawText("main menu", 800, 600);
-    if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+    CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
+    //if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
         if (CP_Input_MouseClicked() == 1) {
             CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
         }
 
 
-    }
+   // }
        
 
 }
