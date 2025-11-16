@@ -4,7 +4,7 @@
 #include "Levels_Var.h"
 #include <stdio.h>
 
-CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2;
+CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile;
 CP_Color blur, grey, red, green;
 CP_Image playeridle;
 CP_Font myfont;
@@ -22,6 +22,7 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
+	checkpointtile = CP_Image_Load("Assets/graphics/checkpointpoint.png");
 
 
 
@@ -182,7 +183,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	endpoint = CP_Image_Load("Assets/graphics/checkpoint.png");
+	checkpointtile = CP_Image_Load("Assets/graphics/checkpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
