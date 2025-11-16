@@ -386,11 +386,6 @@ void Level_editor_Init(void) {
 	buttonsize = 100;
 	angle = 0;
 	numberstate = wall;
-	tempcount[0] = 0;
-	tempcount[1] = 0;
-	tempcount[2] = 0;
-	tempcount[3] = 0;
-	tempcount[4] = 0;
 	float buttonscale = 0.08;
 	float buttongap = 0.12;
 	for (y = 0; y < mapY; y++) {// check for row

@@ -69,3 +69,8 @@ void Level_3_Exit(void);
 void Level_4_Init(void);
 void Level_4_Update(void);
 void Level_4_Exit(void);
+
+//Level_5.c
+void Level_5_Init(void);
+void Level_5_Update(void);
+void Level_5_Exit(void);
