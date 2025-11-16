@@ -3,6 +3,7 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 #include <stdio.h>
+#include "control.h"
 
 CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile;
 CP_Color blur, grey, red, green;
