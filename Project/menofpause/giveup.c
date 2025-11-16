@@ -8,12 +8,16 @@ extern int die, inttime, min;
 CP_Vector text;
 CP_Font myFont;
 float fades;
-
+CP_Sound loserSFX = NULL;
 
 void giveup_Init(void) {
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));
     fades = 255.0f;
+
+    //music assets
+    loserSFX = CP_Sound_Load("Assets/music/lose.wav");
+    CP_Sound_Play(loserSFX);
 }
 
 void giveup_Update(void) {
@@ -39,12 +43,16 @@ void giveup_Update(void) {
 
     }
     CP_Color red = CP_Color_Create(255, 0, 0, 255);
-    CP_Graphics_DrawRect(800, 600, 300, 200);
-    CP_Font_DrawText("main menu", 800, 600);
-    if (IsAreaClicked(800, 300, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+    CP_Settings_RectMode(CP_POSITION_CENTER);
+   // CP_Graphics_DrawRect(800, 600, 300, 200);
+    //CP_Color black = CP_Color_Create(0, 0, 0, 255);
+   // CP_Settings_Fill(black);
+    CP_Settings_TextSize(65.0f);
+    CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
+    //if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
         if (CP_Input_MouseClicked() == 1) {
             CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
-        }
+       // }
 
 
     }
@@ -53,4 +61,6 @@ void giveup_Update(void) {
 void giveup_Exit(void) {
     die = 0;
     inttime = 0;
+    CP_Sound_StopAll();
+
 }

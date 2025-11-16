@@ -101,6 +101,12 @@ void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position ke
 	*playerkeys = 0;
 	//increment death count
 	die++;
+	//decrement life count
+	lives--;
+	//anchor lives to 0
+	if (lives < 0) {
+		lives = 0;
+	}
 	//reset player pos
 	playerpos->x = spawn->x;
 	playerpos->y = spawn->y;
@@ -114,7 +120,7 @@ void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int
 	*playerkeys = 0;
 	//increment death count
 	die++;
-	//decrement death count
+	//decrement life count
 	lives--;
 	//anchor lives to 0
 	if (lives < 0) {
