@@ -22,7 +22,6 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
-	checkpointtile = CP_Image_Load("Assets/graphics/checkpointpoint.png");
 
 
 
@@ -75,8 +74,7 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
-	checkpoint1 = CP_Image_Load("Assets/graphics/redcheckpoint.png");
-	checkpoint2 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
+	checkpoint1 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
 
 
 
@@ -183,7 +181,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	checkpointtile = CP_Image_Load("Assets/graphics/checkpoint.png");
+	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
 }
