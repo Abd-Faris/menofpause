@@ -2,6 +2,7 @@
 //#include "Levels.h"
 #include <stdio.h>
 #include "levels.h"
+#include "newmainmenu.h"
 #include "control.h"
 
 extern int die, inttime, min;
@@ -51,7 +52,7 @@ void giveup_Update(void) {
     CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
     //if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
         if (CP_Input_MouseClicked() == 1) {
-            CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+            CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
        // }
 
 

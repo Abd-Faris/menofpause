@@ -2,6 +2,7 @@
 //#include "Levels.h"
 #include <stdio.h>
 #include "levels.h"
+#include "newmainmenu.h"
 
 extern int die, inttime, min;
 CP_Vector text;
@@ -31,7 +32,7 @@ void lose_Update(void) {
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You Lose \n Death: %d\n Time: %02d:%02d", die,min,inttime);
+    sprintf_s(lose, 100, "You Lose  Death: %d Time: %02d:%02d", die,min,inttime);
     CP_Font_DrawText(lose, text.x, text.y);
     fade -= 2.0f;
     if (fade <= 0.0f) {
@@ -52,7 +53,7 @@ void lose_Update(void) {
     CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
     //if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
         if (CP_Input_MouseClicked() == 1) {
-            CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+            CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
         }
 
 
