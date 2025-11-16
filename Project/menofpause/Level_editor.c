@@ -412,7 +412,7 @@ void Level_editor_Update(void) {
 	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 
 	if (CP_Input_KeyDown(KEY_R)) {
-		FILE* mapfile = fopen("Maps/map3.txt", "r");
+		FILE* mapfile = fopen("Maps/maptest.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 	}
@@ -482,12 +482,12 @@ void Level_editor_Update(void) {
 	drawmapstroke(map, &mapX, &mapY, &mapSe);
 
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Maps/map3.txt", "w");
+		FILE* mapfile = fopen("Maps/maptest.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Maps/map3.txt", "w");
+			FILE* mapfile = fopen("Maps/maptest.txt", "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;

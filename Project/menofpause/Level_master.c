@@ -62,15 +62,15 @@ void level_select(void) {
 	case 51: //level 5
 		CP_Engine_SetNextGameState(Level_5_Init, Level_5_Update, Level_5_Exit); break;
 	case 61: //level 6
-		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+		CP_Engine_SetNextGameState(Level_6_Init, Level_6_Update, Level_6_Exit); break;
 	case 71: //level 7
-		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+		CP_Engine_SetNextGameState(Level_7_Init, Level_7_Update, Level_7_Exit); break;
 	case 81: //level 8
-		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+		CP_Engine_SetNextGameState(Level_8_Init, Level_8_Update, Level_8_Exit); break;
 	case 91: //level 9
-		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+		CP_Engine_SetNextGameState(Level_9_Init, Level_9_Update, Level_9_Exit); break;
 	case 101: //level 10
-		CP_Engine_SetNextGameState(Level_3_Init, Level_3_Update, Level_3_Exit); break;
+		CP_Engine_SetNextGameState(Level_10_Init, Level_10_Update, Level_10_Exit); break;
 	default: //default case
 		screen = 1, die = 0;
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);

@@ -74,3 +74,28 @@ void Level_4_Exit(void);
 void Level_5_Init(void);
 void Level_5_Update(void);
 void Level_5_Exit(void);
+
+//Level_6.c
+void Level_6_Init(void);
+void Level_6_Update(void);
+void Level_6_Exit(void);
+
+//Level_7.c
+void Level_7_Init(void);
+void Level_7_Update(void);
+void Level_7_Exit(void);
+
+//Level_8.c
+void Level_8_Init(void);
+void Level_8_Update(void);
+void Level_8_Exit(void);
+
+//Level_9.c
+void Level_9_Init(void);
+void Level_9_Update(void);
+void Level_9_Exit(void);
+
+//Level_10.c
+void Level_10_Init(void);
+void Level_10_Update(void);
+void Level_10_Exit(void);
