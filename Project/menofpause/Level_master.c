@@ -129,6 +129,7 @@ void difficulty(int game_diff) {
 	else if (diff == 3) { //hc mode  1 life
 		lives = 1;
 	}
+
 }
 
 int game_difficulty(void) {
@@ -143,7 +144,7 @@ void death_count(void) {
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Deaths : %d", die);
 		CP_Font_DrawText(buffer, 1400, 50);
-		lives = 1000;
+		lives = -1;
 	}
 
 	if (diff == 2 || diff == 3) { //print life count for hard and hc
