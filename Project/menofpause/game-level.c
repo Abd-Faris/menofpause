@@ -284,12 +284,12 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
-		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = FALSE;
 		}
 	}
 	else if (*isMenu == FALSE) {
-		if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = TRUE;
 		}
 	}
