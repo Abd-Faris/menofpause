@@ -19,7 +19,7 @@
 #include "newmainmenu.h"
 #include "lose.h"
 
-// Global Varaibles
+// Global Variables
 extern lives;
 BOOL isMenu = FALSE;
 

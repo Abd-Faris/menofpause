@@ -25,7 +25,7 @@ extern BOOL isMenu;
 void Level_2_Init(void)
 {
 	// ---------READS MAP FROM FILE----------------------------------------- //
-	FILE* mapfile = fopen("Maps/map1.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Maps/map2.txt", "r");  //change number beside map for levels
 	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
