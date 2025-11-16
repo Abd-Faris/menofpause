@@ -14,3 +14,4 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX);
 void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys);
 void movePlayer(float* posX, float* posY);
 void movePlayerV(CP_Vector* position);
+int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y);

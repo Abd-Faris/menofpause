@@ -1,8 +1,9 @@
 #include "cprocessing.h"
-#include "utils.h"
+#include "control.h"
 #include "Levels.h"
 #include "mainmenu.h"
 #include "debugmenu.h"
+
 
 CP_Image mainmenubg, mainmenubutton, mainmenubutton2, gamelogo, playeridle, enemyidle;
 CP_Sound menu = NULL;

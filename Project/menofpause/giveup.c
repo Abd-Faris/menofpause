@@ -2,6 +2,7 @@
 //#include "Levels.h"
 #include <stdio.h>
 #include "levels.h"
+#include "control.h"
 
 extern int die, inttime, min;
 CP_Vector text;
@@ -25,7 +26,7 @@ void giveup_Update(void) {
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You Give Up L :( \n Death: %d\n Time: %02d:%02d", die, min, inttime);
+    sprintf_s(lose, 100, "You Give Up L :( Death: %d Time: %02d:%02d", die, min, inttime);
     CP_Font_DrawText(lose, text.x, text.y);
     fades -= 2.0f;
     if (fades <= 0.0f) {
@@ -37,12 +38,16 @@ void giveup_Update(void) {
         CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
 
     }
-    if (CP_Input_KeyTriggered(KEY_Q))
-    {
-        CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+    CP_Color red = CP_Color_Create(255, 0, 0, 255);
+    CP_Graphics_DrawRect(800, 600, 300, 200);
+    CP_Font_DrawText("main menu", 800, 600);
+    if (IsAreaClicked(800, 300, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+        if (CP_Input_MouseClicked() == 1) {
+            CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+        }
+
+
     }
-
-
 }
 
 void giveup_Exit(void) {
