@@ -26,7 +26,7 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Maps/map3.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Maps/map5.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -136,7 +136,7 @@ void Level_Test_Update(void)
 		int ngx = (gateinfo[i].position.x - (mapS0 / 2)) / mapS0;
 		int ngy = (gateinfo[i].position.y - (mapS0 / 2)) / mapS0;
 		if (map0[ngy * mapX0 + ngx] == ground) {
-			gatecount = ground;
+			--gatecount;
 		}
 	}
 	//end
@@ -164,6 +164,7 @@ void Level_Test_Update(void)
 		enemytest(&enemyinfo[i], mapS0, map0, mapX0);
 		if (collisionenemy(&userinfo.position, mapS0, &enemyinfo[i]) == 1) {
 			player_deathtest(&userinfo.position,&spawnpos, keyinfo, keycount, &playerKeys0);
+			++gatecount;
 		};
 	}
 	//player
