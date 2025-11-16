@@ -47,4 +47,5 @@ void giveup_Update(void) {
 
 void giveup_Exit(void) {
     die = 0;
+    inttime = 0;
 }
