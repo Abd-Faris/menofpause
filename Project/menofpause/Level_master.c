@@ -32,6 +32,9 @@ int inttime;
 int min;
 float currentElapsedTime;
 static float totalElapsedTime = 0;
+#define time_limit 601.0f
+float cooldown = time_limit;
+int time_running = 1;
 
 
 //declarations (we need this trust me frfr)
@@ -100,6 +103,10 @@ void reset_game(void) {
 	screen = 1;
 	totalElapsedTime = 0.0f;
 	currentElapsedTime = 0.0f;
+
+	cooldown = time_limit;
+	time_running = 1;
+
 	if (lives == 0) {
 	lives = die;
 	die = 0;
@@ -191,16 +198,39 @@ void death_count(void) {
 }
 
 void timer(void) {
-	currentElapsedTime = CP_System_GetDt();
-	totalElapsedTime += currentElapsedTime;
-	inttime = (int)totalElapsedTime % 60;
-	 min = (int)totalElapsedTime / 60;
 
-	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-	char buffer[16] = { 0 };
-	sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
-	CP_Color black = CP_Color_Create(255, 255, 255, 255);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(buffer, 125.0f, 40.0f);
+	if (diff == 0 || diff == 1) {
+		currentElapsedTime = CP_System_GetDt();
+		totalElapsedTime += currentElapsedTime;
+		inttime = (int)totalElapsedTime % 60;
+		min = (int)totalElapsedTime / 60;
 
+		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
+		char buffer[16] = { 0 };
+		sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
+		CP_Color black = CP_Color_Create(255, 255, 255, 255);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(buffer, 125.0f, 40.0f);
+	}
+
+	if (diff == 2 || diff == 3) {
+		if (time_running == 1) {
+			if (cooldown > 0.0f) {
+				float dt = CP_System_GetDt();
+				cooldown -= dt;
+				if (cooldown <= 0.0f) {
+					cooldown = 0;
+					time_running = 0;
+					CP_Engine_SetNextGameState(lose_Init, lose_Update, lose_Exit);
+				}
+			}
+		}
+		int total_seconds = (int)cooldown;
+		int minutes = total_seconds / 60;
+		int seconds = total_seconds % 60;
+
+		char time[16] = { 0 };
+		sprintf_s(time, 16, "%02d : %02d", minutes, seconds);
+		CP_Font_DrawText(time, 125.0f, 40.0f);
+	}
 }
