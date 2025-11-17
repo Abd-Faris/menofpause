@@ -5,6 +5,7 @@
 #include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
+#include "lose.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -80,7 +81,7 @@ void level_select(void) {
 		screen = 1, die = 0;
 		// cuts bg music
 		CP_Sound_Free(bgmusic);
-		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+		CP_Engine_SetNextGameState(win_Init, win_Update, win_Exit);
 	}
 }
 
