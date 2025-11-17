@@ -31,7 +31,7 @@ void win_Update(void) {
     CP_Settings_Fill(CP_Color_Create(0, 255 , 0, 255));
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You Win! \n Death: %d\n Time: %02d:%02d", die, min, inttime);
+    sprintf_s(lose, 100, "You Win!  Death: %2d Time: %02d:%02d", die, min, inttime);
     CP_Font_DrawText(lose, text.x, text.y);
     fader -= 2.0f;
     if (fader <= 0.0f) {
@@ -39,7 +39,7 @@ void win_Update(void) {
     }
     if (fader > 0.0f) {
         CP_Settings_RectMode(CP_POSITION_CORNER);
-        CP_Settings_Fill(CP_Color_Create(255, 50, 50, ((int)fader)));
+        CP_Settings_Fill(CP_Color_Create(0, 255, 50, ((int)fader)));
         CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
 
     }
@@ -61,4 +61,5 @@ void win_Update(void) {
 
 void win_Exit(void) {
     die = 0;
+    reset_game();
 }

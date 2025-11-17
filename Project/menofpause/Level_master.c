@@ -81,10 +81,10 @@ void level_select(void) {
 	case 101: //level 10
 		CP_Engine_SetNextGameState(Level_10_Init, Level_10_Update, Level_10_Exit); break;
 	default: //default case
-		screen = 1, die = 0;
 		// cuts bg music
 		CP_Sound_Free(bgmusic);
 		CP_Engine_SetNextGameState(win_Init, win_Update, win_Exit);
+
 	}
 }
 
