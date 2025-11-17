@@ -3,6 +3,7 @@
 #include "Levels.h"
 #include "mainmenu.h"
 #include "debugmenu.h"
+#include "credits.h"
 
 
 CP_Image mainmenubg, mainmenubutton, mainmenubutton2, gamelogo, playeridle, enemyidle;
@@ -157,7 +158,7 @@ void New_Main_Menu_Update(void) {
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
 			if (IsAreaClicked(795, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-				CP_Engine_SetNextGameState(debug_Menu_Init, debug_Menu_Update, debug_Exit); // go to credit
+				CP_Engine_SetNextGameState(credits_Init, credits_Update, credits_Exit); // go to credit
 			}
 		}
 	}
