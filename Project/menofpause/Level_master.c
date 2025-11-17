@@ -15,6 +15,7 @@ int screen = 1;
 int diff = 0, lives = 0;
 int die = 0;
 struct Position home = {0, 0};
+extern CP_Sound bgmusic;
 
 int mapX =0, mapY=0, mapS=0;
 int map[MAX_MAP_SIZE] = { 0 };
@@ -73,6 +74,8 @@ void level_select(void) {
 		CP_Engine_SetNextGameState(Level_10_Init, Level_10_Update, Level_10_Exit); break;
 	default: //default case
 		screen = 1, die = 0;
+		// cuts bg music
+		CP_Sound_Free(bgmusic);
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 }
