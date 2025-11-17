@@ -27,6 +27,10 @@ int enemycount = 0;
 int checkpointcount = 0;
 int portalcount = 0;
 int playerkeys = 0;
+int inttime;
+int min;
+float currentElapsedTime;
+static float totalElapsedTime = 0;
 
 
 //declarations (we need this trust me frfr)
@@ -93,7 +97,12 @@ void next_screen(int num) {
 
 void reset_game(void) {
 	screen = 1;
-	level_select();
+	totalElapsedTime = 0.0f;
+	currentElapsedTime = 0.0f;
+	if (lives == 0) {
+	lives = die;
+	die = 0;
+	}
 }
 void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys) {
 	//respawn all keys
@@ -179,11 +188,9 @@ void death_count(void) {
 
 	}
 }
-int inttime;
-int min;
+
 void timer(void) {
-	float currentElapsedTime = CP_System_GetDt();
-	static float totalElapsedTime = 0;
+	currentElapsedTime = CP_System_GetDt();
 	totalElapsedTime += currentElapsedTime;
 	inttime = (int)totalElapsedTime % 60;
 	 min = (int)totalElapsedTime / 60;

@@ -70,4 +70,5 @@ void lose_Exit(void) {
     die = 0;
     inttime = 0;
     CP_Sound_StopAll();
+    reset_game();
 }
