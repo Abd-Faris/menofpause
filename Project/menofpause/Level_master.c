@@ -208,8 +208,8 @@ void timer(void) {
 		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 		char buffer[16] = { 0 };
 		sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
-		CP_Color black = CP_Color_Create(255, 255, 255, 255);
-		CP_Settings_Fill(black);
+		CP_Color white = CP_Color_Create(255, 255, 255, 255);
+		CP_Settings_Fill(white);
 		CP_Font_DrawText(buffer, 125.0f, 40.0f);
 	}
 
@@ -228,7 +228,12 @@ void timer(void) {
 		int total_seconds = (int)cooldown;
 		int minutes = total_seconds / 60;
 		int seconds = total_seconds % 60;
-
+		currentElapsedTime = CP_System_GetDt();
+		totalElapsedTime += currentElapsedTime;
+		inttime = (int)totalElapsedTime % 60;
+		min = (int)totalElapsedTime / 60;
+		CP_Color white = CP_Color_Create(255, 255, 255, 255);
+		CP_Settings_Fill(white);
 		char time[16] = { 0 };
 		sprintf_s(time, 16, "%02d : %02d", minutes, seconds);
 		CP_Font_DrawText(time, 125.0f, 40.0f);
