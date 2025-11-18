@@ -21,9 +21,13 @@
 // Global Variables
 extern lives;
 extern BOOL isMenu;
+CP_Image showlevel;
+
 
 void Level_4_Init(void)
 {
+	showlevel = CP_Image_Load("Assets/graphics/levels.png");
+
 	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen("Maps/map4.txt", "r");  //change number beside map for levels
 	fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
@@ -190,8 +194,9 @@ void Level_4_Update(void)
 
 	// ------------------------------DRAW TEXTS----------------------------- //
 
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("LEVEL 4", 1400, 860);
+	CP_Image_Draw(showlevel, 1500, 860, 150, 60, 255);
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("LEVEL 4", 1500, 865);
 
 	// -----------------------------COMPUTATION----------------------------- //
 

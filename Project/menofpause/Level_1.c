@@ -22,7 +22,7 @@
 // Global Variables
 extern lives;
 BOOL isMenu = FALSE;
-CP_Image wasd;
+CP_Image wasd, showlevel;
 CP_Sound bgmusic = NULL;
 
 void Level_1_Init(void)
@@ -30,6 +30,7 @@ void Level_1_Init(void)
 	// ---------LOAD ASSETS------------------------------------------------- //
 
 	// Tutorial Images
+	showlevel = CP_Image_Load("Assets/graphics/levels.png");
 	wasd = CP_Image_Load("Assets/graphics/wasd.png");
 	bgmusic = CP_Sound_LoadMusic("Assets/music/background.wav");
 	CP_Sound_PlayMusic(bgmusic);
@@ -229,8 +230,9 @@ void Level_1_Update(void)
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 	CP_Font_DrawTextBox("END HERE!", 1500, 440, 100);
 
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("LEVEL 1", 1500, 860);
+	CP_Image_Draw(showlevel, 1500, 860, 150, 60, 255);
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Font_DrawText("LEVEL 1", 1500, 865);
 
 
 	// -----------------------------COMPUTATION----------------------------- //
