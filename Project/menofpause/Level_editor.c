@@ -18,8 +18,7 @@ int mapSe;
 int buttonsize;
 int angle;
 int portalid;
-int tempid;
-int tempportalinfo[200];
+int deletedportal;
 
 
 void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, int size, char const* text) {
@@ -92,12 +91,13 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 				tempcount[0] = 0;
 			}
 			if (map[(y * *mapX + x)]/100 == portal) {
-				tempid = portalid;
-				--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-				portalid = map[(y * *mapX + x)] % 100;
+				
+				--tempcount[1];
+				
+				
 			}
-			map[(y * *mapX + x)] = ground;
 			
+			map[(y * *mapX + x)] = ground;
 		}
 
 		if (*num == wall) {
@@ -109,9 +109,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				map[(y * *mapX + x)] = wall;
 			}
@@ -125,9 +123,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					--tempcount[1];
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				tempcount[0] += 1;
 				map[(y * *mapX + x)] = user;
@@ -142,9 +138,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				map[(y * *mapX + x)] = gate;
 			}
@@ -158,9 +152,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				map[(y * *mapX + x)] = key;
 			}
@@ -174,9 +166,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				if (angle == 0) {
 					map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (1 * 1);
@@ -213,15 +203,14 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				map[(y * *mapX + x)] = checkpoint;
 			}
 		}
 		if (*num == portal) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+				
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
@@ -229,18 +218,13 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					tempcount[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempportalinfo[portalid] = tempportalinfo[portalid];
+					tempcount[1] = tempcount[1];
 				}
 				else {
-					map[(y * *mapX + x)] = (portal * 100) + (portalid);
-					++tempportalinfo[portalid];
-				}
-		
-				if (tempportalinfo[portalid] == 2) {
-					++portalid;
+					map[(y * *mapX + x)] = (portal * 100) + (tempcount[1]/2);
 					++tempcount[1];
-					tempid = portalid;
-				}
+
+				}	
 			}
 		}
 		if (*num == end) {
@@ -252,9 +236,7 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 					--tempcount[1];
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
-					tempid = portalid;
-					--tempportalinfo[(map[(y * *mapX + x)]) % 100];
-					portalid = map[(y * *mapX + x)] % 100;
+					--tempcount[1];
 				}
 				tempcount[4] += 1;
 				map[(y * *mapX + x)] = end;
@@ -378,6 +360,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				yo = (y * *mapS);
 				int id = ((map[(y * *mapX + x)]) % 100);
 				int idtext[16] = { 0 };
+				CP_Settings_TextSize(20.0f);
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
@@ -415,6 +398,8 @@ void Level_editor_Init(void) {
 	mapSe = (mapS*0.9);
 	buttonsize = 100;
 	angle = 0;
+	portalid = 0;
+	deletedportal = 0;
 	numberstate = wall;
 	float buttonscale = 0.08;
 	float buttongap = 0.12;
@@ -439,6 +424,7 @@ void Level_editor_Init(void) {
 }
 
 void Level_editor_Update(void) {
+	
 	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 
 	if (CP_Input_KeyDown(KEY_R)) {
@@ -494,6 +480,7 @@ void Level_editor_Update(void) {
 			numberstate = end;
 		}
 	}
+
 	CP_Settings_TextSize(20.0f);
 	eButton(wall,white, black, outline, wallbutton, buttonsize, "wall");
 	eButton(user,blue, black, outline, userbutton, buttonsize, "player");
@@ -508,8 +495,10 @@ void Level_editor_Update(void) {
 	CP_Settings_Fill(black);
 	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10) - 30, enemybutton.x - 20, (enemybutton.y + 10) + 15, enemybutton.x + 20, (enemybutton.y + 10) + 15, angle);
 	
-	
-
+	CP_Settings_TextSize(40.0f);
+	CP_Settings_Fill(turquoise);
+	CP_Font_DrawText("Warning: remove all portals placed after portal that want to be removed", 800, 850);
+	CP_Settings_NoFill();
 	
 
 	if (CP_Input_KeyDown(KEY_S)) {
@@ -527,10 +516,6 @@ void Level_editor_Update(void) {
 }
 
 void Level_editor_Exit(void) {
-	int portalpair = tempcount[1] / 2;
-	for (int i = 0; i < tempcount[1]; ++i) {
-		tempportalinfo[i] = 0;
-	}
 	portalid = 0;
 
 	tempcount[0] = 0;

@@ -105,8 +105,8 @@ void Level_Test_Init(void)
 		}
 	}
 
-	for (int y = 0; y < mapY0; y++) {// check for row
-		for (int x = 0; x < mapX0; x++) {//check for collum
+	for (int y = 0; y < mapY0; y++) {
+		for (int x = 0; x < mapX0; x++) {
 			if ((map0[(y * mapX0 + x)] / 100) == portal) {
 				if (portalinfo[(map0[(y * mapX0 + x)] % 100)].position.x == -1 && portalinfo[(map0[(y * mapX0 + x)] % 100)].position.y == -1) {
 					portalinfo[(map0[(y * mapX0 + x)] % 100)].position.x = (x * mapS0) + mapS0 / 2;
