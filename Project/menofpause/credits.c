@@ -2,7 +2,7 @@
 #include "newmainmenu.h"
 
 CP_Font pixel;
-CP_Image digipen;
+CP_Image digipen, bg;
 CP_Vector digilogo; 
 extern CP_Sound menu;
 CP_Sound credits;
@@ -36,13 +36,14 @@ void credits_Init(void) {
 	pixel = CP_Font_Load("Assets/BoldPixels.ttf");
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");
 	credits = CP_Sound_LoadMusic("Assets/goofyahh.wav");
+	bg = CP_Image_Load("Assets/graphics/losebg.png");
 	CP_Sound_PlayMusic(credits);
 	digilogo = CP_Vector_Set(450, 50);
 	totalElapsedTime = 0;
 }
 
 void credits_Update(void) {
-	CP_Graphics_ClearBackground(CP_Color_Create(150, 150, 150, 255));
+	CP_Image_Draw(bg, 0, 0, 1600, 900, 255);
 	float currentElapsedTime = CP_System_GetDt();
 	totalElapsedTime += currentElapsedTime;
 	if ((totalElapsedTime) >= 3) {
@@ -53,7 +54,7 @@ void credits_Update(void) {
 	}
 	CP_Image_Draw(digipen, digilogo.x, digilogo.y, 700, 200, 255);
 	CP_Font_Set(pixel);
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 	CP_Font_DrawText("Men of Pause Production", text[0].x, text[0].y); // write 
 	CP_Font_DrawText("Gerald", text[1].x, text[1].y);
 	CP_Font_DrawText("Tommy", text[2].x, text[2].y);

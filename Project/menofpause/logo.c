@@ -1,10 +1,11 @@
 #include "cprocessing.h"
 #include "newmainmenu.h"
 
-CP_Image digipen, mainmenubg;
+CP_Image digipen, mainmenubg, mainmenu;
 int opacity;
 
 void logo_init(void) {
+	mainmenu = CP_Image_Load("Assets/graphics/mainmenubg.png");
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");// digipen logo
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
@@ -12,8 +13,8 @@ void logo_init(void) {
 	opacity = 255;// opacity of logo
 }
 void logo_update(void) {
-	
-	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255); // background
+	CP_Image_Draw(mainmenu, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255);
+	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), opacity); // background
 	float dt = CP_System_GetDt();// get dt
 	float totalSeconds = CP_System_GetSeconds();// get how many seconds has pass
 
