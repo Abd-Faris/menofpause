@@ -17,7 +17,7 @@
 
 CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile;
 CP_Color blur, grey, red, green;
-CP_Image playeridle;
+CP_Image playeridle, button, buttonhover;
 CP_Font myfont;
 
 //function for general collision (in this file)
@@ -254,6 +254,9 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 
 int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
+	button = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
+	buttonhover = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
+
 
 	if (*isMenu == TRUE) {
 		CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -270,29 +273,34 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		CP_Settings_Fill(grey);
 		CP_Graphics_DrawRect(800, 450, 500, 750);
 		CP_Settings_NoFill;
-		CP_Settings_Fill(red);
-		CP_Graphics_DrawRect(800, 300, 300, 200);
-		CP_Settings_Fill(red);
-		CP_Graphics_DrawRect(800, 600, 300, 200);
+
+		CP_Image_Draw(button, 800, 300, 375, 150, 255);
+		
+		CP_Image_Draw(button, 800, 600, 375, 150, 255);
+
 		CP_Settings_NoFill;
 		CP_Settings_NoStroke;
-		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-		CP_Font_DrawText("Back to level", 800, 300);
-		CP_Font_DrawText("Give Up", 800, 600);
-		CP_Settings_NoFill;
 
-		if (IsAreaClicked(800, 300, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+
+		if (IsAreaClicked(800, 300, 375, 150, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			CP_Image_Draw(buttonhover, 800, 300, 375, 150, 255);
 			if (CP_Input_MouseClicked() == 1) {
 				*isMenu = FALSE;
 			}
 		}
 
-		if (IsAreaClicked(800, 600, 300, 200, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(800, 600, 375, 150, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			CP_Image_Draw(buttonhover, 800, 600, 375, 150, 255);
 			if (CP_Input_MouseClicked() == 1) {
 				*isMenu = FALSE;
 				return 1;
 			}
 		}
+
+		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+		CP_Font_DrawText("Back to level", 800, 300);
+		CP_Font_DrawText("Give Up", 800, 600);
+		CP_Settings_NoFill;
 
 		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = FALSE;
