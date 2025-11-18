@@ -246,7 +246,7 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		}
 		else continue;
 		//sets cooldown to 3 seconds
-		*cooldown = 180.0f;
+		*cooldown = 90.0f;
 	}
 }
 
