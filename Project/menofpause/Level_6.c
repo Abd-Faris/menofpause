@@ -190,6 +190,12 @@ void Level_6_Update(void)
 		}
 	}
 
+
+	// ------------------------------DRAW TEXTS----------------------------- //
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("LEVEL 6", 1400, 860);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level

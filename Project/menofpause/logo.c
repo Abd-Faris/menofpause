@@ -8,7 +8,7 @@ void logo_init(void) {
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");// digipen logo
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
-	mainmenubg = CP_Image_Load("Assets/graphics/mainmenubg.png");
+	mainmenubg = CP_Image_Load("Assets/graphics/losebg.png");
 	opacity = 255;// opacity of logo
 }
 void logo_update(void) {

@@ -202,7 +202,7 @@ void Level_2_Update(void)
 	CP_Font_DrawTextBox("END HERE!", 1400, 440, 100);
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("PRESS ESC TO PAUSE", 1400, 860);
+	CP_Font_DrawText("LEVEL 2", 1400, 860);
 
 	CP_Image_Draw(enemypng, 430, 250, 80, 80, 255);
 

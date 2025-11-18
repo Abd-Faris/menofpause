@@ -178,12 +178,14 @@ int game_difficulty(void) {
 
 void death_count(void) {
 
+	CP_Settings_TextSize(40.0f);
+
 	if (diff == 0 || diff == 1) { //print death count for easy and medium
 		CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 		CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Deaths : %d", die);
-		CP_Font_DrawText(buffer, 1400, 50);
+		CP_Font_DrawText(buffer, 1450, 50);
 		lives = -1;
 	}
 
@@ -192,12 +194,14 @@ void death_count(void) {
 		CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
 		char buffer[255] = { 0 };
 		sprintf_s(buffer, 255, "Lives : %d", lives);
-		CP_Font_DrawText(buffer, 1400, 50);
+		CP_Font_DrawText(buffer, 1450, 50);
 
 	}
 }
 
 void timer(void) {
+
+	CP_Settings_TextSize(40.0f);
 
 	if (diff == 0 || diff == 1) {
 		currentElapsedTime = CP_System_GetDt();

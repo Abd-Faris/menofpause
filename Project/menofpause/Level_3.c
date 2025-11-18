@@ -196,7 +196,7 @@ void Level_3_Update(void)
 	CP_Font_DrawTextBox("NOW TRY THIS.....", 700, 400, 200);
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("PRESS ESC TO PAUSE", 1400, 860);
+	CP_Font_DrawText("LEVEL 3", 1400, 860);
 
 	// -----------------------------COMPUTATION----------------------------- //
 

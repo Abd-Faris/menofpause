@@ -230,7 +230,7 @@ void Level_1_Update(void)
 	CP_Font_DrawTextBox("END HERE!", 1500, 440, 100);
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("PRESS ESC TO PAUSE", 1400, 860);
+	CP_Font_DrawText("LEVEL 1", 1500, 860);
 
 
 	// -----------------------------COMPUTATION----------------------------- //

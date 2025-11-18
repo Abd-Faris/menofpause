@@ -188,6 +188,12 @@ void Level_8_Update(void)
 		}
 	}
 
+
+	// ------------------------------DRAW TEXTS----------------------------- //
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("LEVEL 8", 1400, 860);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level
