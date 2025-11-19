@@ -7,7 +7,7 @@ CP_Vector digilogo;
 extern CP_Sound menu;
 CP_Sound credits;
 static float totalElapsedTime;
-#define amountofcred 6
+enum { amountofcred = 17 };
 
 struct textpos {
 	float x;
@@ -21,12 +21,23 @@ void credits_Init(void) {
 	CP_Sound_Free(menu);
 
 	struct textpos init[] = {
-		{ 800, 300 },
 		{ 800, 400 },
-		{ 800, 500 },
-		{ 800, 600 },
-		{ 800, 700 },
-		{ 800, 800 }
+		{ 800, 1000 },
+		{ 800, 1100 },
+		{ 800, 1200 },
+		{ 800, 1300 },
+		{ 800, 1800 },
+		{ 800, 1900 },
+		{ 800, 2000 },
+		{ 800, 2100 },
+		{ 800, 2200 },
+		{ 800, 2300 },
+		{ 800, 2800 },
+		{ 800, 3000 },
+		{ 800, 3100 },
+		{ 800, 3200 },
+		{ 800, 3400 },
+		{ 800, 3500 },
 	};
 
 	for (int i = 0; i < amountofcred; i++) {
@@ -55,15 +66,40 @@ void credits_Update(void) {
 	CP_Image_Draw(digipen, digilogo.x, digilogo.y, 700, 200, 255);
 	CP_Font_Set(pixel);
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Settings_TextSize(130.0f);
 	CP_Font_DrawText("Men of Pause Production", text[0].x, text[0].y); // write 
-	CP_Font_DrawText("Gerald", text[1].x, text[1].y);
-	CP_Font_DrawText("Tommy", text[2].x, text[2].y);
-	CP_Font_DrawText("Soroor", text[3].x, text[3].y);
-	CP_Font_DrawText("Vadim", text[4].x, text[4].y);
-	CP_Font_DrawText("My GOAT Prasanna", text[5].x, text[5].y);
+	CP_Font_DrawText("Lecturers", text[1].x, text[1].y);
+	CP_Settings_TextSize(80.0f);
+	CP_Font_DrawText("Gerald", text[2].x, text[2].y);
+	CP_Font_DrawText("Tommy", text[3].x, text[3].y);
+	CP_Font_DrawText("Dr. Soroor", text[4].x, text[4].y);
+
+	CP_Settings_TextSize(130.0f);
+	CP_Font_DrawText("Our Team", text[5].x, text[5].y);
+	CP_Settings_TextSize(80.0f);
+	CP_Font_DrawText("Faris", text[6].x, text[6].y);
+	CP_Font_DrawText("Ivan", text[7].x, text[7].y);
+	CP_Font_DrawText("Izzat", text[8].x, text[8].y);
+	CP_Font_DrawText("Shao Wei", text[9].x, text[9].y);
+	CP_Font_DrawText("Zi Hao", text[10].x, text[10].y);
+
+	CP_Settings_TextSize(130.0f);
+	CP_Font_DrawText("Assets", text[11].x, text[11].y);
+
+	CP_Settings_TextSize(100.0f);
+	CP_Font_DrawText("Art", text[12].x, text[12].y);
+	CP_Font_DrawText("Music", text[15].x, text[15].y);
+
+	CP_Settings_TextSize(80.0f);
+	CP_Font_DrawText("piskel", text[13].x, text[13].y);
+	CP_Font_DrawText("gimp", text[14].x, text[14].y);
+	CP_Font_DrawText(" Bosca Ceoil The Blue Album", text[16].x, text[16].y);
+
+
+
 	CP_Settings_NoFill();
 
-	if (text[5].y <= -100) {
+	if (text[amountofcred-1].y <= -100) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 	if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
