@@ -438,7 +438,7 @@ void Level_editor_Update(void) {
 	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
 		int Rx = 0;
 		int Ry = 0;
-		FILE* mapfile = fopen("Maps/map8.txt", "r");
+		FILE* mapfile = fopen("Maps/map13.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 
@@ -521,12 +521,12 @@ void Level_editor_Update(void) {
 	
 
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Maps/maptest.txt", "w");
+		FILE* mapfile = fopen("Maps/map13.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Maps/maptest.txt", "w");
+			FILE* mapfile = fopen("Maps/map13.txt", "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;

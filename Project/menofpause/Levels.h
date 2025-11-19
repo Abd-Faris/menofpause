@@ -105,3 +105,18 @@ void Level_9_Exit(void);
 void Level_10_Init(void);
 void Level_10_Update(void);
 void Level_10_Exit(void);
+
+//Level_11.c
+void Level_11_Init(void);
+void Level_11_Update(void);
+void Level_11_Exit(void);
+
+//Level_12.c
+void Level_12_Init(void);
+void Level_12_Update(void);
+void Level_12_Exit(void);
+
+//Level_13.c
+void Level_13_Init(void);
+void Level_13_Update(void);
+void Level_13_Exit(void);
