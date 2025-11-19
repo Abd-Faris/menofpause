@@ -1,6 +1,15 @@
+// ---------------------------- - Gloomy's Escape----------------------------- //
+// File:	credits.c
+// Authors:	[Men of Pause]
+// Brief:	This file shows the credits.
+// 
+// ------------------------------------------------------------------------- //
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
 #include "newmainmenu.h"
 
+// Global Variables
 CP_Font pixel;
 CP_Image digipen, bg, mainbg;
 CP_Vector digilogo; 
@@ -10,11 +19,13 @@ static float totalElapsedTime;
 int opac;
 enum { amountofcred = 17 };
 
+// ~ Brief:	struct to contain x y coordinates of text
 struct textpos {
 	float x;
 	float y;
 };
 
+// ~ Brief:	struct array to contain x y coordinates of all text
 struct textpos text[amountofcred];
 
 

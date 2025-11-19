@@ -215,7 +215,7 @@ void timer(void) {
 		sprintf_s(buffer, 16, "%02d : %02d", min, inttime);
 		CP_Color white = CP_Color_Create(255, 255, 255, 255);
 		CP_Settings_Fill(white);
-		CP_Font_DrawText(buffer, 125.0f, 40.0f);
+		CP_Font_DrawText(buffer, 800.0f, 40.0f);
 	}
 
 	if (diff == 2 || diff == 3) {
@@ -241,6 +241,6 @@ void timer(void) {
 		CP_Settings_Fill(white);
 		char time[16] = { 0 };
 		sprintf_s(time, 16, "%02d : %02d", minutes, seconds);
-		CP_Font_DrawText(time, 125.0f, 40.0f);
+		CP_Font_DrawText(time, 800.0f, 40.0f);
 	}
 }

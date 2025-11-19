@@ -16,7 +16,7 @@
 
 CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile, pausebg;
 CP_Color blur, grey, red, green;
-CP_Image playeridle, button, buttonhover;
+CP_Image playeridle, button, buttonhover, pausebutton1, pausebutton2;
 CP_Font myfont;
 
 //function for general collision (in this file)
@@ -256,6 +256,19 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	button = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
 	buttonhover = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
 	pausebg = CP_Image_Load("Assets/graphics/pausebg.png");
+	pausebutton1 = CP_Image_Load("Assets/graphics/pausebutton1.png");
+	pausebutton2 = CP_Image_Load("Assets/graphics/pausebutton2.png");
+
+	CP_Image_Draw(pausebutton1, 40, 40, 64, 64, 255);
+
+	if (*isMenu == FALSE) {
+		if (IsAreaClicked(40, 40, 64, 64, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+			CP_Image_Draw(pausebutton2, 40, 40, 64, 64, 255);
+			if (CP_Input_MouseClicked() == 1) {
+				*isMenu = TRUE;
+			}
+		}
+	}
 
 
 	if (*isMenu == TRUE) {

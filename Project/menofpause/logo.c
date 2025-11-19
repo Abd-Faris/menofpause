@@ -1,9 +1,22 @@
+// ---------------------------- - Gloomy's Escape----------------------------- //
+// File:	logo.c
+// Authors:	[Men of Pause]
+// Brief:	This file displays the digipen logo, before going into the main
+//			menu.
+// 
+// ------------------------------------------------------------------------- //
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
 #include "newmainmenu.h"
 
+// Global Variables
 CP_Image digipen, mainmenubg, mainmenu;
 int opacity;
 
+// ------UTILS-------------------------------------------------------------- //
+
+// ~ Brief: Loads assets required to display logo and menu
 void logo_init(void) {
 	mainmenu = CP_Image_Load("Assets/graphics/mainmenubg.png");
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");// digipen logo
@@ -12,6 +25,7 @@ void logo_init(void) {
 	mainmenubg = CP_Image_Load("Assets/graphics/losebg.png");
 	opacity = 255;// opacity of logo
 }
+// ~ Brief: display logo and menu, fade out after 5 seconds
 void logo_update(void) {
 	CP_Image_Draw(mainmenu, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255);
 	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), opacity); // background
@@ -34,6 +48,7 @@ void logo_update(void) {
 
 	}
 }
+// ~ Brief: Loads assets required to display logo and menu
 void logo_exit(void) {
 	CP_Image_Free(digipen);
 }
