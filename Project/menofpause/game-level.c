@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include "control.h"
 
-CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile;
+CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile, pausebg;
 CP_Color blur, grey, red, green;
 CP_Image playeridle, button, buttonhover;
 CP_Font myfont;
@@ -193,7 +193,7 @@ void drawcheckpoint(CP_Vector* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
 	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
+	CP_Image_Draw(checkpointtile, end->x, end->y, szX, szY, 255);
 }
 
 // --------------------------------- PORTALS ------------------------------- //
@@ -255,6 +255,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	button = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
 	buttonhover = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
+	pausebg = CP_Image_Load("Assets/graphics/pausebg.png");
 
 
 	if (*isMenu == TRUE) {
@@ -271,6 +272,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		CP_Settings_NoFill;
 		CP_Settings_Fill(grey);
 		CP_Graphics_DrawRect(800, 450, 500, 750);
+		CP_Image_Draw(pausebg, 800, 450, 500, 750, 255);
 		CP_Settings_NoFill;
 
 		CP_Image_Draw(button, 800, 300, 375, 150, 255);
@@ -296,9 +298,10 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
+		CP_Settings_TextSize(45.0f);
 		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-		CP_Font_DrawText("Back to level", 800, 300);
-		CP_Font_DrawText("Give Up", 800, 600);
+		CP_Font_DrawText("Back to level", 800, 305);
+		CP_Font_DrawText("Give Up", 800, 605);
 		CP_Settings_NoFill;
 
 		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
