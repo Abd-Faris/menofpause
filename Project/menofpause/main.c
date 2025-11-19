@@ -9,11 +9,9 @@
 //---------------------------------------------------------
 
 #include "cprocessing.h"
-#include "mainmenu.h"
 #include "newmainmenu.h"
 #include "Levels.h"
 #include "logo.h"
-#include "keylock.h"
 
 
 // main() the starting point for the program

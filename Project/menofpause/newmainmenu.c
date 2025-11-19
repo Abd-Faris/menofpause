@@ -1,8 +1,6 @@
 #include "cprocessing.h"
 #include "control.h"
 #include "Levels.h"
-#include "mainmenu.h"
-#include "debugmenu.h"
 #include "credits.h"
 
 

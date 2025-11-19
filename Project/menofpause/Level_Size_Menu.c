@@ -50,14 +50,23 @@ void Level_Menu_Size_Update(void)
 	CP_Font_DrawText("big", bigbutton.x, bigbutton.y);
 	CP_Settings_NoFill();
 
+	if (IsAreaClicked(smallbutton.x, smallbutton.y, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		CP_Image_Draw(levelbutton4, smallbutton.x, smallbutton.y, 500, 300, 255);
+		CP_Font_DrawText("small", smallbutton.x, smallbutton.y);
+	}
+
+	if (IsAreaClicked(bigbutton.x, bigbutton.y, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		CP_Image_Draw(levelbutton4, bigbutton.x, bigbutton.y, 500, 300, 255);
+		CP_Font_DrawText("big", bigbutton.x, bigbutton.y);
+	}
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) { // when left click
-		if (IsAreaClicked(bigbutton.x, bigbutton.y, 400, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(bigbutton.x, bigbutton.y, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			freeMusic();
 			mapS = 50;
 			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 		}
 
-		if (IsAreaClicked(smallbutton.x, smallbutton.y, 400, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(smallbutton.x, smallbutton.y, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			freeMusic();
 			mapS = 100;
 			CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state

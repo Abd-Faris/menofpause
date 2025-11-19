@@ -516,7 +516,6 @@ void Level_editor_Update(void) {
 }
 
 void Level_editor_Exit(void) {
-	portalid = 0;
 
 	tempcount[0] = 0;
 	tempcount[1] = 0;

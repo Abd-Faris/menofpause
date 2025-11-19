@@ -98,11 +98,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
   <ItemGroup>
     <ClCompile Include="control.c" />
     <ClCompile Include="credits.c" />
-    <ClCompile Include="debugmenu.c" />
     <ClCompile Include="enemy.c" />
     <ClCompile Include="game-level.c" />
     <ClCompile Include="giveup.c" />
-    <ClCompile Include="keylock.c" />
     <ClCompile Include="Level_1.c" />
     <ClCompile Include="Level_10.c" />
     <ClCompile Include="Level_2.c" />
@@ -121,30 +119,18 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="logo.c" />
     <ClCompile Include="lose.c" />
     <ClCompile Include="main.c" />
-    <ClCompile Include="mainmenu.c" />
     <ClCompile Include="newmainmenu.c" />
-    <ClCompile Include="test.c" />
-    <ClCompile Include="test2.c" />
-    <ClCompile Include="test_util.c" />
-    <ClCompile Include="utils.c" />
     <ClCompile Include="win.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="control.h" />
     <ClInclude Include="credits.h" />
-    <ClInclude Include="debugmenu.h" />
     <ClInclude Include="enemy.h" />
-    <ClInclude Include="keylock.h" />
     <ClInclude Include="Levels.h" />
     <ClInclude Include="Levels_Var.h" />
     <ClInclude Include="logo.h" />
     <ClInclude Include="lose.h" />
-    <ClInclude Include="mainmenu.h" />
     <ClInclude Include="newmainmenu.h" />
-    <ClInclude Include="test.h" />
-    <ClInclude Include="test2.h" />
-    <ClInclude Include="test_util.h" />
-    <ClInclude Include="utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
