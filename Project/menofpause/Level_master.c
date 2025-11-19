@@ -34,6 +34,8 @@ static float totalElapsedTime = 0;
 #define time_limit 601.0f
 float cooldown = time_limit;
 int time_running = 1;
+int minutes = 0;
+int seconds = 0;
 
 
 //declarations (we need this trust me frfr)
@@ -229,8 +231,8 @@ void timer(void) {
 			}
 		}
 		int total_seconds = (int)cooldown;
-		int minutes = total_seconds / 60;
-		int seconds = total_seconds % 60;
+		minutes = total_seconds / 60;
+		seconds = total_seconds % 60;
 		currentElapsedTime = CP_System_GetDt();
 		totalElapsedTime += currentElapsedTime;
 		inttime = (int)totalElapsedTime % 60;

@@ -10,7 +10,7 @@ CP_Sound loseSFX = NULL;
 CP_Font myFont;
 float fade;
 extern CP_Sound bgmusic;
-extern diff, lives;
+extern diff, lives, minutes,seconds;
 CP_Image losebg, losebut;
 
 
@@ -43,7 +43,7 @@ void lose_Update(void) {
 
     char lose[100] = { 0 };
     if (diff == 2 || diff == 3) {
-        sprintf_s(lose, 100, "You Lost! Lives: %d Time Taken: %02d:%02d", lives, min, inttime);
+        sprintf_s(lose, 100, "You Lost! Lives: %d Time Left: %02d:%02d", lives, minutes, seconds);
         CP_Font_DrawText(lose, text.x, text.y);
     }
     else {
