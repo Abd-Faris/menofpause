@@ -2,11 +2,12 @@
 #include "newmainmenu.h"
 
 CP_Font pixel;
-CP_Image digipen, bg;
+CP_Image digipen, bg, mainbg;
 CP_Vector digilogo; 
 extern CP_Sound menu;
 CP_Sound credits;
 static float totalElapsedTime;
+int opac;
 enum { amountofcred = 17 };
 
 struct textpos {
@@ -21,22 +22,22 @@ void credits_Init(void) {
 	CP_Sound_Free(menu);
 
 	struct textpos init[] = {
-		{ 800, 400 },
-		{ 800, 1000 },
+		{ 800, 400 }, // teamname
+		{ 800, 1000 }, // lecturers start
 		{ 800, 1100 },
 		{ 800, 1200 },
 		{ 800, 1300 },
-		{ 800, 1800 },
+		{ 800, 1800 }, // Our Names
 		{ 800, 1900 },
 		{ 800, 2000 },
 		{ 800, 2100 },
 		{ 800, 2200 },
 		{ 800, 2300 },
-		{ 800, 2800 },
-		{ 800, 3000 },
+		{ 800, 2800 }, // Assets
+		{ 800, 3000 }, // art
 		{ 800, 3100 },
 		{ 800, 3200 },
-		{ 800, 3400 },
+		{ 800, 3400 }, // music
 		{ 800, 3500 },
 	};
 
@@ -48,16 +49,20 @@ void credits_Init(void) {
 	digipen = CP_Image_Load("Assets/DigiPen_Singapore_WEB_RED.png");
 	credits = CP_Sound_LoadMusic("Assets/goofyahh.wav");
 	bg = CP_Image_Load("Assets/graphics/losebg.png");
-	CP_Sound_PlayMusic(credits);
+	mainbg = CP_Image_Load("Assets/graphics/mainmenubg.png");
+	CP_Sound_Play(credits);
+
 	digilogo = CP_Vector_Set(450, 50);
 	totalElapsedTime = 0;
+	opac = 255;
 }
 
 void credits_Update(void) {
-	CP_Image_Draw(bg, 0, 0, 1600, 900, 255);
+	CP_Image_Draw(mainbg, 0, 0, 1600, 900, 255);
+	CP_Image_Draw(bg, 0, 0, 1600, 900, opac);
 	float currentElapsedTime = CP_System_GetDt();
 	totalElapsedTime += currentElapsedTime;
-	if ((totalElapsedTime) >= 3) {
+	if ((totalElapsedTime) >= 2) {
 		digilogo.y -= 200 * CP_System_GetDt();
 		for (int i = 0; i < amountofcred; i++) {
 			text[i].y -= 200 * currentElapsedTime;
@@ -79,7 +84,7 @@ void credits_Update(void) {
 	CP_Settings_TextSize(80.0f);
 	CP_Font_DrawText("Faris", text[6].x, text[6].y);
 	CP_Font_DrawText("Ivan", text[7].x, text[7].y);
-	CP_Font_DrawText("Izzat", text[8].x, text[8].y);
+	CP_Font_DrawText("Izzat the goat", text[8].x, text[8].y);
 	CP_Font_DrawText("Shao Wei", text[9].x, text[9].y);
 	CP_Font_DrawText("Zi Hao", text[10].x, text[10].y);
 
@@ -99,8 +104,11 @@ void credits_Update(void) {
 
 	CP_Settings_NoFill();
 
-	if (text[amountofcred-1].y <= -100) {
+	if (text[amountofcred - 1].y <= -100) {
+		opac -= CP_System_GetDt() * 100;
+		if (opac <= 0) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+		}
 	}
 	if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);

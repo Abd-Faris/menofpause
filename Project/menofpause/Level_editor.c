@@ -18,6 +18,7 @@ int buttonsize;
 int angle;
 int portalid;
 int deletedportal;
+int loaded;
 
 
 void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, int size, char const* text) {
@@ -400,17 +401,25 @@ void Level_editor_Init(void) {
 	portalid = 0;
 	deletedportal = 0;
 	numberstate = wall;
+	tempcount[0] = 0;
+	tempcount[1] = 0;
+	tempcount[2] = 0;
+	tempcount[3] = 0;
+	tempcount[4] = 0;
+	loaded = 0;
 	float buttonscale = 0.08;
 	float buttongap = 0.12;
-	for (y = 0; y < mapY; y++) {// check for row
-		for (x = 0; x < mapX; x++) {//check for collum
+
+	//Fill array with walls
+	for (y = 0; y < mapY; y++) {
+		for (x = 0; x < mapX; x++) {
 			map[(y * mapX + x)]=wall;
 		}
 	}
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 
-	
+
 	wallbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * buttonscale); // vector of button 1
 	userbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale+ buttongap)); // vector of button 2
 	gatebutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap *2))); // vector of button 2
@@ -426,10 +435,21 @@ void Level_editor_Update(void) {
 	
 	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
 
-	if (CP_Input_KeyDown(KEY_R)) {
-		FILE* mapfile = fopen("Maps/map6.txt", "r");
+	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
+		int Rx = 0;
+		int Ry = 0;
+		FILE* mapfile = fopen("Maps/map8.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
+
+		for (Ry = 0; Ry < mapY; Ry++) {
+			for (Rx = 0; Rx < mapX; Rx++) {
+				if (map[(Ry * mapX + Rx)] / 100 == portal) {
+					++tempcount[1];
+				}
+			}
+		}
+		loaded = 1;
 	}
 
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
@@ -501,12 +521,12 @@ void Level_editor_Update(void) {
 	
 
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Maps/map6.txt", "w");
+		FILE* mapfile = fopen("Maps/maptest.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Maps/map6.txt", "w");
+			FILE* mapfile = fopen("Maps/maptest.txt", "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;

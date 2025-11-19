@@ -70,7 +70,7 @@ void New_Main_Menu_Update(void) {
 
 
 
-	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), (int)opacity1);//(int)opacity1); //fade background
+	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255);//(int)opacity1); //fade background
 
 	if (opacity1 == 255) {
 		if (opacity2 < 255) {
