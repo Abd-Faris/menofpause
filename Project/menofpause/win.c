@@ -40,7 +40,7 @@ void win_Update(void) {
     CP_Image_Draw(winbut, 50, 250, 1500, 500, 255);
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You Win! Deaths:%2d Time Taken: %02d:%02d", die, min, inttime);
+    sprintf_s(lose, 100, "You Win! Deaths: %2d Time Taken: %02d:%02d", die, min, inttime);
     CP_Font_DrawText(lose, text.x, text.y);
     fader -= 2.0f;
     if (fader <= 0.0f) {

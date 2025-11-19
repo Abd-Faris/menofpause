@@ -42,7 +42,7 @@ void giveup_Update(void) {
     CP_Image_Draw(losebut, 50, 250, 1500, 500, 255);
 
     char lose[100] = { 0 };
-    sprintf_s(lose, 100, "You Gave Up! Time Taken: %02d:%02d", die, min, inttime);
+    sprintf_s(lose, 100, "You Gave Up! Time Taken: %02d:%02d",min, inttime);
     CP_Font_DrawText(lose, text.x, text.y);
     fades -= 2.0f;
     if (fades <= 0.0f) {
