@@ -25,11 +25,11 @@ struct enemy enemyinfo[Max_entity];
 CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Maps/map9.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Maps/maptest.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
-	mapS0 = 100;
+	mapS0 = mapS;
 	mapX0 = 1600 / mapS0;
 	mapY0 = 900 / mapS0;
 
@@ -170,8 +170,7 @@ void Level_Test_Update(void)
 		playerGame(&userinfo.position, mapS0, map0, mapX0, &playerKeys0);
 		//Checkpoint
 	}
-	levelNext(&userinfo.position, mapS0, map0, mapX0);
-	timer();
+	levelNexttest(&userinfo.position, mapS0, map0, mapX0);
 
 	// Return to debug menu if Q is pressed
 	if (CP_Input_KeyDown(KEY_Q))

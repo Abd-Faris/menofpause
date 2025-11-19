@@ -17,7 +17,7 @@ int die = 0;
 struct Position home = {0, 0};
 extern CP_Sound bgmusic;
 
-int mapX =0, mapY=0, mapS=0;
+int mapX =0, mapY=0, mapS=100;
 int map[MAX_MAP_SIZE] = { 0 };
 int usercount = 0;
 int keycount = 0;
