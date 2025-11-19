@@ -1,8 +1,8 @@
 #pragma once
 // -----------------------------Gloomy's Escape----------------------------- //
-// File:	Level_1.c
+// File:	newmainmenu.c
 // Authors:	[Men of Pause]
-// Brief:	This file contains Level 1
+// Brief:	This file contains the main menu and its respective animations
 // 
 // ------------------------------------------------------------------------- //
 
@@ -24,6 +24,8 @@ int opacity1, opacity2, opacity3, fading;
 void freeMusic(void) {
 	CP_Sound_Free(menu);
 }
+
+// ------INIT,UPDATE,EXIT--------------------------------------------------- //
 
 // ~ Brief:	Loads assets required to display main menu
 void New_Main_Menu_Init(void){
@@ -50,12 +52,13 @@ void New_Main_Menu_Init(void){
 	CP_Sound_PlayMusic(menu);
 }
 
-// ~ Brief:	Loads assets required to display main menu
+// ~ Brief:	Displays assets to main menu after a fade in
 void New_Main_Menu_Update(void) {
 
 
 	//--------DRAW BUTTONS----------//
 	// TO REPLACE ALL 255 WITH RESPECTIVE OPACITY
+	//only interactable if fade in animation is complete
 
 	CP_Font_Set(myfont);
 	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
@@ -143,9 +146,8 @@ void New_Main_Menu_Update(void) {
 		}
 	}
 	//--------BUTTON PRESS----------//
-
-	//FADE OUT (TO ADD LATER)
-	// 
+	//only interactable if fade in animation is complete
+	//FADE OUT MENU
 	if (fading == 0) {
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
 			if (IsAreaClicked(295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
@@ -168,7 +170,7 @@ void New_Main_Menu_Update(void) {
 		}
 	}
 
-
+	// FADING ANIMATION
 	if (fading == 1) {
 		opacity2 -= 600 * dt;
 		opacity3 -= 600 * dt;
@@ -187,6 +189,8 @@ void New_Main_Menu_Update(void) {
 	}
 }
 
+// ~ Brief:	Frees Images abd Music
 void New_Main_Menu_Exit(void){
 	CP_Image_Free(mainmenubg);
+	freeMusic();
 }
