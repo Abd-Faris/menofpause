@@ -28,7 +28,7 @@ void logo_update(void) {
 		if (opacity > 0) {
 			opacity -= 600 * dt; // reduce opacity to 0 to create fade out
 		}
-		if (opacity <= 0) {
+		if (opacity <= -1) {
 			CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit); // when opacity = 0, go to main menu
 		}
 

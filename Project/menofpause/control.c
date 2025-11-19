@@ -165,6 +165,30 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 		next_level();
 	}
 }
+void levelNexttest(CP_Vector* player1, int mapS, int map[], int mapX) {
+	//init collision struct
+	struct collision pColl;
+	pColl.playerSize = 70.0f * (mapS / 100.0f);
+	pColl.tileSize = mapS;
+
+	//calculate corners
+	calcCorners(&pColl, map, mapX, player1);
+
+	//init num of corners intersect with endpt
+	int hit_end = 0;
+
+	//if corners collides with endpt, increment count by 1
+	if (pColl.TR == end) ++hit_end;
+	if (pColl.TL == end) ++hit_end;
+	if (pColl.BR == end) ++hit_end;
+	if (pColl.BL == end) ++hit_end;
+
+	//hit endpoint if count is 2 or more
+	if (hit_end >= 2) {
+		//trigger next level
+		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+	}
+}
 
 // ~ Brief:	Handles player movement and player-wall collision. Prints direction
 //			specific sprites
