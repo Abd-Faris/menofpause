@@ -33,7 +33,7 @@ void drawkeyabove(CP_Vector* key, int* mapS);
 void drawgate(CP_Vector* gate, int* mapS); 
 void drawcheckpoint(struct Position* end, int* mapS);
 void drawgend(CP_Vector* end, int* mapS); 
-void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
+void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, float* cooldown);
 int escape(BOOL* isMenu, CP_Vector* playerpos);
 void drawportalkey(struct Position* key, int* mapS);
 

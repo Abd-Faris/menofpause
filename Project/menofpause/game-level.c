@@ -197,7 +197,7 @@ void drawcheckpoint(struct Position* end, int* mapS) {
 
 // --------------------------------- PORTALS ------------------------------- //
 
-void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown) {
+void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, float* cooldown) {
 
 	//load sprites and size
 	float szX = 150.0f * (mapS / 100.0f), szY = 150.0f * (mapS / 100.0f);
@@ -209,7 +209,7 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 	float dt = CP_System_GetDt();
 	totalelapsed += dt;
 	//subtract dt from cooldown if more than 0
-	if ((float)*cooldown > 0) (float)*cooldown -= dt;
+	if (*cooldown > 0) *cooldown -= dt;
 
 
 	//cycles and prints each portal
@@ -244,7 +244,7 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		}
 		else continue;
 		//sets cooldown to 3 seconds
-		(float)*cooldown = 90.0f;
+		(float)*cooldown = 1.5f;
 	}
 }
 

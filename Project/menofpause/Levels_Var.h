@@ -9,7 +9,7 @@ struct Position {
 struct Portal {
 	struct Position position;
 	struct Position destination;
-	int cooldown;
+	float cooldown;
 };
 struct Portal_w_id {
 	int id;
