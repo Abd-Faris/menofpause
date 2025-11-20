@@ -201,6 +201,9 @@ void Level_7_Update(void)
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("LEVEL 7", 1500, 865);
 
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("USE IT AGAIN TO GO BACK!", 1100, 460);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level

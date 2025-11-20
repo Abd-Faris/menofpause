@@ -64,13 +64,10 @@ void New_Main_Menu_Update(void) {
 	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 	float dt = CP_System_GetDt();
 
-	//to add later
 	if (opacity1 < 255) {
 		opacity1 += (int)(510 * dt);
 		if (opacity1 > 255) opacity1 = 255;
 	}
-
-
 
 
 	CP_Image_Draw(mainmenubg, 0.f, 0.f, (float)CP_Image_GetWidth(mainmenubg), (float)CP_Image_GetHeight(mainmenubg), 255);//(int)opacity1); //fade background
@@ -147,46 +144,25 @@ void New_Main_Menu_Update(void) {
 	}
 	//--------BUTTON PRESS----------//
 	//only interactable if fade in animation is complete
-	//FADE OUT MENU
-	if (fading == 0) {
-		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-			if (IsAreaClicked(295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-				fading = 1;
+
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+		if (IsAreaClicked(295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				CP_Engine_SetNextGameState(Level_master_Init, Level_master_Update, Level_master_Exit);
 			}
 		}
 
 
-		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-			if (IsAreaClicked(1295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+		if (IsAreaClicked(1295, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 				CP_Engine_Terminate();//exits
 			}
 		}
 
-		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-			if (IsAreaClicked(795, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+		if (IsAreaClicked(795, 695, 350, 130, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 				CP_Engine_SetNextGameState(credits_Init, credits_Update, credits_Exit); // go to credit
-				fading = 1;
 			}
 		}
-	}
-
-	// FADING ANIMATION
-	if (fading == 1) {
-		opacity2 -= (int)(600 * dt);
-		opacity3 -= (int)(600 * dt);
-		if (opacity2 < 0.0f) {
-			opacity2 = 0;
-		}
-		if (opacity3 < 0.0) {
-			opacity3 = 0;
-		}
-
-		if (opacity2 <= 0.0f && opacity3 <= 0.0f) {
-			fading = 0;
-
-			CP_Engine_SetNextGameState(Level_master_Init, Level_master_Update, Level_master_Exit);
-		} // go to level
-	}
 }
 
 // ~ Brief:	Frees Images abd Music

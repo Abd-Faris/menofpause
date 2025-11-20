@@ -244,8 +244,9 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	int speed_scalar = 1;
 	int diff = game_difficulty();
 	if (diff > 0) {
-		speed_scalar *= 2;
+		speed_scalar *= 1.95;
 	}
+
 	int speed = (int)((300 * (pColl.tileSize / 100.0f)) * (speed_scalar));//defines speed with respect to map scale
 
 	//init dy and dx (velocity vectors)

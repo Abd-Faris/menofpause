@@ -201,6 +201,9 @@ void Level_5_Update(void)
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("LEVEL 5", 1500, 865);
 
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawTextBox("NOT BAD, YOU'RE QUITE GOOD AT THIS....", 820, 550, 350);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level

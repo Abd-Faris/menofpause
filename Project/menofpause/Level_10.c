@@ -201,6 +201,9 @@ void Level_10_Update(void)
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 	CP_Font_DrawText("LEVEL 10", 1500, 865);
 
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("TRICKY ISNT IT? >:)", 300, 450);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level
