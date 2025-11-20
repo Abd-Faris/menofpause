@@ -14,7 +14,7 @@ struct enemy {
 };
 
 void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
-	float tileS = mapS;
+	float tileS = (float)mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
 
 	enemyup = CP_Image_Load("Assets/graphics/enemy up.png");
@@ -26,42 +26,42 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	float dt = CP_System_GetDt(); // finds deltatime
 
 	//determines game difficulty
-	int speed_scalar = 1;
+	double speed_scalar = 1;
 	int diff = game_difficulty();
 	if (diff > 0) { //increases enemy speed if diff is not easy
 		speed_scalar *= 1.9;
 	}
 
-	int speed = (300 * (tileS / 100.0f)) * speed_scalar;
+	int speed = (int)(300 * (tileS / 100.0f)) * (int)speed_scalar;
 	int L_x, R_x, T_y, B_y;
-	int dx = 0, dy = 0;
+	float dx = 0, dy = 0;
 
 	if (pos->movementX == 0) {
-		CP_Image_Draw(enemyright, pos->x, pos->y, playerS, playerS, 255); // Right
+		CP_Image_Draw(enemyright, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Right
 		dx += speed * dt;
 	}
 
 	if (pos->movementX == 1) {
-		CP_Image_Draw(enemyleft, pos->x, pos->y, playerS, playerS, 255); //left
+		CP_Image_Draw(enemyleft, (float)pos->x, (float)pos->y, playerS, playerS, 255); //left
 		dx -= speed * dt;
 	}
 
 	if (pos->movementY == 0) {
-		CP_Image_Draw(enemydown, pos->x, pos->y, playerS, playerS, 255); // Down
+		CP_Image_Draw(enemydown, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Down
 		dy += speed * dt; 
 	}
 
 	if (pos->movementY == 1) {
-		CP_Image_Draw(enemyup, pos->x, pos->y, playerS, playerS, 255); // Up
+		CP_Image_Draw(enemyup, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Up
 		dy -= speed * dt;
 	}
 
-	pos->x += dx;
+	pos->x += (int)dx;
 
-	L_x = (int)(pos->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(pos->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(pos->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(pos->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(pos->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(pos->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(pos->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(pos->y + (playerS / 2.0)) / (int)tileS;
 
 	int TR = map[T_y * mapX + R_x];
 	int TL = map[T_y * mapX + L_x];
@@ -74,7 +74,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	if (dx > 0 && (TR == 1 || BR == 1)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
-		pos->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;
+		pos->x = (int)((R_x * tileS) - (playerS / 2.0f) - 0.001f);
 		//reset dx
 		dx = 0;
 		pos->movementX = 1;
@@ -83,19 +83,19 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//if wall is present on the left of TL || BL corners
 	if (dx < 0 && ((map[T_y * mapX + L_x] == 1) || (map[B_y * mapX + L_x] == 1))) {
 		//push player back to playable area
-		pos->x = ((L_x + 1) * tileS) + (playerS / 2.0) + 0.001f;
+		pos->x = (int)(((L_x + 1) * tileS) + (playerS / 2.0f) + 0.001f);
 		//resets dx
 		dx = 0;
 		pos->movementX = 0;
 	}
 
-	pos->y += dy;
+	pos->y += (int)dy;
 
 	
-	L_x = (int)(pos->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(pos->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(pos->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(pos->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(pos->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(pos->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(pos->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(pos->y + (playerS / 2.0)) / (int)tileS;
 
 	
 	//resolve y axis collision using AABB
@@ -103,7 +103,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		pos->y = (B_y * tileS) - (playerS / 2.0) - 0.001f;
+		pos->y = (int)((B_y * tileS) - (playerS / 2.0f) - 0.001f);
 		dy = 0;
 
 		pos->movementY = 1;
@@ -113,7 +113,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
 		//push player back to playable area
-		pos->y = (B_y * tileS) + (playerS / 2.0) + 0.001f;
+		pos->y = (int)((B_y * tileS) + (playerS / 2.0f) + 0.001f);
 		dy = 0;
 		pos->movementY = 0;
 		//player1->y += speed * CP_System_GetDt();
@@ -122,7 +122,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 
 }
 
-//NOT IN USE
+/*NOT IN USE
 void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 
 	CP_Color red = CP_Color_Create(255, 0, 0, 255);
@@ -161,13 +161,13 @@ void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
 		else *dir = 0;
 		break;
 	}
-}
+}*/
 
 int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	
 	//float scalar = size / 100.0f;
-	float halfA = (size * 0.7) / 2.0;
-	float halfB = (size * 0.7) / 2.0;
+	float halfA = (float)((size * 0.7) / 2.0);
+	float halfB = (float)((size * 0.7) / 2.0);
 
 	// Check overlap along x and y axes
 	if (fabs(player->x - pos->x) <= (halfA + halfB) &&
