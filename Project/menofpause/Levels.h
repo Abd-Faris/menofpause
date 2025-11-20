@@ -31,9 +31,10 @@ void drawkey(CP_Vector* key, int* mapS);
 void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys);
 void drawkeyabove(CP_Vector* key, int* mapS);
 void drawgate(CP_Vector* gate, int* mapS); 
-void drawcheckpoint(CP_Vector* end, int* mapS);
+void drawcheckpoint(struct Position* end, int* mapS);
 void drawgend(CP_Vector* end, int* mapS); 
 void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown);
+int escape(BOOL* isMenu, CP_Vector* playerpos);
 void drawportalkey(struct Position* key, int* mapS);
 
 //Level_master.c - GAME STATE CONFIGURATION
@@ -45,7 +46,7 @@ void next_level(void);
 void next_screen(int num);
 void reset_game(void);
 void player_death(CP_Vector* playerpos, struct Position keys[], int keysize, int *playerkeys);
-void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys);
+void player_deathtest(CP_Vector* playerpos, struct Position* spawn, struct Position keys[], int keysize, int* playerkeys);
 void difficulty(int game_diff);
 int game_difficulty(void);
 void timer(void);

@@ -11,21 +11,20 @@ int map0[MAX_MAP_SIZE] = { 0 };
 int mapS0, mapX0, mapY0;
 
 
-float cooldown0;
+int cooldown0;
 int playerKeys0;
 
 float currentElapsedTime;
 static float totalElapsedTime;
 
 struct obj userinfo, gateinfo[Max_entity], endinfo;
-struct Position keyinfo[Max_entity],checkpointinfo[Max_entity];
+struct Position keyinfo[Max_entity],checkpointinfo[Max_entity],spawnpos;
 struct Portal portalinfo[Max_entity];
 struct enemy enemyinfo[Max_entity];
 
-CP_Vector spawnpos;
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Maps/map14.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen("Maps/map11.txt", "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
@@ -57,19 +56,19 @@ void Level_Test_Init(void)
 		for (int x = 0; x < mapX0; x++) {//check for collum
 			if (map0[(y * mapX0 + x)] == user) {
 				userinfo.id += 1;
-				userinfo.position.x = (x * mapS0) + mapS0 / 2;
-				userinfo.position.y = (y * mapS0) + mapS0 / 2;
+				userinfo.position.x = (x * (float)mapS0) + (float)mapS0 / 2;
+				userinfo.position.y = (y * (float)mapS0) + (float)mapS0 / 2;
 				++usercount;
 			}
 			if (map0[(y * mapX0 + x)] == gate) {
 				gateinfo[gatecount].id += 1;
-				gateinfo[gatecount].position.x = (x * mapS0) + mapS0 / 2;
-				gateinfo[gatecount].position.y = (y * mapS0) + mapS0 / 2;
+				gateinfo[gatecount].position.x = (x * (float)mapS0) + (float)mapS0 / 2;
+				gateinfo[gatecount].position.y = (y * (float)mapS0) + (float)mapS0 / 2;
 				++gatecount;
 			}
 			if (map0[(y * mapX0 + x)] == key) {
-				keyinfo[keycount].x = (x * mapS0) + mapS0 / 2;
-				keyinfo[keycount].y = (y * mapS0) + mapS0 / 2;
+				keyinfo[keycount].x = (x * (float)mapS0) + (float)mapS0 / 2;
+				keyinfo[keycount].y = (y * (float)mapS0) + (float)mapS0 / 2;
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
@@ -86,19 +85,19 @@ void Level_Test_Init(void)
 				portalinfo[(map0[(y * mapX0 + x)] % 100)].position.y = -1;
 				portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.x = -1;
 				portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.y = -1;
-				portalinfo[(map0[(y * mapX0 + x)] % 100)].cooldown = 0;
+				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
 				++portalcount;
 			}
 
 			if (map0[(y * mapX0 + x)] == checkpoint) {
-				checkpointinfo[checkpointcount].x = (x * mapS0) + mapS0 / 2;
-				checkpointinfo[checkpointcount].y = (y * mapS0) + mapS0 / 2;
+				checkpointinfo[checkpointcount].x = (x * (float)mapS0) + (float)mapS0 / 2;
+				checkpointinfo[checkpointcount].y = (y * (float)mapS0) + (float)mapS0 / 2;
 				++checkpointcount;
 			}
 			if (map0[(y * mapX0 + x)] == end) {
 				endinfo.id += 1;
-				endinfo.position.x = (x * mapS0) + mapS0 / 2;
-				endinfo.position.y = (y * mapS0) + mapS0 / 2;
+				endinfo.position.x = (x * (float)mapS0) + (float)mapS0 / 2;
+				endinfo.position.y = (y * (float)mapS0) + (float)mapS0 / 2;
 				++endcount;
 			}
 		}
@@ -108,19 +107,20 @@ void Level_Test_Init(void)
 		for (int x = 0; x < mapX0; x++) {
 			if ((map0[(y * mapX0 + x)] / 100) == portal) {
 				if (portalinfo[(map0[(y * mapX0 + x)] % 100)].position.x == -1 && portalinfo[(map0[(y * mapX0 + x)] % 100)].position.y == -1) {
-					portalinfo[(map0[(y * mapX0 + x)] % 100)].position.x = (x * mapS0) + mapS0 / 2;
-					portalinfo[(map0[(y * mapX0 + x)] % 100)].position.y = (y * mapS0) + mapS0 / 2;
+					portalinfo[(map0[(y * mapX0 + x)] % 100)].position.x = (x * (float)mapS0) + (float)mapS0 / 2;
+					portalinfo[(map0[(y * mapX0 + x)] % 100)].position.y = (y * (float)mapS0) + (float)mapS0 / 2;
 				}
 				else {
-					portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.x = (x * mapS0) + mapS0 / 2;
-					portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.y = (y * mapS0) + mapS0 / 2;
+					portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.x = (x * (float)mapS0) + (float)mapS0 / 2;
+					portalinfo[(map0[(y * mapX0 + x)] % 100)].destination.y = (y * (float)mapS0) + (float)mapS0 / 2;
 				}
 			}
 		}
 	}
 
 
-	spawnpos = CP_Vector_Set(userinfo.position.x, userinfo.position.y);
+	spawnpos.x = userinfo.position.x;
+	spawnpos.y = userinfo.position.y;
 
 }
 void Level_Test_Update(void)
@@ -132,8 +132,8 @@ void Level_Test_Update(void)
 		drawgate(&gateinfo[i].position, &mapS0);
 	}
 	for (int i = 0; i < gatecount; i++) {
-		int ngx = (gateinfo[i].position.x - (mapS0 / 2)) / mapS0;
-		int ngy = (gateinfo[i].position.y - (mapS0 / 2)) / mapS0;
+		int ngx = ((int)gateinfo[i].position.x - (mapS0 / 2) )/ mapS0;
+		int ngy = ((int)gateinfo[i].position.y - (mapS0 / 2) )/ mapS0;
 		if (map0[ngy * mapX0 + ngx] == ground) {
 			gatecount = ground;
 		}

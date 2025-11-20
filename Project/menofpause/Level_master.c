@@ -119,7 +119,7 @@ void reset_game(void) {
 	die = 0;
 	}
 }
-void player_deathtest(CP_Vector* playerpos, CP_Vector* spawn, struct Position keys[], int keysize, int* playerkeys) {
+void player_deathtest(CP_Vector* playerpos, struct Position* spawn, struct Position keys[], int keysize, int* playerkeys) {
 	//respawn all keys
 	for (int i = 0; i < keysize; i++) {
 		keys[i].print = 1;

@@ -69,21 +69,21 @@ void Level_12_Init(void)
 			//	Finds and Stores Position of Player
 			if (map[(y * mapX + x)] == user) {
 				userinfo.id += 1;
-				userinfo.position.x = (x * mapS) + mapS / 2;
-				userinfo.position.y = (y * mapS) + mapS / 2;
+				userinfo.position.x = (x * (float)mapS) + (float)mapS / 2;
+				userinfo.position.y = (y * (float)mapS) + (float)mapS / 2;
 				++usercount;
 			}
 			//	Finds and Stores Position of All gates
 			if (map[(y * mapX + x)] == gate) {
 				gateinfo[gatecount].id += 1;
-				gateinfo[gatecount].position.x = (x * mapS) + mapS / 2;
-				gateinfo[gatecount].position.y = (y * mapS) + mapS / 2;
+				gateinfo[gatecount].position.x = ((float)x * (float)mapS) + (float)mapS / (float)2;
+				gateinfo[gatecount].position.y = (y * (float)mapS) + (float)mapS / 2;
 				++gatecount;
 			}
 			//	Finds and Stores Position of All Keys
 			if (map[(y * mapX + x)] == key) {
-				keyinfo[keycount].x = (x * mapS) + mapS / 2;
-				keyinfo[keycount].y = (y * mapS) + mapS / 2;
+				keyinfo[keycount].x = (x * (float)mapS) + (float)mapS / 2;
+				keyinfo[keycount].y = (y * (float)mapS) + (float)mapS / 2;
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
@@ -106,15 +106,15 @@ void Level_12_Init(void)
 			}
 			//	Finds and Stores Position of All Checkpoints
 			if (map[(y * mapX + x)] == checkpoint) {
-				checkpointinfo[checkpointcount].x = (x * mapS) + mapS / 2;
-				checkpointinfo[checkpointcount].y = (y * mapS) + mapS / 2;
+				checkpointinfo[checkpointcount].x = (x * (float)mapS) + (float)mapS / 2;
+				checkpointinfo[checkpointcount].y = (y * (float)mapS) + (float)mapS / 2;
 				++checkpointcount;
 			}
 			//	Finds and Stores Position of Endpoint
 			if (map[(y * mapX + x)] == end) {
 				endinfo.id += 1;
-				endinfo.position.x = (x * mapS) + mapS / 2;
-				endinfo.position.y = (y * mapS) + mapS / 2;
+				endinfo.position.x = (x * (float)mapS) + (float)mapS / 2;
+				endinfo.position.y = (y * (float)mapS) + (float)mapS / 2;
 				++endcount;
 			}
 		}
@@ -125,19 +125,20 @@ void Level_12_Init(void)
 		for (int x = 0; x < mapX; x++) {//	Cycles thru Column
 			if ((map[(y * mapX + x)] / 100) == portal) {
 				if (portalinfo[(map[(y * mapX + x)] % 100)].position.x == -1 && portalinfo[(map[(y * mapX + x)] % 100)].position.y == -1) {
-					portalinfo[(map[(y * mapX + x)] % 100)].position.x = (x * mapS) + mapS / 2;
-					portalinfo[(map[(y * mapX + x)] % 100)].position.y = (y * mapS) + mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].position.x = (x * (float)mapS) + (float)mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].position.y = (y * (float)mapS) + (float)mapS / 2;
 				}
 				else {
-					portalinfo[(map[(y * mapX + x)] % 100)].destination.x = (x * mapS) + mapS / 2;
-					portalinfo[(map[(y * mapX + x)] % 100)].destination.y = (y * mapS) + mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].destination.x = (x * (float)mapS) + (float)mapS / 2;
+					portalinfo[(map[(y * mapX + x)] % 100)].destination.y = (y * (float)mapS) + (float)mapS / 2;
 				}
 			}
 		}
 	}
 
 	//	Initialises Player Spawn Location
-	spawnpos = CP_Vector_Set(userinfo.position.x, userinfo.position.y);
+	spawnpos.x = userinfo.position.x;
+	spawnpos.y = userinfo.position.y;
 }
 
 
@@ -153,8 +154,8 @@ void Level_12_Update(void)
 		drawgate(&gateinfo[i].position, &mapS);
 	}
 	for (int i = 0; i < gatecount; i++) {
-		int ngx = (gateinfo[i].position.x - (mapS / 2)) / mapS;
-		int ngy = (gateinfo[i].position.y - (mapS / 2)) / mapS;
+		int ngx = ((int)gateinfo[i].position.x - (mapS / 2)) / mapS;
+		int ngy = ((int)gateinfo[i].position.y - (mapS / 2)) / mapS;
 		if (map[ngy * mapX + ngx] == ground) {
 			gatecount = ground;
 		}

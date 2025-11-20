@@ -9,7 +9,7 @@ struct Position {
 struct Portal {
 	struct Position position;
 	struct Position destination;
-	float cooldown;
+	int cooldown;
 };
 struct Portal_w_id {
 	int id;
@@ -64,8 +64,7 @@ extern int playerkeys;
 
 //asset externs
 extern struct obj userinfo, gateinfo[Max_entity], endinfo;
-extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity];
+extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity],spawnpos;
 extern struct Portal portalinfo[Max_entity];
 extern struct enemy enemyinfo[Max_entity];
 //player pos extern
-extern CP_Vector spawnpos;

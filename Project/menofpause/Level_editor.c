@@ -362,7 +362,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, float* mapS) {
 				xo = (x * *mapS);
 				yo = (y * *mapS);
 				int id = ((map[(y * *mapX + x)]) % 100);
-				int idtext[16] = { 0 };
+				char idtext[16] = { 0 };
 				CP_Settings_TextSize(20.0f);
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);

@@ -34,7 +34,7 @@ void Level_Menu_Size_Init(void)
 
 void Level_Menu_Size_Update(void)
 {
-	CP_Image_Draw(levelmenusizebg, 800, 450, CP_Image_GetWidth(levelmenusizebg), CP_Image_GetHeight(levelmenusizebg), 255);
+	CP_Image_Draw(levelmenusizebg, (float)800, (float)450, (float)CP_Image_GetWidth(levelmenusizebg), (float)CP_Image_GetHeight(levelmenusizebg), 255);
 
 	CP_Font_Set(myfont);// sets the font
 	

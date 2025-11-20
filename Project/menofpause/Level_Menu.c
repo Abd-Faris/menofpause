@@ -28,7 +28,7 @@ void Level_Menu_Update(void) {
 
 	float dt = CP_System_GetDt();
 
-	CP_Image_Draw(levelmenubg, 800, 450, CP_Image_GetWidth(levelmenubg), CP_Image_GetHeight(levelmenubg), 255); //draws background
+	CP_Image_Draw(levelmenubg, (float)800, (float)450, (float)CP_Image_GetWidth(levelmenubg), (float)CP_Image_GetHeight(levelmenubg), 255); //draws background
 
 	CP_Font_Set(myfont);// sets the font
 
