@@ -66,18 +66,18 @@ void New_Main_Menu_Update(void) {
 
 	//to add later
 	if (opacity1 < 255) {
-		opacity1 += 510 * dt;
+		opacity1 += (int)(510 * dt);
 		if (opacity1 > 255) opacity1 = 255;
 	}
 
 
 
 
-	CP_Image_Draw(mainmenubg, 0.f, 0.f, CP_Image_GetWidth(mainmenubg), CP_Image_GetHeight(mainmenubg), 255);//(int)opacity1); //fade background
+	CP_Image_Draw(mainmenubg, 0.f, 0.f, (float)CP_Image_GetWidth(mainmenubg), (float)CP_Image_GetHeight(mainmenubg), 255);//(int)opacity1); //fade background
 
 	if (opacity1 == 255) {
 		if (opacity2 < 255) {
-			opacity2 += 300 * dt;
+			opacity2 += (int)(300 * dt);
 		}
 		if (opacity2 > 255) opacity2 = 255;
 	}
@@ -92,7 +92,7 @@ void New_Main_Menu_Update(void) {
 
 	if (opacity2 == 255) {
 		if (opacity3 < 255) {
-			opacity3 += 300 * dt;
+			opacity3 += (int)(300 * dt);
 		}
 		if (opacity3 > 255) opacity3 = 255;
 	}
@@ -172,13 +172,13 @@ void New_Main_Menu_Update(void) {
 
 	// FADING ANIMATION
 	if (fading == 1) {
-		opacity2 -= 600 * dt;
-		opacity3 -= 600 * dt;
+		opacity2 -= (int)(600 * dt);
+		opacity3 -= (int)(600 * dt);
 		if (opacity2 < 0.0f) {
-			opacity2 = 0.0f;
+			opacity2 = 0;
 		}
-		if (opacity3 < 0.0f) {
-			opacity3 = 0.0f;
+		if (opacity3 < 0.0) {
+			opacity3 = 0;
 		}
 
 		if (opacity2 <= 0.0f && opacity3 <= 0.0f) {

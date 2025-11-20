@@ -116,7 +116,7 @@ void credits_Update(void) {
 	CP_Settings_NoFill();
 
 	if (text[amountofcred - 1].y <= -100) {
-		opac -= CP_System_GetDt() * 100;
+		opac -= (int)(CP_System_GetDt() * 100);
 		if (opac <= 0) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 		}

@@ -60,15 +60,15 @@ void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* player
 	if (!(*playerKeys)) return;
 
 	//init tileS and playerS
-	float tileS = mapS;
+	float tileS = (float)mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;
 	//calc current corner bounds
-	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(player1->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / (int)tileS;
 
 	//init num of corners intersect with lock
 	int hit_lock = 0;
@@ -96,15 +96,15 @@ void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* player
 void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], int mapX) {
 
 	//init tileS and playerS
-	float tileS = mapS;
+	float tileS = (float)mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;
 	//calc current corner bounds
-	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(player1->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / (int)tileS;
 
 	//init num of corners intersect with cp
 	int hit_cp = 0;
@@ -144,7 +144,7 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//init collision struct
 	struct collision pColl;
-	pColl.playerSize = 70.0f * (mapS / 100.0f);
+	pColl.playerSize = (int)70.0f * (int)(mapS / 100.0f);
 	pColl.tileSize = mapS;
 	
 	//calculate corners
@@ -168,7 +168,7 @@ void levelNext(CP_Vector* player1, int mapS, int map[], int mapX) {
 void levelNexttest(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//init collision struct
 	struct collision pColl;
-	pColl.playerSize = 70.0f * (mapS / 100.0f);
+	pColl.playerSize = (int)70.0f * (int)(mapS / 100.0f);
 	pColl.tileSize = mapS;
 
 	//calculate corners
@@ -195,7 +195,7 @@ void levelNexttest(CP_Vector* player1, int mapS, int map[], int mapX) {
 void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerkeys) {
 	//init collision struct
 	struct collision pColl;
-	pColl.playerSize = 70.0f * (mapS / 100.0f);
+	pColl.playerSize = (int)70.0f * (int)(mapS / 100.0f);
 	pColl.tileSize = mapS;
 
 	//loads player sprites
@@ -228,12 +228,14 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	}
 	else { playerpng = 0; }
 
+
+
 	switch (playerpng) {
-	case 0: CP_Image_Draw(playeridle, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255); break;
-	case 1: CP_Image_Draw(playerright, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255); break;
-	case 2: CP_Image_Draw(playerleft, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255); break;
-	case 3: CP_Image_Draw(playerdown, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255); break;
-	case 4: CP_Image_Draw(playerup, player1->x, player1->y, pColl.playerSize, pColl.playerSize, 255); break;
+	case 0: CP_Image_Draw(playeridle, player1->x, player1->y, (float)pColl.playerSize, (float)pColl.playerSize, 255); break;
+	case 1: CP_Image_Draw(playerright, player1->x, player1->y, (float)pColl.playerSize, (float)pColl.playerSize, 255); break;
+	case 2: CP_Image_Draw(playerleft, player1->x, player1->y, (float)pColl.playerSize, (float)pColl.playerSize, 255); break;
+	case 3: CP_Image_Draw(playerdown, player1->x, player1->y, (float)pColl.playerSize, (float)pColl.playerSize, 255); break;
+	case 4: CP_Image_Draw(playerup, player1->x, player1->y, (float)pColl.playerSize, (float)pColl.playerSize, 255); break;
 	}
 
 
@@ -244,7 +246,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	if (diff > 0) {
 		speed_scalar *= 2;
 	}
-	int speed = ((300 * (pColl.tileSize / 100.0f)) * (speed_scalar));//defines speed with respect to map scale
+	int speed = (int)((300 * (pColl.tileSize / 100.0f)) * (speed_scalar));//defines speed with respect to map scale
 
 	//init dy and dx (velocity vectors)
 	float dx = 0, dy = 0;
@@ -276,7 +278,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	if (dx > 0 && (boolTR || boolBR)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
-		player1->x = (pColl.rightX * pColl.tileSize) - (pColl.playerSize / 2.0) - 0.001f;
+		player1->x = (float)((pColl.rightX * pColl.tileSize) - (pColl.playerSize / 2.0) - 0.001f);
 		//reset dx
 		dx = 0;
 	}
@@ -284,7 +286,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//if wall is present on the left of TL || BL corners
 	if (dx < 0 && (boolTL || boolBL)) {
 		//push player back to playable area
-		player1->x = ((pColl.leftX + 1) * pColl.tileSize) + (pColl.playerSize / 2.0) + 0.001f;
+		player1->x = (float)(((pColl.leftX + 1) * pColl.tileSize) + (pColl.playerSize / 2.0) + 0.001f);
 		//resets dx
 		dx = 0;
 	}
@@ -310,7 +312,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && (boolBL || boolBR)) {
 		//push player back to playable area
-		player1->y = (pColl.bottomY * pColl.tileSize) - (pColl.playerSize / 2.0) - 0.001f;
+		player1->y = (float)((pColl.bottomY * pColl.tileSize) - (pColl.playerSize / 2.0) - 0.001f);
 		dy = 0;
 		//player1->y -= speed * CP_System_GetDt();
 	}
@@ -318,7 +320,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && (boolTL || boolTR)) {
 		//push player back to playable area
-		player1->y = (pColl.bottomY * pColl.tileSize) + (pColl.playerSize / 2.0) + 0.001f;
+		player1->y = (float)((pColl.bottomY * pColl.tileSize) + (pColl.playerSize / 2.0) + 0.001f);
 		dy = 0;
 		//player1->y += speed * CP_System_GetDt();
 	}
@@ -349,7 +351,7 @@ void movePlayerV(CP_Vector *position) {
 //TO BE DELETED
 void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//init tileS and playerS
-	float tileS = mapS;
+	float tileS = (float)mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
 
 	//prints player
@@ -395,7 +397,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//CP_Graphics_DrawRect(player1->x, player1->y, playerS, playerS);
 
 	float dt = CP_System_GetDt(); // finds deltatime
-	int speed = 300 * (tileS / 100.0f); //defines speed with respect to map scale
+	int speed = (int)(300 * (tileS / 100.0f)); //defines speed with respect to map scale
 
 	//init corner bounds of player
 	int L_x, R_x, T_y, B_y;
@@ -412,10 +414,10 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	player1->x += dx;
 
 	//calc current corner bounds
-	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(player1->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / (int)tileS;
 	
 	//determine data in corners, top bottom left right
 	int TR = map[(T_y * mapX + R_x)];
@@ -439,7 +441,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	if (dx > 0 && (boolTR || boolBR)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
-		player1->x = (R_x * tileS) - (playerS / 2.0) - 0.001f;
+		player1->x = (float)((R_x * tileS) - (playerS / 2.0) - 0.001f);
 		//reset dx
 		dx = 0;
 	}
@@ -447,7 +449,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//if wall is present on the left of TL || BL corners
 	if (dx < 0 && ((map[T_y * mapX + L_x] == wall) || (map[B_y * mapX + L_x] == wall))) {
 		//push player back to playable area
-		player1->x = ((L_x + 1) * tileS) + (playerS / 2.0) + 0.001f;
+		player1->x = (float)(((L_x + 1) * tileS) + (playerS / 2.0) + 0.001f);
 		//resets dx
 		dx = 0;
 	}
@@ -456,17 +458,17 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	player1->y += dy;
 
 	//calc current corner bounds
-	L_x = (int)(player1->x - (playerS / 2.0)) / tileS;
-	R_x = (int)(player1->x + (playerS / 2.0)) / tileS;
-	T_y = (int)(player1->y - (playerS / 2.0)) / tileS;
-	B_y = (int)(player1->y + (playerS / 2.0)) / tileS;
+	L_x = (int)(player1->x - (playerS / 2.0)) / (int)tileS;
+	R_x = (int)(player1->x + (playerS / 2.0)) / (int)tileS;
+	T_y = (int)(player1->y - (playerS / 2.0)) / (int)tileS;
+	B_y = (int)(player1->y + (playerS / 2.0)) / (int)tileS;
 
 	//resolve y axis collision using AABB
 	//S MOVEMENT DOWN
 	//if wall is present in front of BL || BR corners
 	if (dy > 0 && ((map[B_y * mapX + L_x] == wall) || (map[B_y * mapX + R_x] == wall))) {
 		//push player back to playable area
-		player1->y = (B_y * tileS) - (playerS / 2.0) - 0.001f;
+		player1->y = (float)((B_y * tileS) - (playerS / 2.0) - 0.001f);
 		dy = 0;
 		//player1->y -= speed * CP_System_GetDt();
 	}
@@ -474,7 +476,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	//if wall is present in front of TL || TR corners
 	if (dy < 0 && ((map[T_y * mapX + L_x] == wall) || (map[T_y * mapX + R_x] == wall))) {
 		//push player back to playable area
-		player1->y = (B_y * tileS) + (playerS / 2.0) + 0.001f;
+		player1->y = (float)((B_y * tileS) + (playerS / 2.0) + 0.001f);
 		dy = 0;
 		//player1->y += speed * CP_System_GetDt();
 	}
