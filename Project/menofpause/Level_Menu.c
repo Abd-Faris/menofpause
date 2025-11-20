@@ -87,19 +87,19 @@ void Level_Menu_Update(void) {
 	CP_Image_Draw(levelbutton3, 500, current_y_bottom, 500, 300, 255); //testbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("LEVEL EDITOR", 500, current_y_bottom + 10.0f); // Use +10.0f offset
+	CP_Font_DrawText("LEVEL EDITOR", 500, current_y_bottom + 10.0f); 
 
 	CP_Image_Draw(levelbutton3, 1100, current_y_bottom, 500, 300, 255); //editbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("LEVEL TESTER", 1100, current_y_bottom + 10.0f); // Use +10.0f offset
+	CP_Font_DrawText("LEVEL TESTER", 1100, current_y_bottom + 10.0f);
 
 	CP_Image_Draw(backbutton1, current_x_left, y_end_left, 100, 100, 255); //backbutton
 
 
 	//--------IMAGE OVERLAY-----------//
 
-	if (t == 1.0f) { // Changed to 1.0f for clarity, though 1 works for floats set to 1.0f
+	if (t == 1.0f) {
 
 		float final_y_top = 230.0f;
 		float final_y_bottom = 650.0f;
@@ -140,14 +140,12 @@ void Level_Menu_Update(void) {
 
 		if (IsAreaClicked(500, final_y_bottom, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(levelbutton4, 500, final_y_bottom, 500, 300, 255);
-			// FIX: Ensure text is drawn at the same offset as the initial draw
 			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 			CP_Font_DrawText("LEVEL EDITOR", 500, final_y_bottom + 10.0f);
 		}
 
 		if (IsAreaClicked(1100, final_y_bottom, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(levelbutton4, 1100, final_y_bottom, 500, 300, 255);
-			// FIX: Ensure text is drawn at the same offset as the initial draw
 			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 			CP_Font_DrawText("LEVEL TESTER", 1100, final_y_bottom + 10.0f);
 		}
