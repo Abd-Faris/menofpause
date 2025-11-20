@@ -103,6 +103,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="giveup.c" />
     <ClCompile Include="Level_1.c" />
     <ClCompile Include="Level_10.c" />
+    <ClCompile Include="Level_11.c" />
+    <ClCompile Include="Level_12.c" />
+    <ClCompile Include="Level_13.c" />
     <ClCompile Include="Level_2.c" />
     <ClCompile Include="Level_3.c" />
     <ClCompile Include="Level_4.c" />

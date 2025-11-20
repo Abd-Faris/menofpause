@@ -13,15 +13,17 @@ CP_Image bg;
 
 int numberstate;
 int tempcount[5];
-int mapSe;
-int buttonsize;
+float mapSe;
+float buttonsize;
 int angle;
 int portalid;
 int deletedportal;
 int loaded;
 
 
-void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, int size, char const* text) {
+void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, float size, char const* text) {
+	float xpos = (float)position.x;
+	float ypos = (float)position.y;
 	CP_Settings_StrokeWeight(4.0);
 	if (numberstate == type) {
 		CP_Settings_Stroke(textC);
@@ -31,7 +33,7 @@ void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vec
 	}
 	
 	CP_Settings_Fill(buttonC);
-	CP_Graphics_DrawRect(position.x, position.y, size, size); //easy button
+	CP_Graphics_DrawRect(xpos, ypos, size, size); //easy button
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(textC);
@@ -40,12 +42,12 @@ void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vec
 
 }
 
-void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
+void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 	// checks the mouse location and assign x and y for finding index, only use in available area
 	int x = 0, y = 0;
 	if ((CP_Input_GetMouseX() >= 0 && CP_Input_GetMouseX() <= (*mapS * *mapX)) && (CP_Input_GetMouseY() >= 0 && CP_Input_GetMouseY() <= (*mapS * *mapY))) {
-		x = (int)CP_Input_GetMouseX() / *mapS;
-		y = (int)CP_Input_GetMouseY() / *mapS;
+		x = (int)CP_Input_GetMouseX() / (int)*mapS;
+		y = (int)CP_Input_GetMouseY() / (int)*mapS;
 	}
 	else {
 		x = -1000;
@@ -246,8 +248,9 @@ void mapedit(int map[], int *mapX, int *mapY, int *mapS,int *num) {
 
 }
 
-void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
-	int x, y, xo, yo;
+void drawmapstroke(int map[], int* mapX, int* mapY, float* mapS) {
+	int x, y;
+	float xo, yo;
 	int temp;
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
 	CP_Color grey = CP_Color_Create(125, 125, 125, 255);
@@ -271,7 +274,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				yo = (y * *mapS);
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
-				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
+				CP_Graphics_DrawRect(xo + *mapS / 2.0f, yo + *mapS / 2.0f, *mapS, *mapS);
 				break;
 			case wall:
 				CP_Settings_Fill(white);  //wall
@@ -313,38 +316,38 @@ void drawmapstroke(int map[], int* mapX, int* mapY, int* mapS) {
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
 
-				int smallangle;
+				float smallangle;
 				int Mx= ((map[(y * *mapX + x)]) % 100) / 10;
 				int My= ((map[(y * *mapX + x)]) % 100) % 10;
 				if (Mx==3 && My==1) {
 					smallangle =0;
 				}
 				if (Mx == 0 && My == 1) {
-					smallangle = 45;
+					smallangle = 45.0f;
 				}
 				if (Mx == 0 && My == 3) {
-					smallangle = 90;
+					smallangle = 90.0f;
 				}
 				if (Mx == 0 && My == 0) {
-					smallangle =135;
+					smallangle =135.0f;
 				}
 				if (Mx == 3 && My == 0) {
-					smallangle = 180;
+					smallangle = 180.0f;
 				}
 				if (Mx == 1 && My == 0) {
-					smallangle = 225;
+					smallangle = 225.0f;
 				}
 				if (Mx == 1 && My == 3) {
-					smallangle = 270;
+					smallangle = 270.0f;
 				}
 				if (Mx == 1 && My == 1) {
-					smallangle = 315;
+					smallangle = 315.0f;
 				}
 				float trix = xo + *mapS / 2;
 				float triy = yo + *mapS / 2;
 				CP_Settings_Stroke(black);
 				CP_Settings_Fill(black);
-				CP_Graphics_DrawTriangleAdvanced(trix, triy - ((*mapS / 10)*4), trix - (*mapS / 4), triy + ((*mapS /10) * 2), trix + (*mapS / 4), triy + ((*mapS / 10) * 2), smallangle);
+				CP_Graphics_DrawTriangleAdvanced(trix, triy - ((*mapS / 10.0f)*4.0f), trix - (*mapS / 4.0f), triy + ((*mapS /10.0f) * 2.0f), trix + (*mapS / 4.0f), triy + ((*mapS / 10.0f) * 2.0f), smallangle);
 				break;
 			case checkpoint:
 				CP_Settings_Fill(offgreen);  //end
@@ -395,7 +398,7 @@ void Level_editor_Init(void) {
 	int x = 0, y = 0;
 	mapX = 1600/mapS;
 	mapY = 900/mapS; 
-	mapSe = (mapS*0.9);
+	mapSe = ((float)mapS)*0.9f;
 	buttonsize = 100;
 	angle = 0;
 	portalid = 0;
@@ -407,8 +410,10 @@ void Level_editor_Init(void) {
 	tempcount[3] = 0;
 	tempcount[4] = 0;
 	loaded = 0;
-	float buttonscale = 0.08;
-	float buttongap = 0.12;
+	float fullsreenx = 1600.0f;
+	float fullsreeny = 900.0f;
+	float buttonscale = 0.08f;
+	float buttongap = 0.12f;
 
 	//Fill array with walls
 	for (y = 0; y < mapY; y++) {
@@ -420,25 +425,25 @@ void Level_editor_Init(void) {
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 
 
-	wallbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * buttonscale); // vector of button 1
-	userbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale+ buttongap)); // vector of button 2
-	gatebutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap *2))); // vector of button 2
-	keybutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap * 3))); // vector of button 2
-	enemybutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap * 4))); // vector of button 2
-	checkpointbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap * 5)));
-	portalbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap * 6)));
-	endbutton = CP_Vector_Set(CP_System_GetWindowWidth() * 0.95, CP_System_GetWindowHeight() * (buttonscale + (buttongap * 7))); // vector of button 2
+	wallbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * buttonscale); // vector of button 1
+	userbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale+ buttongap)); // vector of button 2
+	gatebutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap *2.0f))); // vector of button 2
+	keybutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap * 3.0f))); // vector of button 2
+	enemybutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap * 4.0f))); // vector of button 2
+	checkpointbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap * 5.0f)));
+	portalbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap * 6.0f)));
+	endbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * (buttonscale + (buttongap * 7.0f))); // vector of button 2
 
 }
 
 void Level_editor_Update(void) {
 	
-	CP_Image_Draw(bg, 800, 450, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
+	CP_Image_Draw(bg, 800.0f, 450.0f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 
 	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
 		int Rx = 0;
 		int Ry = 0;
-		FILE* mapfile = fopen("Maps/map13.txt", "r");
+		FILE* mapfile = fopen("Maps/map14.txt", "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 
@@ -463,26 +468,26 @@ void Level_editor_Update(void) {
 	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 	CP_Color black = CP_Color_Create(0, 0, 0, 255);
 
-	CP_Image_Draw(bg, 0.f, 0.f, CP_Image_GetWidth(bg), CP_Image_GetHeight(bg), 255);
+	CP_Image_Draw(bg, 0.f, 0.f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
 	CP_Settings_StrokeWeight(1.0);
 	drawmapstroke(map, &mapX, &mapY, &mapSe);
 	
 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-		if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = wall;
 		}
-		if (IsAreaClicked(userbutton.x, userbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(userbutton.x, userbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = user;
 		}
-		if (IsAreaClicked(gatebutton.x, gatebutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(gatebutton.x, gatebutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = gate;
 		}
-		if (IsAreaClicked(keybutton.x, keybutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(keybutton.x, keybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = key;
 		}
-		if (IsAreaClicked(enemybutton.x, enemybutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+		if (IsAreaClicked(enemybutton.x, enemybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = enemy;
 			angle += 45;
 			if (angle >= 360) {
@@ -512,7 +517,7 @@ void Level_editor_Update(void) {
 
 	CP_Settings_NoStroke();
 	CP_Settings_Fill(black);
-	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10) - 30, enemybutton.x - 20, (enemybutton.y + 10) + 15, enemybutton.x + 20, (enemybutton.y + 10) + 15, angle);
+	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10.0f) - 30.0f, enemybutton.x - 20.0f, (enemybutton.y + 10.0f) + 15.0f, enemybutton.x + 20.0f, (enemybutton.y + 10.0f) + 15.0f, (float)angle);
 	
 	CP_Settings_TextSize(40.0f);
 	CP_Settings_Fill(turquoise);
@@ -521,12 +526,12 @@ void Level_editor_Update(void) {
 	
 
 	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Maps/map13.txt", "w");
+		FILE* mapfile = fopen("Maps/map14.txt", "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Maps/map13.txt", "w");
+			FILE* mapfile = fopen("Maps/map14.txt", "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;
