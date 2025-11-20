@@ -247,7 +247,7 @@ void playerGame(CP_Vector* player1, int mapS, int map[], int mapX, int* playerke
 	int speed = ((300 * (pColl.tileSize / 100.0f)) * (speed_scalar));//defines speed with respect to map scale
 
 	//init dy and dx (velocity vectors)
-	int dx = 0, dy = 0;
+	float dx = 0, dy = 0;
 	//handle change in x and y (movement)
 	if (CP_Input_KeyDown(KEY_D)) dx += speed * dt;  // Right
 	if (CP_Input_KeyDown(KEY_A)) dx -= speed * dt;  // Left
@@ -401,7 +401,7 @@ void player(CP_Vector* player1, int mapS, int map[], int mapX) {
 	int L_x, R_x, T_y, B_y;
 
 	//init dy and dx (velocity vectors)
-	int dx = 0, dy = 0;
+	float dx = 0, dy = 0;
 	//handle change in x and y (movement)
 	if (CP_Input_KeyDown(KEY_D)) dx += speed * dt;  // Right
 	if (CP_Input_KeyDown(KEY_A)) dx -= speed * dt;  // Left
