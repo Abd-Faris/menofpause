@@ -39,7 +39,7 @@ void lose_Update(void) {
     
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
-    CP_Image_Draw(losebut, 50, 250, 1500, 500, 255);
+    CP_Image_Draw(losebut, -100, 300, 2000, 400, 255);
 
     char lose[100] = { 0 };
     if (diff == 2 || diff == 3) {

@@ -37,7 +37,7 @@ void win_Update(void) {
 
     CP_Settings_Fill(CP_Color_Create(3, 35, 0, 255));
 
-    CP_Image_Draw(winbut, 50, 250, 1500, 500, 255);
+    CP_Image_Draw(winbut, -100, 300, 2000, 400, 255);
 
     char lose[100] = { 0 };
     sprintf_s(lose, 100, "You Win! Deaths: %2d Time Taken: %02d:%02d", die, min, inttime);

@@ -39,7 +39,7 @@ void giveup_Update(void) {
 
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
-    CP_Image_Draw(losebut, 50, 250, 1500, 500, 255);
+    CP_Image_Draw(losebut, -100, 300, 2000, 400, 255);
 
     char lose[100] = { 0 };
     sprintf_s(lose, 100, "You Gave Up! Time Taken: %02d:%02d",min, inttime);
