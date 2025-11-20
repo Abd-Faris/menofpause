@@ -28,7 +28,7 @@ void win_Init(void) {
 void win_Update(void) {
 
     CP_Settings_ImageMode(CP_POSITION_CORNER);
-    CP_Image_Draw(winbg, 0.f, 0.f, CP_Image_GetWidth(winbg), CP_Image_GetHeight(winbg), 255);
+    CP_Image_Draw(winbg, 0.f, 0.f, (float)CP_Image_GetWidth(winbg), (float)CP_Image_GetHeight(winbg), 255);
 
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
     text = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
@@ -53,7 +53,7 @@ void win_Update(void) {
     if (fader > 0.0f) {
         CP_Settings_RectMode(CP_POSITION_CORNER);
         CP_Settings_Fill(CP_Color_Create(0, 255, 50, ((int)fader)));
-        CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
+        CP_Graphics_DrawRect(0.0f, 0.0f, (float)CP_System_GetWindowWidth(), (float)CP_System_GetWindowHeight());
 
     }
 

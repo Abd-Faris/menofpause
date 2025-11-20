@@ -31,7 +31,7 @@ void giveup_Init(void) {
 
 void giveup_Update(void) {
     CP_Settings_ImageMode(CP_POSITION_CORNER);
-    CP_Image_Draw(losebg, 0.f, 0.f, CP_Image_GetWidth(losebg), CP_Image_GetHeight(losebg), 255);
+    CP_Image_Draw(losebg, 0.f, 0.f, (float)CP_Image_GetWidth(losebg), (float)CP_Image_GetHeight(losebg), 255);
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
     text = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
 
@@ -49,7 +49,7 @@ void giveup_Update(void) {
         fades = 0.0f;
     }
 
-    CP_Color red = CP_Color_Create(255, 0, 0, 255);
+    //CP_Color red = CP_Color_Create(255, 0, 0, 255);
     CP_Settings_TextSize(65.0f);
     CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
     if (CP_Input_MouseClicked() == 1) {
@@ -59,7 +59,7 @@ void giveup_Update(void) {
     if (fades > 0.0f) {
         CP_Settings_RectMode(CP_POSITION_CORNER);
         CP_Settings_Fill(CP_Color_Create(255, 50, 50, ((int)fades)));
-        CP_Graphics_DrawRect(0.0f, 0.0f, CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
+        CP_Graphics_DrawRect(0.0f, 0.0f, (float)CP_System_GetWindowWidth(), (float)CP_System_GetWindowHeight());
 
     }
 }
