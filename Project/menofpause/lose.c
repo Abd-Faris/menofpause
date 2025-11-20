@@ -55,12 +55,10 @@ void lose_Update(void) {
         fade = 0.0f;
     }
 
-    
-
     CP_Settings_TextSize(65.0f);
-    CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);
+    CP_Font_DrawText("click anywhere to go back to level menu", 800, 600);
     if (CP_Input_MouseClicked() == 1) {
-        CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
+        CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
     }
 
     if (fade > 0.0f) {
