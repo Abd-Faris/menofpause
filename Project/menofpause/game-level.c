@@ -25,7 +25,6 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 // ------------------------------------ MAP -------------------------------- //
 void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	int x, y, xo, yo;
-	float szX, szY;
 
 	levelwall = CP_Image_Load("Assets/graphics/wall_2.png");
 	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
@@ -55,16 +54,16 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 			7 - checkpoint
 			*/
 			//default background
-			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+			CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 			switch (map[(y * *mapX + x)]) {
 			case 0: //playable area
 				break;
 			case 1: //wall
-				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				CP_Image_Draw(levelwall, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 				break;
 
 			default://defaults to playable area
-				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 				break;
 			}
 
@@ -103,29 +102,29 @@ void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
 
 			//SEE LEVELS_VAR FOR TYPE ENUM
 			//default background
-			CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+			CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 			switch (map[y * *mapX + x]) {
 			case ground: //playable area
 				break;
 			case wall: //wall
-				CP_Image_Draw(levelwall, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				CP_Image_Draw(levelwall, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 				break;
 			
 			case gate: //lock over playable area
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(lock, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				CP_Image_Draw(lock, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
 				break;
 			case end: //endpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(endpoint, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				CP_Image_Draw(endpoint, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
 				//CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
 				break;
 			case checkpoint: //checkpoint
 				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(checkpoint1, xo + *mapS / 2, yo + *mapS / 2, szX, szY, 255);
+				CP_Image_Draw(checkpoint1, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
 				break;			
 			default://defaults to playable area
-				CP_Image_Draw(levelbg, xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS, 255);
+				CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 				break;
 			}
 			
@@ -152,7 +151,7 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 	if (!(key->print)) return;
 
 	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
-	float tileS = *mapS;
+	float tileS = (float)*mapS;
 	float playerS = 70.0f * (tileS / 100.0f);
 	//check if player intersect key
 	if (collide(player->x, player->y, playerS, playerS, key->x, key->y, szX, szY)) {
@@ -199,7 +198,7 @@ void drawcheckpoint(struct Position* end, int* mapS) {
 // --------------------------------- PORTALS ------------------------------- //
 
 void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, int* cooldown) {
-	
+
 	//load sprites and size
 	float szX = 150.0f * (mapS / 100.0f), szY = 150.0f * (mapS / 100.0f);
 	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
@@ -210,7 +209,7 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 	float dt = CP_System_GetDt();
 	totalelapsed += dt;
 	//subtract dt from cooldown if more than 0
-	if (*cooldown > 0) *cooldown -= dt;
+	if ((float)*cooldown > 0) (float)*cooldown -= dt;
 
 
 	//cycles and prints each portal
@@ -218,16 +217,16 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		//portal animation
 		switch ((int)totalelapsed % 4) {
 		case 0: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, szX, szY, 255); break;
-		case 1: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93 * szX), (0.93 * szY), 255); break;
-		case 2: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, (0.86 * szX), (0.86 * szY), 255); break;
-		case 3: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93 * szX), (0.93 * szY), 255); break;
+		case 1: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93f * szX), (0.93f * szY), 255); break;
+		case 2: CP_Image_Draw(portalpng, port[i].position.x, port[i].position.y, (0.86f * szX), (0.86f * szY), 255); break;
+		case 3: CP_Image_Draw(portalpng2, port[i].position.x, port[i].position.y, (0.93f * szX), (0.93f * szY), 255); break;
 		}
 		//portal animation
 		switch ((int)totalelapsed % 4) {
 		case 0: CP_Image_Draw(portalpng, port[i].destination.x, port[i].destination.y, szX, szY, 255); break;
-		case 1: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93 * szX), (0.93 * szY), 255); break;
-		case 2: CP_Image_Draw(portalpng, port[i].destination.x, port[i].destination.y, (0.86 * szX), (0.86 * szY), 255); break;
-		case 3: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93 * szX), (0.93 * szY), 255); break;
+		case 1: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93f * szX), (0.93f * szY), 255); break;
+		case 2: CP_Image_Draw(portalpng, port[i].destination.x, port[i].destination.y, (0.86f * szX), (0.86f * szY), 255); break;
+		case 3: CP_Image_Draw(portalpng2, port[i].destination.x, port[i].destination.y, (0.93f * szX), (0.93f * szY), 255); break;
 		}
 
 		float playerS = 70.0f * (mapS / 100.0f);
@@ -245,7 +244,7 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 		}
 		else continue;
 		//sets cooldown to 3 seconds
-		*cooldown = 90.0f;
+		(float)*cooldown = 90.0f;
 	}
 }
 
@@ -282,18 +281,18 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
 		CP_Settings_Fill(blur);
 		CP_Graphics_DrawRect(800, 450, 1600, 900);
-		CP_Settings_NoFill;
+		CP_Settings_NoFill();
 		CP_Settings_Fill(grey);
 		CP_Graphics_DrawRect(800, 450, 500, 750);
 		CP_Image_Draw(pausebg, 800, 450, 500, 750, 255);
-		CP_Settings_NoFill;
+		CP_Settings_NoFill();
 
 		CP_Image_Draw(button, 800, 300, 375, 150, 255);
 		
 		CP_Image_Draw(button, 800, 600, 375, 150, 255);
 
-		CP_Settings_NoFill;
-		CP_Settings_NoStroke;
+		CP_Settings_NoFill();
+		CP_Settings_NoStroke();
 
 
 		if (IsAreaClicked(800, 300, 375, 150, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
@@ -315,7 +314,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 		CP_Font_DrawText("Back to level", 800, 305);
 		CP_Font_DrawText("Give Up", 800, 605);
-		CP_Settings_NoFill;
+		CP_Settings_NoFill();
 
 		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = FALSE;
@@ -327,7 +326,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		}
 	}
 
-
+	return 0;
 }
 
 // ----------------------------------- COMPUTATION -------------------------------- //
@@ -336,16 +335,16 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
 	//determine left right up down limit for A
 	int aleft, aright, aup, adown;
-	aleft  = ax - (asizex / 2.0f);
-	aright = ax + (asizex / 2.0f);
-	aup    = ay - (asizex / 2.0f);
-	adown  = ay + (asizex / 2.0f);
+	aleft  = (int)(ax - (asizex / 2.0f));
+	aright = (int)(ax + (asizex / 2.0f));
+	aup    = (int)(ay - (asizex / 2.0f));
+	adown  = (int)(ay + (asizex / 2.0f));
 	//determine left right up down limit for B
 	int bleft, bright, bup, bdown;
-	bleft  = bx - (bsizex / 2.0f);
-	bright = bx + (bsizex / 2.0f);
-	bup    = by - (bsizex / 2.0f);
-	bdown  = by + (bsizex / 2.0f);
+	bleft  = (int)(bx - (bsizex / 2.0f));
+	bright = (int)(bx + (bsizex / 2.0f));
+	bup    = (int)(by - (bsizex / 2.0f));
+	bdown  = (int)(by + (bsizex / 2.0f));
 
 	//booleans to check for intersection in separate coords
 	int intersectx, intersecty;
