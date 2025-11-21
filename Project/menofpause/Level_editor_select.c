@@ -78,7 +78,7 @@ void Level_editor_select_Update(void)
 			freeMusic();
 			strcpy_s(mapfilename, Max_character,"Maps/maptest1.txt");
 			if (levelstate == edit) {
-				CP_Engine_SetNextGameState(Level_Menu_Size_Init, Level_Menu_Size_Update, Level_Menu_Size_Exit); // go to game state
+				CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 			}
 			else if (levelstate == tester) {
 				CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit);
@@ -89,7 +89,7 @@ void Level_editor_select_Update(void)
 			freeMusic();
 			strcpy_s(mapfilename, Max_character, "Maps/maptest2.txt");
 			if (levelstate == edit) {
-				CP_Engine_SetNextGameState(Level_Menu_Size_Init, Level_Menu_Size_Update, Level_Menu_Size_Exit); // go to game state
+				CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 			}
 			else if (levelstate == tester) {
 				CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit);
@@ -99,7 +99,7 @@ void Level_editor_select_Update(void)
 			freeMusic();
 			strcpy_s(mapfilename, Max_character, "Maps/maptest3.txt");
 			if (levelstate == edit) {
-				CP_Engine_SetNextGameState(Level_Menu_Size_Init, Level_Menu_Size_Update, Level_Menu_Size_Exit); // go to game state
+				CP_Engine_SetNextGameState(Level_editor_Init, Level_editor_Update, Level_editor_Exit); // go to game state
 			}
 			else if (levelstate == tester) {
 				CP_Engine_SetNextGameState(Level_Test_Init, Level_Test_Update, Level_Test_Exit);

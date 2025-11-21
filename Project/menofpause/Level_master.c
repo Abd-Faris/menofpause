@@ -31,7 +31,7 @@ int inttime;
 int min;
 int levelstate = none;
 //char mapfilename[Max_character];
-char mapfilename[Max_character]= "Maps/maptest.txt";
+char mapfilename[Max_character];
 float currentElapsedTime;
 static float totalElapsedTime = 0;
 #define time_limit 601.0f
