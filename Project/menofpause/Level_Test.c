@@ -24,11 +24,11 @@ struct enemy enemyinfo[Max_entity];
 
 void Level_Test_Init(void)
 {
-	FILE* mapfile = fopen("Maps/map11.txt", "r");  //change number beside map for levels
+	FILE* mapfile = fopen(mapfilename, "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
 	fclose(mapfile);
 
-	mapS0 = 50;
+	mapS0 = 100;
 	mapX0 = 1600 / mapS0;
 	mapY0 = 900 / mapS0;
 
@@ -177,6 +177,7 @@ void Level_Test_Update(void)
 	{
 		reset_game();
 		//player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerKeys0);
+		levelstate = none;
 		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit); // go to game state
 	}
 

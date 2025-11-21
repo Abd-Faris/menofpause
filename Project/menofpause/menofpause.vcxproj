@@ -115,6 +115,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="Level_8.c" />
     <ClCompile Include="Level_9.c" />
     <ClCompile Include="Level_editor.c" />
+    <ClCompile Include="Level_editor_select.c" />
     <ClCompile Include="Level_master.c" />
     <ClCompile Include="Level_Menu.c" />
     <ClCompile Include="Level_Size_Menu.c" />

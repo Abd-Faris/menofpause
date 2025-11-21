@@ -35,8 +35,13 @@ struct collision {	//struct
 enum {
 	Max_entity = 100,
 	MAX_MAP_SIZE = 1000,
+	Max_character = 19,
 };
-
+enum levelstate{
+	none =0,
+	edit =1,
+	tester =2,
+};
 enum state {
 	ground,		//0
 	wall,		//1
@@ -67,4 +72,6 @@ extern struct obj userinfo, gateinfo[Max_entity], endinfo;
 extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity],spawnpos;
 extern struct Portal portalinfo[Max_entity];
 extern struct enemy enemyinfo[Max_entity];
-//player pos extern
+//mapfile extern
+extern char mapfilename[Max_character];
+extern int levelstate;

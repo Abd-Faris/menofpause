@@ -418,7 +418,7 @@ void Level_editor_Init(void) {
 	//Fill array with walls
 	for (y = 0; y < mapY; y++) {
 		for (x = 0; x < mapX; x++) {
-			map[(y * mapX + x)]=wall;
+			map[(y * mapX + x)]=ground;
 		}
 	}
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
@@ -437,13 +437,13 @@ void Level_editor_Init(void) {
 }
 
 void Level_editor_Update(void) {
-	
+	int x = 0, y = 0;
 	CP_Image_Draw(bg, 800.0f, 450.0f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 
 	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
 		int Rx = 0;
 		int Ry = 0;
-		FILE* mapfile = fopen("Maps/map14.txt", "r");
+		FILE* mapfile = fopen(mapfilename, "r");
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 
@@ -456,7 +456,20 @@ void Level_editor_Update(void) {
 		}
 		loaded = 1;
 	}
-
+	for (y = 0; y < mapY; y++) {
+		if (y == 0 || y == mapY - 1) {
+			for (x = 0; x < mapX; x++) {
+				map[(y * mapX + x)] = wall;
+			}
+		}
+		else {
+			for (x = 0; x < mapX; x++) {
+				if (x == 0 || x == mapX - 1) {
+					map[(y * mapX + x)] = wall;
+				}
+			}
+		}
+	}
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
 	CP_Color outline = CP_Color_Create(200,200, 200, 255);
 	CP_Color blue = CP_Color_Create(0, 100, 255, 255);
@@ -525,16 +538,17 @@ void Level_editor_Update(void) {
 	CP_Settings_NoFill();
 	
 
-	if (CP_Input_KeyDown(KEY_S)) {
-		FILE* mapfile = fopen("Maps/map14.txt", "w");
+	if (CP_Input_KeyDown(KEY_S) && tempcount[1] % 2 == 0) {
+		FILE* mapfile = fopen(mapfilename, "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
-	if (CP_Input_KeyDown(KEY_Q)) {
-			FILE* mapfile = fopen("Maps/map14.txt", "w");
+	if (CP_Input_KeyDown(KEY_Q) && tempcount[1]%2 == 0) {
+			FILE* mapfile = fopen(mapfilename, "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
-			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);;
+			levelstate = none;
+			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
 	}
 	
 }

@@ -18,13 +18,18 @@ void Level_Menu_Size_Init(void);
 void Level_Menu_Size_Update(void);
 void Level_Menu_Size_Exit(void);
 
+//Level_Menu_Size
+void Level_editor_select_Init(void);
+void Level_editor_select_Update(void);
+void Level_editor_select_Exit(void);
+
 //Level_editor.c
 void Level_editor_Init(void);
 void Level_editor_Update(void);
 void Level_editor_Exit(void);
 
 //game-level.c - DRAWING
-void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
+//void lock_collide(CP_Vector* player1, int mapS, int map[], int mapX, int* playerKeys);
 void drawmap(int map[], int* mapX, int* mapY, int* mapS);
 void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS);
 void drawkey(CP_Vector* key, int* mapS);
