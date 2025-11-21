@@ -423,6 +423,7 @@ void Level_editor_Init(void) {
 	}
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+	bg = CP_Image_Load("Assets/graphics/mainmenubg.png");
 
 
 	wallbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * buttonscale); // vector of button 1
@@ -544,7 +545,7 @@ void Level_editor_Update(void) {
 		fclose(mapfile);
 	}
 	if (CP_Input_KeyDown(KEY_Q) && tempcount[1]%2 == 0) {
-			FILE* mapfile = fopen(mapfilename, "w");
+		FILE* mapfile = fopen(mapfilename, "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 			fclose(mapfile);
 			levelstate = none;

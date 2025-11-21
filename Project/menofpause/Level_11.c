@@ -36,7 +36,7 @@ void Level_11_Init(void)
 	// ---------INITIALISES VARIABLES--------------------------------------- //
 
 	//	Resets Map Scale, Initialises number of tiles in X and Y directions
-	mapS = 50;
+	mapS = 100;
 	mapX = 1600 / mapS;
 	mapY = 900 / mapS;
 

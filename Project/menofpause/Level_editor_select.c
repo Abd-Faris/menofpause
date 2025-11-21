@@ -112,4 +112,5 @@ void Level_editor_select_Update(void)
 }
 
 void Level_editor_select_Exit(void){
+	CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255));
 }
