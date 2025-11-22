@@ -197,11 +197,9 @@ void Level_12_Update(void)
 
 	// ------------------------------DRAW TEXTS----------------------------- //
 
+	CP_Settings_TextSize(35.0f);
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("NOW TRY THIS.....", 200, 700);
-
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("CHECKPOINT!", 1250, 580);
+	CP_Font_DrawText("NOW TRY THIS.....", 200, 700);	
 
 	level_display();
 

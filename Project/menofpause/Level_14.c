@@ -199,6 +199,9 @@ void Level_14_Update(void)
 
 	level_display();
 
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("MORE PORTALS MEANS MORE FUN... RIGHT?", 800, 450);
+
 	// -----------------------------COMPUTATION----------------------------- //
 
 	//	Detect Player-Endpoint Collision to trigger next level

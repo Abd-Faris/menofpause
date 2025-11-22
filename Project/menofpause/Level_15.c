@@ -200,7 +200,9 @@ void Level_15_Update(void)
 	level_display();
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("TRICKY ISNT IT? >:)", 300, 450);
+	CP_Font_DrawTextBox("GOOD JOB COMING THIS FAR....", 100, 400, 300);
+	CP_Font_DrawTextBox("NOW BEAT THIS AND GLOOMY ESCAPES ! ! ", 100, 650, 300);
+
 
 	// -----------------------------COMPUTATION----------------------------- //
 
