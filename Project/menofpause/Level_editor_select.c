@@ -28,9 +28,9 @@ void Level_editor_select_Init(void)
 
 	CP_Settings_TextSize(CP_System_GetWindowWidth() / 25.0f); // text size
 
-	map1button = CP_Vector_Set(1340, 225);
-	map2button = CP_Vector_Set(1340, 450);
-	map3button = CP_Vector_Set(1340, 675);
+	map1button = CP_Vector_Set(800, 225);
+	map2button = CP_Vector_Set(800, 450);
+	map3button = CP_Vector_Set(800, 675);
 	buttonheight = 200;
 	buttonwidth = 500;
 }
