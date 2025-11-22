@@ -16,6 +16,7 @@ int diff = 0, lives = 0;
 int die = 0;
 struct Position home = {0, 0};
 extern CP_Sound bgmusic;
+CP_Image showlevel;
 
 int mapX =0, mapY=0, mapS=100;
 int map[MAX_MAP_SIZE] = { 0 };
@@ -84,12 +85,16 @@ void level_select(void) {
 		CP_Engine_SetNextGameState(Level_9_Init, Level_9_Update, Level_9_Exit); break;
 	case 101: //level 10
 		CP_Engine_SetNextGameState(Level_10_Init, Level_10_Update, Level_10_Exit); break;
-	case 111: //level 10
+	case 111: //level 11
 		CP_Engine_SetNextGameState(Level_11_Init, Level_11_Update, Level_11_Exit); break;
-	case 121: //level 10
+	case 121: //level 12
 		CP_Engine_SetNextGameState(Level_12_Init, Level_12_Update, Level_12_Exit); break;
-	case 131: //level 10
+	case 131: //level 13
 		CP_Engine_SetNextGameState(Level_13_Init, Level_13_Update, Level_13_Exit); break;
+	case 141: //level 14
+		CP_Engine_SetNextGameState(Level_14_Init, Level_14_Update, Level_14_Exit); break;
+	case 151: //level 15
+		CP_Engine_SetNextGameState(Level_15_Init, Level_15_Update, Level_15_Exit); break;
 	default: //default case
 		// cuts bg music
 		CP_Sound_Free(bgmusic);
@@ -184,6 +189,18 @@ void difficulty(int game_diff) {
 
 int game_difficulty(void) {
 	return diff;
+}
+
+void level_display(void) {
+	//load asset
+	showlevel = CP_Image_Load("Assets/graphics/levels.png");
+
+	//display level
+	CP_Image_Draw(showlevel, 1500, 860, 150, 60, 255);
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+	char buffer[255] = { 0 };
+	sprintf_s(buffer, 255, "LEVEL %d", screen / 10);
+	CP_Font_DrawText(buffer, 1500, 865);
 }
 
 void death_count(void) {

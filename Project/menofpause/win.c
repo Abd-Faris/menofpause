@@ -7,6 +7,7 @@
 
 extern int die, inttime, min;
 CP_Vector text;
+CP_Sound winSFX = NULL;
 CP_Font myFont;
 float fader;
 extern CP_Sound bgmusic;
@@ -19,6 +20,10 @@ void win_Init(void) {
 
     // cuts bg music
     CP_Sound_Free(bgmusic);
+
+    //music assets
+    winSFX = CP_Sound_Load("Assets/music/win.wav");
+    CP_Sound_Play(winSFX);
 
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));

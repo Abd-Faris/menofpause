@@ -197,9 +197,13 @@ void Level_12_Update(void)
 
 	// ------------------------------DRAW TEXTS----------------------------- //
 
-	CP_Image_Draw(showlevel, 1500, 860, 150, 60, 255);
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("LEVEL 10", 1500, 865);
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("NOW TRY THIS.....", 200, 700);
+
+	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	CP_Font_DrawText("CHECKPOINT!", 1250, 580);
+
+	level_display();
 
 	// -----------------------------COMPUTATION----------------------------- //
 

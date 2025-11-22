@@ -56,6 +56,7 @@ void difficulty(int game_diff);
 int game_difficulty(void);
 void timer(void);
 void death_count(void);
+void level_display(void);
 
 //Level_Test.c
 void Level_Test_Init(void);
@@ -126,3 +127,13 @@ void Level_12_Exit(void);
 void Level_13_Init(void);
 void Level_13_Update(void);
 void Level_13_Exit(void);
+
+//Level_14.c
+void Level_14_Init(void);
+void Level_14_Update(void);
+void Level_14_Exit(void);
+
+//Level_15.c
+void Level_15_Init(void);
+void Level_15_Update(void);
+void Level_15_Exit(void);

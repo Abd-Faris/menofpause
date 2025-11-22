@@ -195,12 +195,7 @@ void Level_3_Update(void)
 
 	// ------------------------------DRAW TEXTS----------------------------- //
 
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawTextBox("GET TO THE BLUE CHECKPOINT TO SET YOUR SPAWNPOINT!", 700, 400, 200);
-
-	CP_Image_Draw(showlevel, 1500, 860, 150, 60, 255);
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("LEVEL 3", 1500, 865);
+	level_display();
 
 	// -----------------------------COMPUTATION----------------------------- //
 
