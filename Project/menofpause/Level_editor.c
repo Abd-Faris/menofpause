@@ -39,7 +39,6 @@ void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vec
 	CP_Settings_Fill(textC);
 	CP_Font_DrawText(text, position.x, position.y - 30);
 	CP_Settings_NoFill();
-
 }
 
 void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
@@ -86,6 +85,12 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 	else {
 
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_RIGHT) || CP_Input_MouseDragged(MOUSE_BUTTON_RIGHT)) {
+			if (map[(y * *mapX + x)] == key) {
+				tempcount[2] = 0;
+			}
+			if (map[(y * *mapX + x)] == gate) {
+				tempcount[3] = 0;
+			}
 			if (map[(y * *mapX + x)] == end) {
 				tempcount[4] = 0;
 			}
@@ -93,10 +98,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 				tempcount[0] = 0;
 			}
 			if (map[(y * *mapX + x)]/100 == portal) {
-				
 				--tempcount[1];
-				
-				
 			}
 			
 			map[(y * *mapX + x)] = ground;
@@ -104,6 +106,12 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 
 		if (*num == wall) {
 			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
@@ -118,7 +126,13 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 		}
 		if (*num == user) {
 			if ((tempcount[0] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				if (map[(y * *mapX + x)] == 6) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
+				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
 				if ((map[(y * *mapX + x)] / 100) == portal) {
@@ -132,7 +146,13 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 			}
 		}
 		if (*num == gate) {
-			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+			if ((tempcount[3] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
@@ -142,13 +162,17 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 				if (map[(y * *mapX + x)] / 100 == portal) {
 					--tempcount[1];
 				}
+				tempcount[3] += 1;
 				map[(y * *mapX + x)] = gate;
 			}
 		}
 		if (*num == key) {
-			if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT)) {
+			if ((tempcount[2] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
 				}
 				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
@@ -156,11 +180,18 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 				if (map[(y * *mapX + x)] / 100 == portal) {
 					--tempcount[1];
 				}
+				tempcount[2] += 1;
 				map[(y * *mapX + x)] = key;
 			}
 		}
 		if (*num == enemy) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
@@ -198,8 +229,14 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 		}
 		if (*num == checkpoint) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
 				}
 				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
@@ -212,7 +249,12 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 		}
 		if (*num == portal) {
 			if ((CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
-				
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
 				if (map[(y * *mapX + x)] == end) {
 					tempcount[4] = 0;
 				}
@@ -231,11 +273,14 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 		}
 		if (*num == end) {
 			if ((tempcount[4] == 0) && (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) || CP_Input_MouseDragged(MOUSE_BUTTON_LEFT))) {
+				if (map[(y * *mapX + x)] == key) {
+					tempcount[2] = 0;
+				}
+				if (map[(y * *mapX + x)] == gate) {
+					tempcount[3] = 0;
+				}
 				if (map[(y * *mapX + x)] == user) {
 					tempcount[0] = 0;
-				}
-				if ((map[(y * *mapX + x)] / 100) == portal) {
-					--tempcount[1];
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
 					--tempcount[1];
@@ -439,6 +484,7 @@ void Level_editor_Init(void) {
 
 void Level_editor_Update(void) {
 	int x = 0, y = 0;
+	char counttext[16] = { 0 };
 	CP_Image_Draw(bg, 800.0f, 450.0f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 
 	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
@@ -538,6 +584,21 @@ void Level_editor_Update(void) {
 	CP_Font_DrawText("Warning: remove all portals placed after portal that want to be removed", 800, 850);
 	CP_Settings_NoFill();
 	
+	sprintf_s(counttext, 16, "%d", tempcount[0]);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(counttext, userbutton.x, userbutton.y);
+	
+	sprintf_s(counttext, 16, "%d", tempcount[2]);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(counttext, keybutton.x, keybutton.y);
+
+	sprintf_s(counttext, 16, "%d", tempcount[3]);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(counttext, gatebutton.x, gatebutton.y);
+
+	sprintf_s(counttext, 16, "%d", tempcount[4]);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
 
 	if (CP_Input_KeyDown(KEY_S) && tempcount[1] % 2 == 0) {
 		FILE* mapfile = fopen(mapfilename, "w");
