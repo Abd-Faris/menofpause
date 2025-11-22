@@ -587,6 +587,10 @@ void Level_editor_Update(void) {
 	sprintf_s(counttext, 16, "%d", tempcount[0]);
 	CP_Settings_Fill(black);
 	CP_Font_DrawText(counttext, userbutton.x, userbutton.y);
+
+	sprintf_s(counttext, 16, "%d", tempcount[1]);
+	CP_Settings_Fill(black);
+	CP_Font_DrawText(counttext, portalbutton.x, portalbutton.y);
 	
 	sprintf_s(counttext, 16, "%d", tempcount[2]);
 	CP_Settings_Fill(black);
@@ -599,6 +603,44 @@ void Level_editor_Update(void) {
 	sprintf_s(counttext, 16, "%d", tempcount[4]);
 	CP_Settings_Fill(black);
 	CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
+
+	CP_Settings_Fill(outline);
+	CP_Graphics_DrawRect(45, 855, 80, 80); //easy button
+	CP_Settings_NoFill();
+
+	CP_Settings_Fill(black);
+	CP_Font_DrawText("i", 47, 858);
+
+	if (IsAreaClicked(45, 855,80, 80, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+		CP_Settings_Fill(outline);
+		CP_Graphics_DrawRect(790, 450, 1300, 855); //easy button
+		CP_Settings_NoFill();
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 1 or click here to put walls", 800, wallbutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 2 or click here to put players", 800, userbutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 3 or click here to put gate", 800, gatebutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 4 or click here to put key", 800, keybutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 5 or click here to put enemy", 800, enemybutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 6 or click here to put portal", 800, portalbutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 7 or click here to put checkpoint", 800, checkpointbutton.y);
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Press 8 or click here to put exit", 800, endbutton.y);
+
+	}
 
 	if (CP_Input_KeyDown(KEY_S) && tempcount[1] % 2 == 0) {
 		FILE* mapfile = fopen(mapfilename, "w");
