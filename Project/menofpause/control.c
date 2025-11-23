@@ -3,7 +3,7 @@
 // File:	control.c
 // Authors:	[Men of Pause]
 // Brief:	This file contains the function definitions involved in player 
-//			movement and collision.
+//			movement and player-asset collision.
 // 
 // ------------------------------------------------------------------------- //
 
@@ -14,6 +14,8 @@
 #include "Levels_Var.h" //structs and enums
 
 CP_Image playeridle, playerup, playerdown, playerleft, playerright;
+CP_Sound chkptSFX;
+int cp_bool = 1;
 
 // ------COMPUTATION-------------------------------------------------------- //
 
@@ -116,7 +118,10 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 	if (map[B_y * mapX + L_x] == checkpoint) ++hit_cp;
 
 	//end function computation if less than 1 corner intersect
-	if (hit_cp < 1) return;
+	if (hit_cp < 1) {
+		cp_bool = 1;
+		return;
+	}
 	//set player home to x and y of cp
 	//B_y * tileS
 	//R_x * tileS
@@ -136,7 +141,12 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 		home->x = L_x * tileS + (tileS / 2);
 		home->y = B_y * tileS + (tileS / 2);
 	}
-
+	if (cp_bool) {
+		cp_bool = 0;
+		//play sfx
+		chkptSFX = CP_Sound_Load("Assets/sfx/chkpt.wav");
+		CP_Sound_Play(chkptSFX);
+	}
 }
 
 // ~ Brief:	Detects if the player collides with the endpoint. Triggers the next

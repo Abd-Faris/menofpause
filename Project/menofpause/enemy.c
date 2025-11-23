@@ -5,6 +5,7 @@
 #include <stdio.h>
 
 CP_Image enemyup, enemydown, enemyright, enemyleft;
+CP_Sound dieSFX = NULL;
 
 struct enemy {
 	int x;
@@ -172,6 +173,9 @@ int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	// Check overlap along x and y axes
 	if (fabs(player->x - pos->x) <= (halfA + halfB) &&
 		fabs(player->y - pos->y) <= (halfA + halfB)) {
+		//play sfx
+		dieSFX = CP_Sound_Load("Assets/sfx/die.wav");
+		CP_Sound_Play(dieSFX);
 		return 1; // Collision detected
 	}
 	else {
