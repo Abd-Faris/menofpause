@@ -31,7 +31,6 @@ int playerkeys = 0;
 int inttime;
 int min;
 int levelstate = none;
-//char mapfilename[Max_character];
 char mapfilename[Max_character];
 float currentElapsedTime;
 static float totalElapsedTime = 0;
@@ -41,6 +40,10 @@ int time_running = 1;
 int minutes = 0;
 int seconds = 0;
 
+struct obj userinfo, gateinfo[Max_entity], endinfo;
+struct Position keyinfo[Max_entity], checkpointinfo[Max_entity], spawnpos;
+struct Portal portalinfo[Max_entity];
+struct enemy enemyinfo[Max_entity];
 
 //declarations (we need this trust me frfr)
 void level_select(void);

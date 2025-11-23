@@ -67,6 +67,7 @@ extern int checkpointcount;
 extern int portalcount;
 extern int playerkeys;
 
+
 //asset externs
 extern struct obj userinfo, gateinfo[Max_entity], endinfo;
 extern struct Position keyinfo[Max_entity], checkpointinfo[Max_entity],spawnpos;

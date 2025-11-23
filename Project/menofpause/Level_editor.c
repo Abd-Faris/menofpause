@@ -1,3 +1,10 @@
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	Level_editor.c
+// Authors:	[Men of Pause]
+// Brief:	This file contains Level editor
+// 
+// ------------------------------------------------------------------------- //
+
 #include "cprocessing.h"
 #include "control.h"
 #include "enemy.h"

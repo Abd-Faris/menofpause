@@ -96,7 +96,6 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\Level-14.c" />
     <ClCompile Include="control.c" />
     <ClCompile Include="credits.c" />
     <ClCompile Include="enemy.c" />
