@@ -61,7 +61,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 	// create variables used to find location of object in array
 	int x = 0, y = 0;
 	// checks the mouse location and assign x and y for finding index, only use in available area
-	if ((CP_Input_GetMouseX() >= 0 && CP_Input_GetMouseX() <= (*mapS * *mapX)) && (CP_Input_GetMouseY() >= 0 && CP_Input_GetMouseY() <= (*mapS * *mapY))) {
+	if ((CP_Input_GetMouseX() >= *mapS && CP_Input_GetMouseX() <= ((*mapS * *mapX)- *mapS)) && (CP_Input_GetMouseY() >= *mapS && CP_Input_GetMouseY() <= ((*mapS * *mapY))- *mapS)) {
 		x = (int)CP_Input_GetMouseX() / (int)*mapS;
 		y = (int)CP_Input_GetMouseY() / (int)*mapS;
 	}
@@ -788,43 +788,51 @@ void Level_editor_Update(void) {
 	
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
 	CP_Settings_Fill(white);
-	CP_Font_DrawText("<-- hover over for information", 100, 858);
+	CP_Font_DrawText("<-- Hover over for information", 100, 858);
 
 	if (IsAreaClicked(45, 855,80, 80, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_RIGHT, CP_TEXT_ALIGN_V_BASELINE);
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 		CP_Settings_Fill(outline);
 		CP_Graphics_DrawRect(790, 450, 1300, 855); //easy button
 		CP_Settings_NoFill();
 
+		
+
+		CP_Settings_TextSize(40.0f);
+		CP_Settings_Fill(red);
+		CP_Font_DrawText("Right-click to delete, border wall is permanent", 800, wallbutton.y-10);
+
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_RIGHT, CP_TEXT_ALIGN_V_BASELINE);
+
 		CP_Settings_TextSize(30.0f);
 		CP_Settings_Fill(red);
-		CP_Font_DrawText("WARNING FOR PORTALS: only remove most recently placed pair of portals", 1420, portalbutton.y + 40);
+		CP_Font_DrawText("WARNING FOR PORTALS: only remove most recently placed pair of portals", 1420, portalbutton.y + 70);
 		CP_Settings_NoFill();
 
 		CP_Settings_TextSize(40.0f);
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 1 or click here to put walls ----------------->", 1420, wallbutton.y);
+		CP_Font_DrawText("Press 1 or click here to put walls ----------------->", 1420, wallbutton.y+30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 2 or click here to put players ----------------->", 1420, userbutton.y);
+		CP_Font_DrawText("Press 2 or click here to put players ----------------->", 1420, userbutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 3 or click here to put gate ----------------->", 1420, gatebutton.y);
+		CP_Font_DrawText("Press 3 or click here to put gate ----------------->", 1420, gatebutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 4 or click here to put key ----------------->", 1420, keybutton.y);
+		CP_Font_DrawText("Press 4 or click here to put key ----------------->", 1420, keybutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 5 or click here to put enemy ----------------->", 1420, enemybutton.y);
+		CP_Font_DrawText("Press 5 or click here to put enemy ----------------->", 1420, enemybutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 6 or click here to put portal ----------------->", 1420, portalbutton.y);
+		CP_Font_DrawText("Press 6 or click here to put portal ----------------->", 1420, portalbutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 7 or click here to put checkpoint ----------------->", 1420, checkpointbutton.y);
+		CP_Font_DrawText("Press 7 or click here to put checkpoint ----------------->", 1420, checkpointbutton.y + 30);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 8 or click here to put exit ----------------->", 1420, endbutton.y);
+		CP_Font_DrawText("Press 8 or click here to put exit ----------------->", 1420, endbutton.y + 30);
 
 	}
 
