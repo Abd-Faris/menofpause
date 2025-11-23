@@ -432,13 +432,13 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
-							amountlimit[2] += 1;
+							amountlimit[4] += 1;
 							map[(y * *mapX + x)] = end;
 						}
 					}
 				}
 				else {
-					amountlimit[2] += 1;
+					amountlimit[4] += 1;
 					map[(y * *mapX + x)] = end;
 				}
 			}
@@ -617,10 +617,22 @@ void Level_editor_Init(void) {
 	float buttonscale = 0.08f;
 	float buttongap = 0.12f;
 
-	//Fill array with enum ground
+	//Makes a border for the map (tiles unable to change)
 	for (y = 0; y < mapY; y++) {
-		for (x = 0; x < mapX; x++) {
-			map[(y * mapX + x)]=ground;
+		if (y == 0 || y == mapY - 1) {
+			for (x = 0; x < mapX; x++) {
+				map[(y * mapX + x)] = wall;
+			}
+		}
+		else {
+			for (x = 0; x < mapX; x++) {
+				if (x == 0 || x == mapX - 1) {
+					map[(y * mapX + x)] = wall;
+				}
+				else {
+					map[(y * mapX + x)] = ground;
+				}
+			}
 		}
 	}
 
@@ -688,24 +700,6 @@ void Level_editor_Update(void) {
 		}
 		loaded = 1;
 	}
-
-	//Makes a border for the map (tiles unable to change)
-	for (y = 0; y < mapY; y++) {
-		if (y == 0 || y == mapY - 1) {
-			for (x = 0; x < mapX; x++) {
-				map[(y * mapX + x)] = wall;
-			}
-		}
-		else {
-			for (x = 0; x < mapX; x++) {
-				if (x == 0 || x == mapX - 1) {
-					map[(y * mapX + x)] = wall;
-				}
-			}
-		}
-	}
-
-	
 
 	CP_Image_Draw(bg, 0.f, 0.f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
