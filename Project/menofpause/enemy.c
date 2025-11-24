@@ -141,6 +141,34 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 
 }
 
+void pauseenemy(struct enemy* pos, int mapS) {
+	
+	enemyup = CP_Image_Load("Assets/graphics/enemy up.png");
+	enemydown = CP_Image_Load("Assets/graphics/enemy down.png");
+	enemyright = CP_Image_Load("Assets/graphics/enemy right.png");
+	enemyleft = CP_Image_Load("Assets/graphics/enemy left.png");
+	CP_Settings_ImageMode(CP_POSITION_CENTER);
+	float tileS = (float)mapS;
+	float playerS = 70.0f * (tileS / 100.0f);
+
+	if (pos->movementX == 0) {
+		CP_Image_Draw(enemyright, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Right
+	}
+
+	if (pos->movementX == 1) {
+		CP_Image_Draw(enemyleft, (float)pos->x, (float)pos->y, playerS, playerS, 255); //left
+	}
+
+	if (pos->movementY == 0) {
+		CP_Image_Draw(enemydown, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Down
+	}
+
+	if (pos->movementY == 1) {
+		CP_Image_Draw(enemyup, (float)pos->x, (float)pos->y, playerS, playerS, 255); // Up
+	}
+
+}
+
 int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	
 	//float scalar = size / 100.0f;
