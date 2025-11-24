@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "control.h"
 #include "levels.h"
+#include "Levels_Var.h"
 #include <math.h>
 #include <stdio.h>
 
@@ -69,10 +70,16 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	int BR = map[B_y * mapX + R_x];
 	int BL = map[B_y * mapX + L_x];
 
+	//determine collision booleans for corners
+	//1 if hits wall [1] or hits lock [3] without key
+	int boolTR = (TR == wall) || (TR == gate);
+	int boolTL = (TL == wall) || (TL == gate);
+	int boolBR = (BR == wall) || (BR == gate);
+	int boolBL = (BL == wall) || (BL == gate);
 
 	//D MOVEMENT RIGHT
 	//if wall is present on the right of TR || BR corners
-	if (dx > 0 && (TR == 1 || BR == 1)) {
+	if (dx > 0 && (boolTR || boolBR)) {
 		//push player back to playable area
 		//(tileLength * x tiles) - half player size - 0.1f
 		pos->x = (int)((R_x * tileS) - (playerS / 2.0f) - 0.001f);
@@ -82,7 +89,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	}
 	//A MOVEMENT LEFT
 	//if wall is present on the left of TL || BL corners
-	if (dx < 0 && ((map[T_y * mapX + L_x] == 1) || (map[B_y * mapX + L_x] == 1))) {
+	if (dx < 0 && (boolTL || boolBL)) {
 		//push player back to playable area
 		pos->x = (int)(((L_x + 1) * tileS) + (playerS / 2.0f) + 0.001f);
 		//resets dx
@@ -102,7 +109,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	//resolve y axis collision using AABB
 	//S MOVEMENT DOWN
 	//if wall is present in front of BL || BR corners
-	if (dy > 0 && ((map[B_y * mapX + L_x] == 1) || (map[B_y * mapX + R_x] == 1))) {
+	if (dy > 0 && (boolBL || boolBR)) {
 		//push player back to playable area
 		pos->y = (int)((B_y * tileS) - (playerS / 2.0f) - 0.001f);
 		dy = 0;
@@ -112,7 +119,7 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	}
 	//W MOVEMENT UP
 	//if wall is present in front of TL || TR corners
-	if (dy < 0 && ((map[T_y * mapX + L_x] == 1) || (map[T_y * mapX + R_x] == 1))) {
+	if (dy < 0 && (boolTL || boolTR)) {
 		//push player back to playable area
 		pos->y = (int)((B_y * tileS) + (playerS / 2.0f) + 0.001f);
 		dy = 0;
@@ -122,47 +129,6 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	
 
 }
-
-/*NOT IN USE
-void enemyvert(CP_Vector *enemy, int size, int map[], int mapX, int *dir) {
-
-	CP_Color red = CP_Color_Create(255, 0, 0, 255);
-
-
-	float tileS = size;
-	float playerS = 70.0f * (tileS / 100.0f);
-
-	CP_Settings_Fill(red);
-	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(enemy->x, enemy->y, size, size);
-
-	float dt = CP_System_GetDt(); // finds deltatime
-
-	int speed = 300;
-	int mx, my, mp, mx_oP, my_oP, mx_oN, my_oN, offset;// this stuff checks if there is a tile that is white or black and resets it to starting position
-	mx = enemy->x / 100;
-	my = enemy->y / 100;
-	offset = 40;// offset is slightly more than half the palyer length
-	mx_oP = (enemy->x + offset) / 100;
-	my_oP = (enemy->y + offset) / 100;
-	mx_oN = (enemy->x - offset) / 100;
-	my_oN = (enemy->y - offset) / 100;
-	switch (*dir) {
-	case 0: 
-		if (map[my_oP * mapX + mx] != 1) {
-			enemy->y += speed * CP_System_GetDt();
-
-		}
-		else *dir = 1;
-			break;
-	case 1:
-		if (map[my_oN * mapX + mx] != 1) {
-			enemy->y -= speed * CP_System_GetDt();
-		}
-		else *dir = 0;
-		break;
-	}
-}*/
 
 int collisionenemy(CP_Vector * player,int size, struct enemy* pos) {
 	
