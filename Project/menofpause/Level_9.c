@@ -154,11 +154,7 @@ void Level_9_Update(void)
 	for (int i = 0; i < endcount; i++) {
 		drawgend(&endinfo.position, &mapS);
 	}
-	/*//	Draw Checkpoint
-	for (int i = 0; i < checkpointcount; ++i) {
-		drawcheckpoint(&checkpointinfo[i], &mapS);
-	}
-	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);*/
+	
 	//	Draw Key
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);

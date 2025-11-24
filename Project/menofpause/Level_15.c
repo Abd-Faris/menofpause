@@ -141,7 +141,6 @@ void Level_15_Update(void)
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
 	}
-	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
 	
 	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
@@ -156,6 +155,8 @@ void Level_15_Update(void)
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
 	}
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
+
 
 
 	// ------------------------------DRAW TEXTS----------------------------- //

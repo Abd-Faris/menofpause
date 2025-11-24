@@ -142,17 +142,18 @@ void Level_12_Update(void)
 	for (int i = 0; i < endcount; i++) {
 		drawgend(&endinfo.position, &mapS);
 	}
-	//	Draw Key
-	for (int i = 0; i < keycount; i++) {
-		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
-	}
-	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
-	
 	//	Draw Checkpoint
 	for (int i = 0; i < checkpointcount; ++i) {
 		drawcheckpoint(&checkpointinfo[i], &mapS);
 	}
 	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
+	//	Draw Key
+	for (int i = 0; i < keycount; i++) {
+		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
+	}
+	
+	
+	
 
 	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
@@ -167,7 +168,7 @@ void Level_12_Update(void)
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
 	}
-
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
 
 	// ------------------------------DRAW TEXTS----------------------------- //
 

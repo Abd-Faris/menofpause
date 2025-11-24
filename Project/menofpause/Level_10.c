@@ -140,7 +140,7 @@ void Level_10_Update(void)
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
 	}
-	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
+	
 	
 
 	//	Draw Enemy
@@ -150,6 +150,7 @@ void Level_10_Update(void)
 			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
 		};
 	}
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
 	//	Draw Player
 	if (usercount >= 1) {
 		if (isMenu == FALSE) {

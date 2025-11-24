@@ -163,7 +163,7 @@ void Level_11_Update(void)
 	for (int i = 0; i < keycount; i++) {
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
 	}
-	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
+	
 	//	Draw Portal
 	int portalpair = portalcount / 2;
 	for (int i = 0; i < portalpair; i++) {
@@ -184,6 +184,7 @@ void Level_11_Update(void)
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);
 		}
 	}
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
 
 
 	// ------------------------------DRAW TEXTS----------------------------- //
