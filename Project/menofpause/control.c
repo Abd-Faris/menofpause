@@ -9,10 +9,12 @@
 
 
 // ------INCLUDE FILES------------------------------------------------------ //
+
 #include "cprocessing.h"
 #include "Levels.h"		//home header file
 #include "Levels_Var.h" //structs and enums
 
+// Global Variables
 CP_Image playeridle, playerup, playerdown, playerleft, playerright, checkpointhit;
 CP_Sound chkptSFX;
 int cp_bool = 1;
@@ -23,7 +25,8 @@ int cp_bool = 1;
 //			of the corners of a square on a grid. It stores the data within the 
 //			coords to a member of the struct
 void calcCorners(struct collision *pColl, int map[], int mapX, CP_Vector* player1) {
-	//calc current corner bounds
+	
+	//determines coordinates in 2D array
 	pColl->leftX = (int)(player1->x - (pColl->playerSize / 2.0)) / pColl->tileSize;
 	pColl->rightX = (int)(player1->x + (pColl->playerSize / 2.0)) / pColl->tileSize;
 	pColl->topY = (int)(player1->y - (pColl->playerSize / 2.0)) / pColl->tileSize;
