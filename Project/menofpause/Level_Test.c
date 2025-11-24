@@ -235,4 +235,6 @@ void Level_Test_Exit(void)
 	checkpointcount = 0;
 	portalcount = 0;
 	playerkeys = 0;
+
+	CP_Sound_Free(bgTestmusic);
 }
