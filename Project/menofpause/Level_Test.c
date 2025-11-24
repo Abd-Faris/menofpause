@@ -6,19 +6,20 @@
 // ------------------------------------------------------------------------- //
 
 // ------INCLUDE FILES------------------------------------------------------ //
+#include <stdio.h>
+#include <stdlib.h>
 #include "cprocessing.h"
 #include "control.h"
 #include "enemy.h"
 #include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 // Global Variables
 int map0[MAX_MAP_SIZE] = { 0 };
 int mapS0, mapX0, mapY0;
 CP_Sound bgTestmusic = NULL;
+extern BOOL isMenu;
 int cooldown0;
 int playerKeys0;
 
@@ -179,13 +180,17 @@ void Level_Test_Update(void)
 		drawcheckpoint(&checkpointinfo[i], &mapS0);
 	}
 	cp_collide(&userinfo.position, &spawnpos, mapS0, map0, mapX0);
-	
 	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
-		enemytest(&enemyinfo[i], mapS0, map0, mapX0);
-		if (collisionenemy(&userinfo.position, mapS0, &enemyinfo[i]) == 1) {
-			player_deathtest(&userinfo.position,&spawnpos, keyinfo, keycount, &playerKeys0);
-		};
+		if (isMenu == FALSE) {
+			enemytest(&enemyinfo[i], mapS0, map0, mapX0);
+			if (collisionenemy(&userinfo.position, mapS0, &enemyinfo[i]) == 1) {
+				player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerKeys0);
+			};
+		}
+		else if (isMenu == TRUE) {
+			pauseenemy(&enemyinfo[i], mapS);
+		}
 	}
 	//	Draw Player
 	if (usercount >= 1) {
@@ -195,8 +200,13 @@ void Level_Test_Update(void)
 	// -----------------------------COMPUTATION----------------------------- //
 	levelNexttest(&userinfo.position, mapS0, map0, mapX0);
 
+	// -----------------------------ESCAPE MENU----------------------------- //
+
+	// Escape Menu
+	int exit = escape(&isMenu, &userinfo.position);
+
 	// Return to debug menu if Q is pressed
-	if (CP_Input_KeyDown(KEY_Q))
+	if (exit == 1)
 	{
 		reset_game();
 		//player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerKeys0);
