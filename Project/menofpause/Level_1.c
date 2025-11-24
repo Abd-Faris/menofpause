@@ -94,29 +94,6 @@ void Level_1_Init(void)
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
-			//	Finds and Stores Position of All Enemies
-			if ((map[(y * mapX + x)] / 100) == enemy) {
-				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
-				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
-				enemyinfo[enemycount].movementX = ((map[(y * mapX + x)] % 100)) / 10;
-				enemyinfo[enemycount].movementY = ((map[(y * mapX + x)] % 100)) % 10;
-				++enemycount;
-			}
-			//	Finds and Stores Number of Portals
-			if ((map[(y * mapX + x)] / 100) == portal) {
-				portalinfo[(map[(y * mapX + x)] % 100)].position.x = -1;
-				portalinfo[(map[(y * mapX + x)] % 100)].position.y = -1;
-				portalinfo[(map[(y * mapX + x)] % 100)].destination.x = -1;
-				portalinfo[(map[(y * mapX + x)] % 100)].destination.y = -1;
-				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
-				++portalcount;
-			}
-			//	Finds and Stores Position of All Checkpoints
-			if (map[(y * mapX + x)] == checkpoint) {
-				checkpointinfo[checkpointcount].x = (x * (float)mapS) + (float)mapS / 2;
-				checkpointinfo[checkpointcount].y = (y * (float)mapS) + (float)mapS / 2;
-				++checkpointcount;
-			}
 			//	Finds and Stores Position of Endpoint
 			if (map[(y * mapX + x)] == end) {
 				endinfo.id += 1;
@@ -127,21 +104,6 @@ void Level_1_Init(void)
 		}
 	}
 
-	//	Sets Actual Position of All Portals
-	for (int y = 0; y < mapY; y++) {//		Cycles thru Row
-		for (int x = 0; x < mapX; x++) {//	Cycles thru Column
-			if ((map[(y * mapX + x)] / 100) == portal) {
-				if (portalinfo[(map[(y * mapX + x)] % 100)].position.x == -1 && portalinfo[(map[(y * mapX + x)] % 100)].position.y == -1) {
-					portalinfo[(map[(y * mapX + x)] % 100)].position.x = (x * (float)mapS) + (float)mapS / 2;
-					portalinfo[(map[(y * mapX + x)] % 100)].position.y = (y * (float)mapS) + (float)mapS / 2;
-				}
-				else {
-					portalinfo[(map[(y * mapX + x)] % 100)].destination.x = (x * (float)mapS) + (float)mapS / 2;
-					portalinfo[(map[(y * mapX + x)] % 100)].destination.y = (y * (float)mapS) + (float)mapS / 2;
-				}
-			}
-		}
-	}
 
 	//	Initialises Player Spawn Location
 	spawnpos.x = userinfo.position.x;
@@ -174,24 +136,7 @@ void Level_1_Update(void)
 		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
 	}
 	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
-	//	Draw Portal
-	int portalpair = portalcount / 2;
-	for (int i = 0; i < portalpair; i++) {
-		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
-	}
-	//	Draw Checkpoint
-	for (int i = 0; i < checkpointcount; ++i) {
-		drawcheckpoint(&checkpointinfo[i], &mapS);
-	}
-	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
-
-	//	Draw Enemy
-	for (int i = 0; i < enemycount; i++) {
-		enemytest(&enemyinfo[i], mapS, map, mapX);
-		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
-			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
-		};
-	}
+	
 	//	Draw Player
 	if (usercount >= 1) {
 		if (isMenu == FALSE) {

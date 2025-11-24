@@ -73,28 +73,6 @@ void Level_8_Init(void)
 				userinfo.position.y = (y * (float)mapS) + (float)mapS / 2;
 				++usercount;
 			}
-			//	Finds and Stores Position of All gates
-			if (map[(y * mapX + x)] == gate) {
-				gateinfo[gatecount].id += 1;
-				gateinfo[gatecount].position.x = ((float)x * (float)mapS) + (float)mapS / (float)2;
-				gateinfo[gatecount].position.y = (y * (float)mapS) + (float)mapS / 2;
-				++gatecount;
-			}
-			//	Finds and Stores Position of All Keys
-			if (map[(y * mapX + x)] == key) {
-				keyinfo[keycount].x = (x * (float)mapS) + (float)mapS / 2;
-				keyinfo[keycount].y = (y * (float)mapS) + (float)mapS / 2;
-				keyinfo[keycount].print = 1;
-				++keycount;
-			}
-			//	Finds and Stores Position of All Enemies
-			if ((map[(y * mapX + x)] / 100) == enemy) {
-				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
-				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
-				enemyinfo[enemycount].movementX = ((map[(y * mapX + x)] % 100)) / 10;
-				enemyinfo[enemycount].movementY = ((map[(y * mapX + x)] % 100)) % 10;
-				++enemycount;
-			}
 			//	Finds and Stores Number of Portals
 			if ((map[(y * mapX + x)] / 100) == portal) {
 				portalinfo[(map[(y * mapX + x)] % 100)].position.x = -1;
@@ -147,45 +125,19 @@ void Level_8_Update(void)
 
 	//	Draw Map
 	drawmap_Wall_floor(map, &mapX, &mapY, &mapS);
-	//	Draw Lock
-	for (int i = 0; i < gatecount; i++) {
-		drawgate(&gateinfo[i].position, &mapS);
-	}
-	for (int i = 0; i < gatecount; i++) {
-		int ngx = ((int)gateinfo[i].position.x - (mapS / 2)) / mapS;
-		int ngy = ((int)gateinfo[i].position.y - (mapS / 2)) / mapS;
-		if (map[ngy * mapX + ngx] == ground) {
-			gatecount = ground;
-		}
-	}
 	//	Draw End
 	for (int i = 0; i < endcount; i++) {
 		drawgend(&endinfo.position, &mapS);
 	}
-	//	Draw Key
-	for (int i = 0; i < keycount; i++) {
-		drawkeygame(&userinfo.position, &(keyinfo[i]), &mapS, &playerkeys);
-	}
-	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
+	
 	//	Draw Portal
 	int portalpair = portalcount / 2;
 	for (int i = 0; i < portalpair; i++) {
 		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
-	//	Draw Checkpoint
-	for (int i = 0; i < checkpointcount; ++i) {
-		drawcheckpoint(&checkpointinfo[i], &mapS);
-	}
-	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
 
-	//	Draw Enemy
-	for (int i = 0; i < enemycount; i++) {
-		enemytest(&enemyinfo[i], mapS, map, mapX);
-		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
-			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
-		};
-	}
 	//	Draw Player
+	if (playerkeys) drawkeyabove(&userinfo.position, &mapS);
 	if (usercount >= 1) {
 		if (isMenu == FALSE) {
 			playerGame(&userinfo.position, mapS, map, mapX, &playerkeys);

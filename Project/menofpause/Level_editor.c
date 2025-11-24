@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// Global Variables
+// Global Variables (only used in file)
 CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,checkpointbutton, portalbutton,endbutton;
 CP_Image bg;
 
@@ -22,7 +22,7 @@ int numberstate;
 int amountlimit[5];
 /*
 amountlimit[0] player limit;
-amountlimit[1] portal limit;
+amountlimit[1] portal count;
 amountlimit[2] key limit;
 amountlimit[3] gate limit;
 amountlimit[4] exit limit;
@@ -33,6 +33,8 @@ int angle;
 int portalid;
 int deletedportal;
 int loaded;
+int enemyXm;
+int enemyYm;
 
 // ~ Brief:	Create button to select Objects
 void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, float size, char const* text) {
@@ -60,16 +62,8 @@ void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vec
 void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 	// create variables used to find location of object in array
 	int x = 0, y = 0;
-	// checks the mouse location and assign x and y for finding index, only use in available area
-	if ((CP_Input_GetMouseX() >= *mapS && CP_Input_GetMouseX() <= ((*mapS * *mapX)- *mapS)) && (CP_Input_GetMouseY() >= *mapS && CP_Input_GetMouseY() <= ((*mapS * *mapY))- *mapS)) {
-		x = (int)CP_Input_GetMouseX() / (int)*mapS;
-		y = (int)CP_Input_GetMouseY() / (int)*mapS;
-	}
-	else {
-		x = -1000;
-		y = -1000;
-	}
-	//changes which object to put depending of key pressed
+
+	//changes which object is selected depending of key pressed
 	if (CP_Input_KeyTriggered(KEY_1)) {
 		*num = wall;
 	}
@@ -95,11 +89,19 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 		*num = end;
 	}
 
-	// limit to stop numbers objects being placed when out of editor area
-	if ((y** mapX + x)<0){
-	
+	// checks the mouse location and assign x and y for finding index, only use in available area
+	if ((CP_Input_GetMouseX() >= *mapS && CP_Input_GetMouseX() <= ((*mapS * *mapX)- *mapS)) && (CP_Input_GetMouseY() >= *mapS && CP_Input_GetMouseY() <= ((*mapS * *mapY))- *mapS)) {
+		x = (int)CP_Input_GetMouseX() / (int)*mapS;
+		y = (int)CP_Input_GetMouseY() / (int)*mapS;
 	}
 	else {
+		x = -1;
+		y = -1;
+	}
+	
+
+	// Checks if mouse is within placeble area and changes values according to selected entities
+	if ((y** mapX + x)>=0){
 		// Change value of array to enum ground
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_RIGHT) || CP_Input_MouseDragged(MOUSE_BUTTON_RIGHT)) {
 			if (map[(y * *mapX + x)] == key) {
@@ -115,6 +117,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 				amountlimit[0] = 0;
 			}
 			if (map[(y * *mapX + x)] / 100 == portal) {
+			//Can only remove most recent pair of portals
 				if (amountlimit[1] % 2 == 0) {
 					if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 						--amountlimit[1];
@@ -149,6 +152,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					amountlimit[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -180,6 +184,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					amountlimit[4] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -213,6 +218,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					--amountlimit[1];
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -240,6 +246,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					amountlimit[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -269,91 +276,56 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 				if (map[(y * *mapX + x)] == user) {
 					amountlimit[0] = 0;
 				}
+				//uses angle to get values for enemy function(dictate how the enemy will move)
+				if (angle == 0) {
+					enemyXm = 3;
+					enemyYm = 1;
+				}
+				if (angle == 45) {
+					enemyXm = 0;
+					enemyYm = 1;
+				}
+				if (angle == 90) {
+					enemyXm = 0;
+					enemyYm = 3;
+				}
+				if (angle == 135) {
+					enemyXm = 0;
+					enemyYm = 0;
+				}
+				if (angle == 180) {
+					enemyXm = 3;
+					enemyYm = 0;
+				}
+				if (angle == 225) {
+					enemyXm = 1;
+					enemyYm = 0;
+				}
+				if (angle == 270) {
+					enemyXm = 1;
+					enemyYm = 3;
+				}
+				if (angle == 315) {
+					enemyXm = 1;
+					enemyYm = 1;
+				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
-							if (angle == 0) {
-								map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (1 * 1);
-							}
-							if (angle == 45) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (1 * 1);
-							}
-							if (angle == 90) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (3 * 1);
-							}
-							if (angle == 135) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (0 * 1);
-							}
-							if (angle == 180) {
-								map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (0 * 1);
-							}
-							if (angle == 225) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (0 * 1);
-							}
-							if (angle == 270) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (3 * 1);
-							}
-							if (angle == 315) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (1 * 1);
-							}
+							map[(y * *mapX + x)] = (enemy * 100) + (enemyXm * 10) + (enemyYm * 1);
 						}
 					}
 					else {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 1)) {
 							--amountlimit[1];
-							if (angle == 0) {
-								map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (1 * 1);
-							}
-							if (angle == 45) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (1 * 1);
-							}
-							if (angle == 90) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (3 * 1);
-							}
-							if (angle == 135) {
-								map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (0 * 1);
-							}
-							if (angle == 180) {
-								map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (0 * 1);
-							}
-							if (angle == 225) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (0 * 1);
-							}
-							if (angle == 270) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (3 * 1);
-							}
-							if (angle == 315) {
-								map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (1 * 1);
-							}
+							map[(y * *mapX + x)] = (enemy * 100) + (enemyXm * 10) + (enemyYm * 1);
 						}
 					}
 				}
 				else {
-					if (angle == 0) {
-						map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (1 * 1);
-					}
-					if (angle == 45) {
-						map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (1 * 1);
-					}
-					if (angle == 90) {
-						map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (3 * 1);
-					}
-					if (angle == 135) {
-						map[(y * *mapX + x)] = (enemy * 100) + (0 * 10) + (0 * 1);
-					}
-					if (angle == 180) {
-						map[(y * *mapX + x)] = (enemy * 100) + (3 * 10) + (0 * 1);
-					}
-					if (angle == 225) {
-						map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (0 * 1);
-					}
-					if (angle == 270) {
-						map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (3 * 1);
-					}
-					if (angle == 315) {
-						map[(y * *mapX + x)] = (enemy * 100) + (1 * 10) + (1 * 1);
-					}
+					map[(y * *mapX + x)] = (enemy * 100) + (enemyXm * 10) + (enemyYm * 1);
 				}
 			}
 		}
@@ -373,6 +345,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					amountlimit[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -429,6 +402,7 @@ void mapedit(int map[], int *mapX, int *mapY, float *mapS,int *num) {
 					amountlimit[0] = 0;
 				}
 				if (map[(y * *mapX + x)] / 100 == portal) {
+					//Can only remove most recent pair of portals
 					if (amountlimit[1] % 2 == 0) {
 						if ((map[(y * *mapX + x)] % 100) > ((amountlimit[1] / 2) - 2)) {
 							--amountlimit[1];
@@ -517,6 +491,7 @@ void drawmapstroke(int map[], int* mapX, int* mapY, float* mapS) {
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
 
+				//Show direction of enmey movement
 				float smallangle;
 				int Mx= ((map[(y * *mapX + x)]) % 100) / 10;
 				int My= ((map[(y * *mapX + x)]) % 100) % 10;
@@ -544,6 +519,8 @@ void drawmapstroke(int map[], int* mapX, int* mapY, float* mapS) {
 				if (Mx == 1 && My == 1) {
 					smallangle = 315.0f;
 				}
+
+				//Draw enemy movement direction (triangle on tile)
 				float trix = xo + *mapS / 2;
 				float triy = yo + *mapS / 2;
 				CP_Settings_Stroke(black);
@@ -562,13 +539,14 @@ void drawmapstroke(int map[], int* mapX, int* mapY, float* mapS) {
 				CP_Settings_Fill(turquoise);  //portal
 				xo = (x * *mapS);
 				yo = (y * *mapS);
-				int id = ((map[(y * *mapX + x)]) % 100);
-				char idtext[16] = { 0 };
-				CP_Settings_TextSize(20.0f);
 				CP_Settings_RectMode(CP_POSITION_CENTER);
 				CP_Settings_Stroke(black);
 				CP_Graphics_DrawRect(xo + *mapS / 2, yo + *mapS / 2, *mapS, *mapS);
 
+				// write the portal index
+				int id = ((map[(y * *mapX + x)]) % 100);
+				char idtext[16] = { 0 };
+				CP_Settings_TextSize(20.0f);
 				sprintf_s(idtext, 16, "%d", id);
 				CP_Settings_Fill(black);
 				CP_Font_DrawText(idtext, xo + *mapS / 2, yo + *mapS / 2);
@@ -659,7 +637,7 @@ void Level_editor_Update(void) {
 	char counttext[16] = { 0 };
 	CP_Image_Draw(bg, 800.0f, 450.0f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
 
-	// set color
+	// initialize Colors
 	CP_Color white = CP_Color_Create(255, 255, 255, 255);
 	CP_Color outline = CP_Color_Create(200, 200, 200, 255);
 	CP_Color blue = CP_Color_Create(0, 100, 255, 255);
@@ -679,6 +657,7 @@ void Level_editor_Update(void) {
 		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
 		fclose(mapfile);
 
+		//Checks how many entities are in the map after loading
 		for (Ry = 0; Ry < mapY; Ry++) {
 			for (Rx = 0; Rx < mapX; Rx++) {
 				if (map[(Ry * mapX + Rx)] == user) {
@@ -702,11 +681,11 @@ void Level_editor_Update(void) {
 	}
 
 	CP_Image_Draw(bg, 0.f, 0.f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
-	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
 	CP_Settings_StrokeWeight(1.0);
+	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
 	drawmapstroke(map, &mapX, &mapY, &mapSe);
 	
-
+	//Check if buttons on screen are clicked and changes the selection state to that entity) 
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
 		if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 			numberstate = wall;
@@ -737,6 +716,8 @@ void Level_editor_Update(void) {
 			numberstate = end;
 		}
 	}
+
+	//Draw buttons
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 	eButton(wall,white, black, outline, wallbutton, buttonsize, "wall");
 	eButton(user,blue, black, outline, userbutton, buttonsize, "player");
@@ -747,10 +728,12 @@ void Level_editor_Update(void) {
 	eButton(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
 	eButton(end, green, black, outline, endbutton, buttonsize, "end");
 
+	//Draw direction of enemy movement
 	CP_Settings_NoStroke();
 	CP_Settings_Fill(black);
 	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10.0f) - 30.0f, enemybutton.x - 20.0f, (enemybutton.y + 10.0f) + 15.0f, enemybutton.x + 20.0f, (enemybutton.y + 10.0f) + 15.0f, (float)angle);
 	
+	//Write number of specific entities
 	CP_Settings_TextSize(40.0f);
 	sprintf_s(counttext, 16, "%d/1", amountlimit[0]);
 	CP_Settings_Fill(black);
@@ -772,25 +755,28 @@ void Level_editor_Update(void) {
 	CP_Settings_Fill(black);
 	CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
 
+	//Draw infomation select
 	CP_Settings_Fill(outline);
-	CP_Graphics_DrawRect(45, 855, 80, 80); //easy button
+	CP_Graphics_DrawRect(45, 855, 80, 80); 
 	CP_Settings_NoFill();
 
 	CP_Settings_Fill(black);
 	CP_Font_DrawText("i", 47, 858);
 
-	
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
 	CP_Settings_Fill(white);
 	CP_Font_DrawText("<-- Hover over for information", 100, 858);
 
+	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
+	CP_Settings_Fill(green);
+	CP_Font_DrawText("Press S to save, Press Q to Quit and save", 690, 858);
+
+	//Draw instructions
 	if (IsAreaClicked(45, 855,80, 80, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
-		CP_Settings_Fill(outline);
-		CP_Graphics_DrawRect(790, 450, 1300, 855); //easy button
+		CP_Settings_Fill(CP_Color_Create(200, 200, 200, 230));
+		CP_Graphics_DrawRect(850, 450, 1150, 855);
 		CP_Settings_NoFill();
-
-		
 
 		CP_Settings_TextSize(40.0f);
 		CP_Settings_Fill(red);
@@ -830,11 +816,13 @@ void Level_editor_Update(void) {
 
 	}
 
+	//S to save the map
 	if (CP_Input_KeyDown(KEY_S) && amountlimit[1] % 2 == 0) {
 		FILE* mapfile = fopen(mapfilename, "w");
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
+	// Q to quit and save the map
 	if (CP_Input_KeyDown(KEY_Q) && amountlimit[1]%2 == 0) {
 		FILE* mapfile = fopen(mapfilename, "w");
 			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);

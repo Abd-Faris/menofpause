@@ -18,12 +18,18 @@
 // Global Variables
 int map0[MAX_MAP_SIZE] = { 0 };
 int mapS0, mapX0, mapY0;
-
+CP_Sound bgTestmusic = NULL;
 int cooldown0;
 int playerKeys0;
 
 void Level_Test_Init(void)
 {
+	// ---------LOAD ASSETS------------------------------------------------- //
+
+	// Tutorial Images
+	bgTestmusic = CP_Sound_LoadMusic("Assets/music/background.wav");
+	CP_Sound_PlayMusic(bgTestmusic);
+
 	// ---------READS MAP FROM FILE----------------------------------------- //
 	FILE* mapfile = fopen(mapfilename, "r");  //change number beside map for levels
 	fread(map0, sizeof(int), MAX_MAP_SIZE, mapfile);
