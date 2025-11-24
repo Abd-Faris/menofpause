@@ -12,7 +12,7 @@
 #include "cprocessing.h"
 //#include "utils.h"
 #include "control.h"
-#include "enemy.h"
+
 #include "Levels.h"
 #include "Levels_Var.h"
 #include "newmainmenu.h"
@@ -59,9 +59,7 @@ void Level_14_Init(void)
 	endinfo.position.x = -1000;
 	endinfo.position.y = 1000;
 
-	//	Resets Number of Enemies
-	enemyinfo[enemycount].x = -1000;
-	enemyinfo[enemycount].y = -1000;
+	
 
 	//	Counts Number of Assets from map array and assigns to array of structs
 	for (int y = 0; y < mapY; y++) {//		Cycles thru Row
@@ -87,14 +85,6 @@ void Level_14_Init(void)
 				keyinfo[keycount].print = 1;
 				++keycount;
 			}
-			//	Finds and Stores Position of All Enemies
-			if ((map[(y * mapX + x)] / 100) == enemy) {
-				enemyinfo[enemycount].x = (x * mapS) + mapS / 2;
-				enemyinfo[enemycount].y = (y * mapS) + mapS / 2;
-				enemyinfo[enemycount].movementX = ((map[(y * mapX + x)] % 100)) / 10;
-				enemyinfo[enemycount].movementY = ((map[(y * mapX + x)] % 100)) % 10;
-				++enemycount;
-			}
 			//	Finds and Stores Number of Portals
 			if ((map[(y * mapX + x)] / 100) == portal) {
 				portalinfo[(map[(y * mapX + x)] % 100)].position.x = -1;
@@ -104,12 +94,7 @@ void Level_14_Init(void)
 				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
 				++portalcount;
 			}
-			//	Finds and Stores Position of All Checkpoints
-			if (map[(y * mapX + x)] == checkpoint) {
-				checkpointinfo[checkpointcount].x = (x * (float)mapS) + (float)mapS / 2;
-				checkpointinfo[checkpointcount].y = (y * (float)mapS) + (float)mapS / 2;
-				++checkpointcount;
-			}
+		
 			//	Finds and Stores Position of Endpoint
 			if (map[(y * mapX + x)] == end) {
 				endinfo.id += 1;
@@ -174,19 +159,7 @@ void Level_14_Update(void)
 	for (int i = 0; i < portalpair; i++) {
 		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
-	//	Draw Checkpoint
-	for (int i = 0; i < checkpointcount; ++i) {
-		drawcheckpoint(&checkpointinfo[i], &mapS);
-	}
-	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
-
-	//	Draw Enemy
-	for (int i = 0; i < enemycount; i++) {
-		enemytest(&enemyinfo[i], mapS, map, mapX);
-		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
-			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
-		};
-	}
+	
 	//	Draw Player
 	if (usercount >= 1) {
 		if (isMenu == FALSE) {
@@ -246,11 +219,6 @@ void Level_14_Exit(void)
 		keyinfo[i].x = -1000;
 		keyinfo[i].y = -1000;
 	}
-	//	Resets Enemy Info Array
-	for (int i = 0; i < enemycount; ++i) {
-		enemyinfo[i].x = -1000;
-		enemyinfo[i].y = -1000;
-	}
 	//	Resets Portal Info Array
 	for (int i = 0; i < portalcount; ++i) {
 		portalinfo[i].position.x = -1000;
@@ -264,8 +232,7 @@ void Level_14_Exit(void)
 	keycount = 0;
 	gatecount = 0;
 	endcount = 0;
-	enemycount = 0;
-	checkpointcount = 0;
+	
 	portalcount = 0;
 	playerkeys = 0;
 }

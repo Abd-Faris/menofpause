@@ -104,12 +104,7 @@ void Level_11_Init(void)
 				portalinfo[(map[(y * mapX + x)] % 100)].cooldown = 0;
 				++portalcount;
 			}
-			//	Finds and Stores Position of All Checkpoints
-			if (map[(y * mapX + x)] == checkpoint) {
-				checkpointinfo[checkpointcount].x = (x * (float)mapS) + (float)mapS / 2;
-				checkpointinfo[checkpointcount].y = (y * (float)mapS) + (float)mapS / 2;
-				++checkpointcount;
-			}
+			
 			//	Finds and Stores Position of Endpoint
 			if (map[(y * mapX + x)] == end) {
 				endinfo.id += 1;
@@ -174,11 +169,7 @@ void Level_11_Update(void)
 	for (int i = 0; i < portalpair; i++) {
 		drawportal(&userinfo.position, &portalinfo[i], 1, mapS, &(portalinfo[i].cooldown));
 	}
-	//	Draw Checkpoint
-	for (int i = 0; i < checkpointcount; ++i) {
-		drawcheckpoint(&checkpointinfo[i], &mapS);
-	}
-	cp_collide(&userinfo.position, &spawnpos, mapS, map, mapX);
+	
 
 	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
@@ -265,7 +256,7 @@ void Level_11_Exit(void)
 	gatecount = 0;
 	endcount = 0;
 	enemycount = 0;
-	checkpointcount = 0;
+	
 	portalcount = 0;
 	playerkeys = 0;
 }
