@@ -172,10 +172,15 @@ void Level_13_Update(void)
 	
 	//	Draw Enemy
 	for (int i = 0; i < enemycount; i++) {
-		enemytest(&enemyinfo[i], mapS, map, mapX);
-		if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
-			player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
-		};
+		if (isMenu == FALSE) {
+			enemytest(&enemyinfo[i], mapS, map, mapX);
+			if (collisionenemy(&userinfo.position, mapS, &enemyinfo[i]) == 1) {
+				player_deathtest(&userinfo.position, &spawnpos, keyinfo, keycount, &playerkeys);
+			};
+		}
+		else if (isMenu == TRUE) {
+			pauseenemy(&enemyinfo[i], mapS);
+		}
 	}
 	//	Draw Player
 	if (usercount >= 1) {
