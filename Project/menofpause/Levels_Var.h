@@ -29,7 +29,7 @@ struct collision {	//struct
 	int BR;
 	int BL;
 	int tileSize;
-	int playerSize;
+	float playerSize;
 };
 //enums
 enum {
