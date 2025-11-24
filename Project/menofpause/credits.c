@@ -1,9 +1,10 @@
 // ---------------------------- - Gloomy's Escape----------------------------- //
 // File:	credits.c
 // Authors:	[Men of Pause]
-// Brief:	This file shows the credits.
+// Brief:	This file contains and displays the credits
 // 
 // ------------------------------------------------------------------------- //
+
 
 // ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
@@ -28,37 +29,38 @@ struct textpos {
 // ~ Brief:	struct array to contain x y coordinates of all text
 struct textpos text[amountofcred];
 
-
+// ~ Brief:	Initialise positions of text in the credits
 void credits_Init(void) {
 	CP_Sound_Free(menu);
 
+	//init text position
 	struct textpos init[] = {
-		{ 800, 400 }, // teamname
-		{ 800, 1000 }, // exec start
+		{ 800, 400 },  // Men of Pause
+		{ 800, 1000 }, // Executives
 		{ 800, 1100 },
 		{ 800, 1200 },
-		{ 800, 1500 }, // instructors start
+		{ 800, 1500 }, // Instructors
 		{ 800, 1600 },
 		{ 800, 1700 },
 		{ 800, 1800 },
-		{ 800, 2100 }, // Our Names
+		{ 800, 2100 }, // Team Members
 		{ 800, 2200 },
 		{ 800, 2300 },
 		{ 800, 2400 },
 		{ 800, 2500 },
 		{ 800, 2600 },
-		{ 800, 2900 }, // Assets
-		{ 800, 3000 }, // art
+		{ 800, 2900 }, // Assets Title
+		{ 800, 3000 }, // Art
 		{ 800, 3100 },
 		{ 800, 3200 },
-		{ 800, 3400 }, // music
+		{ 800, 3400 }, // Music
 		{ 800, 3500 },
-		
 	};
-
 	for (int i = 0; i < amountofcred; i++) {
 		text[i] = init[i];
 	}
+
+	// ------LOADING AND DISPLAYING ASSETS------------------------------------- //
 
 	moplogo = CP_Image_Load("Assets/graphics/MOP logo.png");
 	pixel = CP_Font_Load("Assets/BoldPixels.ttf");
@@ -66,8 +68,10 @@ void credits_Init(void) {
 	credits = CP_Sound_LoadMusic("Assets/goofyahh.wav");
 	bg = CP_Image_Load("Assets/graphics/losebg.png");
 	mainbg = CP_Image_Load("Assets/graphics/mainmenubg.png");
+	
+	//Plays Music
 	CP_Sound_Play(credits);
-
+	//Prints Logos
 	digilogo = CP_Vector_Set(450, 50);
 	mopxy = CP_Vector_Set(600, 450);
 	totalElapsedTime = 0;
@@ -75,7 +79,11 @@ void credits_Init(void) {
 }
 
 void credits_Update(void) {
+	
+	//Prints BG
 	CP_Image_Draw(mainbg, 0, 0, 1600, 900, 255);
+
+	//Fade in/out Effect
 	CP_Image_Draw(bg, 0, 0, 1600, 900, opac);
 	float currentElapsedTime = CP_System_GetDt();
 	totalElapsedTime += currentElapsedTime;
@@ -86,6 +94,8 @@ void credits_Update(void) {
 			text[i].y -= 225 * currentElapsedTime;
 		}
 	}
+
+	// ------LOADING AND DISPLAYING ASSETS------------------------------------- //
 	CP_Image_Draw(digipen, digilogo.x, digilogo.y, 700, 200, 255);
 	CP_Image_Draw(moplogo, mopxy.x, mopxy.y, 391, 357, 255);
 	CP_Font_Set(pixel);
@@ -130,17 +140,22 @@ void credits_Update(void) {
 
 	CP_Settings_NoFill();
 
+
+	//Fade in/out Effect
 	if (text[amountofcred - 1].y <= -100) {
 		opac -= (int)(CP_System_GetDt() * 300);
 		if (opac <= 0) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 		}
 	}
+
+	//Quit when keybind pressed
 	if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 	}
 }
 void credits_Exit(void) {
+	//free music
 	CP_Sound_Free(credits);
 	
 }
