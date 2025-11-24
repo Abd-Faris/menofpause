@@ -190,7 +190,7 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 void drawcheckpoint(struct Position* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
+	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint2.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(checkpointtile, end->x, end->y, szX, szY, 255);
 }

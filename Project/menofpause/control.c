@@ -122,7 +122,7 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 		cp_bool = 1;
 		return;
 	}
-	checkpointhit = CP_Image_Load("Assets/graphics/redcheckpoint.png");
+	checkpointhit = CP_Image_Load("Assets/graphics/bluecheckpoint1.png");
 	//set player home to x and y of cp
 	//B_y * tileS
 	//R_x * tileS
