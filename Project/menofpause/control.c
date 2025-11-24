@@ -13,7 +13,7 @@
 #include "Levels.h"		//home header file
 #include "Levels_Var.h" //structs and enums
 
-CP_Image playeridle, playerup, playerdown, playerleft, playerright;
+CP_Image playeridle, playerup, playerdown, playerleft, playerright, checkpointhit;
 CP_Sound chkptSFX;
 int cp_bool = 1;
 
@@ -122,24 +122,29 @@ void cp_collide(CP_Vector* player1, struct Position* home, int mapS, int map[], 
 		cp_bool = 1;
 		return;
 	}
+	checkpointhit = CP_Image_Load("Assets/graphics/redcheckpoint.png");
 	//set player home to x and y of cp
 	//B_y * tileS
 	//R_x * tileS
 	if (map[T_y * mapX + R_x] == checkpoint) {
 		home->x = R_x * tileS + (tileS / 2);
 		home->y = T_y * tileS + (tileS / 2);
+		CP_Image_Draw(checkpointhit, home->x, home->y, tileS, tileS, 255);
 	}
 	if (map[T_y * mapX + L_x] == checkpoint) {
 		home->x = L_x * tileS + (tileS / 2);
 		home->y = T_y * tileS + (tileS / 2);
+		CP_Image_Draw(checkpointhit, home->x, home->y, tileS, tileS, 255);
 	}
 	if (map[B_y * mapX + R_x] == checkpoint) {
 		home->x = R_x * tileS + (tileS / 2);
 		home->y = B_y * tileS + (tileS / 2);
+		CP_Image_Draw(checkpointhit, home->x, home->y, tileS, tileS, 255);
 	}
 	if (map[B_y * mapX + L_x] == checkpoint) {
 		home->x = L_x * tileS + (tileS / 2);
 		home->y = B_y * tileS + (tileS / 2);
+		CP_Image_Draw(checkpointhit, home->x, home->y, tileS, tileS, 255);
 	}
 	if (cp_bool) {
 		cp_bool = 0;
