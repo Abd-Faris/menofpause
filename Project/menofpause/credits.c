@@ -74,9 +74,9 @@ void credits_Update(void) {
 	float currentElapsedTime = CP_System_GetDt();
 	totalElapsedTime += currentElapsedTime;
 	if ((totalElapsedTime) >= 2) {
-		digilogo.y -= 200 * CP_System_GetDt();
+		digilogo.y -= 225 * CP_System_GetDt();
 		for (int i = 0; i < amountofcred; i++) {
-			text[i].y -= 200 * currentElapsedTime;
+			text[i].y -= 225 * currentElapsedTime;
 		}
 	}
 	CP_Image_Draw(digipen, digilogo.x, digilogo.y, 700, 200, 255);
@@ -116,7 +116,7 @@ void credits_Update(void) {
 	CP_Settings_NoFill();
 
 	if (text[amountofcred - 1].y <= -100) {
-		opac -= (int)(CP_System_GetDt() * 100);
+		opac -= (int)(CP_System_GetDt() * 300);
 		if (opac <= 0) {
 		CP_Engine_SetNextGameState(New_Main_Menu_Init, New_Main_Menu_Update, New_Main_Menu_Exit);
 		}
