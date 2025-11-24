@@ -310,10 +310,11 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
+		//CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
 		CP_Settings_TextSize(45.0f);
 		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-		CP_Font_DrawText("Back to level", 800, 305);
-		CP_Font_DrawText("Give Up", 800, 605);
+		CP_Font_DrawText("Back to Level", 800, 310);
+		CP_Font_DrawText("Give Up", 800, 610);
 		CP_Settings_NoFill();
 
 		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
