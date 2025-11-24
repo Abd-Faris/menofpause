@@ -39,8 +39,7 @@ void Level_editor_select_Exit(void);
 //
 // ------------------------------------------------------------------------- //
 // File:	Level_editor.c
-// Brief:	This file contains the functions required to allow users to create
-//			their own levels
+// Brief:	This file contains Level editor
 //
 void Level_editor_Init(void);
 void Level_editor_Update(void);

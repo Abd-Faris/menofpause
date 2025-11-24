@@ -1,9 +1,18 @@
+#pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	lose.c
+// Authors:	[Men of Pause]
+// Brief:	Gamestate for when the player runs out of time or lives
+// 
+// ------------------------------------------------------------------------- //
+
+// ------INCLUDE FILES------------------------------------------------------ //
+
 #include "cprocessing.h"
-//#include "Levels.h"
 #include <stdio.h>
 #include "levels.h"
 #include "newmainmenu.h"
-
+// Global Variables
 extern int die, inttime, min;
 CP_Vector text;
 CP_Sound loseSFX = NULL;
@@ -15,11 +24,12 @@ CP_Image losebg, losebut, gloomyidle, gloomydead, enemyleft, enemyright;
 
 
 void lose_Init(void) {
+    //Loads assets
     losebg = CP_Image_Load("Assets/graphics/losebg.png");
     losebut = CP_Image_Load("Assets/graphics/losehud.png");
     // cuts bg music
     CP_Sound_Free(bgmusic);
-
+    //loads fonts
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     CP_Graphics_ClearBackground(CP_Color_Create(20, 20, 20, 255));
     fade = 255.0f;
@@ -30,17 +40,18 @@ void lose_Init(void) {
 }
 
 void lose_Update(void) {
+    //CP Settings
     CP_Settings_ImageMode(CP_POSITION_CORNER);
     CP_Image_Draw(losebg, 0.f, 0.f, (float)CP_Image_GetWidth(losebg), (float)CP_Image_GetHeight(losebg), 255);
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
     text = CP_Vector_Set(CP_System_GetWindowWidth() / 2.0f, CP_System_GetWindowHeight() / 2.0f);
-
     CP_Settings_TextSize(CP_System_GetWindowWidth() / 20.0f);
-    
     CP_Settings_Fill(CP_Color_Create(255, 0, 0, 255));
 
+    //draw asset
     CP_Image_Draw(losebut, -100, 300, 2000, 400, 255);
 
+    //displays statistics
     char lose[100] = { 0 };
     if (diff == 2 || diff == 3) {
         sprintf_s(lose, 100, "You Lost! Lives: %d Time Left: %02d:%02d", lives, minutes, seconds);
@@ -50,17 +61,20 @@ void lose_Update(void) {
         sprintf_s(lose, 100, "You Lost! Deaths: %d Time Taken: %02d:%02d", die, min, inttime);
         CP_Font_DrawText(lose, text.x, text.y);
     }
+    //fade in effect
     fade -= 2.0f;
     if (fade <= 0.0f) {
         fade = 0.0f;
     }
 
+    //bottom text
     CP_Settings_TextSize(65.0f);
     CP_Font_DrawText("click anywhere to go back to level menu", 800, 600);
     if (CP_Input_MouseClicked() == 1) {
         CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
     }
 
+    //fade in effect
     if (fade > 0.0f) {
         CP_Settings_RectMode(CP_POSITION_CORNER);
         CP_Settings_Fill(CP_Color_Create(255, 50, 50, ((int)fade)));
@@ -69,6 +83,7 @@ void lose_Update(void) {
 }
 
 void lose_Exit(void) {
+    //resets death count and timer
     die = 0;
     inttime = 0;
     CP_Sound_StopAll();
