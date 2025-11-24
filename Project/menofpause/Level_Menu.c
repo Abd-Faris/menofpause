@@ -12,6 +12,7 @@ float slide_duration = 0.5f;
 
 void Level_Menu_Init(void) {
 
+	//load images
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	levelmenubg = CP_Image_Load("Assets/graphics/mainmenubg.png");
 	levelbutton1 = CP_Image_Load("Assets/graphics/levelmenubutton1.png");
@@ -26,7 +27,7 @@ void Level_Menu_Init(void) {
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
 
 	CP_Settings_TextSize(35.0f);
-
+	//resets slide time to 0
 	slide_time = 0.0f;
 }
 
@@ -35,14 +36,14 @@ float buttons_in(float a, float b, float t) {
 }
 
 void Level_Menu_Update(void) {
-
+	//draws bg
 	CP_Image_Draw(levelmenubg, (float)800, (float)450, (float)CP_Image_GetWidth(levelmenubg), (float)CP_Image_GetHeight(levelmenubg), 255); //draws background
 
 	CP_Font_Set(myfont);
-
+	//compute t
 	float dt = CP_System_GetDt();
 	slide_time += dt;
-	float t = slide_time / slide_duration;
+	float t = slide_time / slide_duration; 
 	if (t > 1.0f) t = 1.0f; //anchors t to 1.0f
 
 	//for top buttons to slide from top

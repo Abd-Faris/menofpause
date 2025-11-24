@@ -11,7 +11,7 @@ CP_Sound winSFX = NULL;
 CP_Font myFont;
 float fader;
 extern CP_Sound bgmusic;
-CP_Image winbg, winbut, gloomyhappy;
+CP_Image winbg, winbut, gloomyhappy, gloomyhappy2;
 float gloomy_x, gloomy_y, yvelocity, gravity = 0.2f, jumpheight = -7.0f, ground_y = 200.0f;
 double land = 0.0, pause = 1000.0;
 int whenpaused = 0;
@@ -21,6 +21,7 @@ void win_Init(void) {
     winbg = CP_Image_Load("Assets/graphics/losebg.png");
     winbut = CP_Image_Load("Assets/graphics/winhud.png");
     gloomyhappy = CP_Image_Load("Assets/graphics/gloomyhappy.png");
+    gloomyhappy2 = CP_Image_Load("Assets/graphics/gloomyhappy2.png");
 
     // cuts bg music
     CP_Sound_Free(bgmusic);
@@ -80,7 +81,14 @@ void win_Update(void) {
             }
         }
 
-    CP_Image_Draw(gloomyhappy, gloomy_x, gloomy_y, 100, 100, 255); //draw gloomy
+    int diff = game_difficulty();
+
+    if (diff < 3) {
+        CP_Image_Draw(gloomyhappy, gloomy_x, gloomy_y, 100, 100, 255); //draw gloomy
+    }
+    else if (diff == 3) {
+        CP_Image_Draw(gloomyhappy2, gloomy_x, gloomy_y - 50.f, 100, 150, 255); //draw gloomy
+    }
 
     CP_Settings_TextSize(65.0f);
     CP_Font_DrawText("click anywhere to go back to main menu", 800, 600);

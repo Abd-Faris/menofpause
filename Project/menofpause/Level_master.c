@@ -97,7 +97,7 @@ void level_select(void) {
 	case 141: //level 14
 		CP_Engine_SetNextGameState(Level_14_Init, Level_14_Update, Level_14_Exit); break;
 	case 151: //level 15
-		CP_Engine_SetNextGameState(Level_15_Init, Level_15_Update, Level_15_Exit); break;
+		CP_Engine_SetNextGameState(Level_15_Init, Level_15_Update, Level_15_Exit); break; 
 	default: //default case
 		// cuts bg music
 		CP_Sound_Free(bgmusic);

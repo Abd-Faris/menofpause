@@ -12,7 +12,7 @@ float fade;
 extern CP_Sound bgmusic;
 extern diff, lives, minutes,seconds;
 CP_Image losebg, losebut, gloomyidle, gloomydead, enemyleft, enemyright;
-float gloomy_x;
+
 
 void lose_Init(void) {
     losebg = CP_Image_Load("Assets/graphics/losebg.png");
