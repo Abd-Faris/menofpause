@@ -105,6 +105,17 @@ void enemytest(struct enemy* pos, int mapS, int map[], int mapX) {
 	T_y = (int)(pos->y - (playerS / 2.0)) / (int)tileS;
 	B_y = (int)(pos->y + (playerS / 2.0)) / (int)tileS;
 
+	TR = map[T_y * mapX + R_x];
+	TL = map[T_y * mapX + L_x];
+	BR = map[B_y * mapX + R_x];
+	BL = map[B_y * mapX + L_x];
+
+	//determine collision booleans for corners
+	//1 if hits wall [1] or hits lock [3] without key
+	boolTR = (TR == wall) || (TR == gate);
+	boolTL = (TL == wall) || (TL == gate);
+	boolBR = (BR == wall) || (BR == gate);
+	boolBL = (BL == wall) || (BL == gate);
 	
 	//resolve y axis collision using AABB
 	//S MOVEMENT DOWN
