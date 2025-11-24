@@ -1,12 +1,23 @@
-﻿#include "cprocessing.h"
+﻿#pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	Level_Menu.c
+// Authors:	[Men of Pause]
+// Brief:	This file displays the difficulty selection menu
+// 
+// ------------------------------------------------------------------------- //
+
+
+// ------INCLUDE FILES------------------------------------------------------ //
+
+#include "cprocessing.h"
 #include "control.h"
 #include "Levels.h" //all level declarations
 #include "Levels_Var.h"
 #include "newmainmenu.h" //freeMusic()
 
+// Global Variables
 CP_Font myfont;
 CP_Image levelmenubg, levelbutton1, levelbutton2, levelbutton3, levelbutton4, backbutton1, backbutton2;
-
 float slide_time = 0.0f;
 float slide_duration = 0.5f;
 
@@ -21,16 +32,17 @@ void Level_Menu_Init(void) {
 	levelbutton4 = CP_Image_Load("Assets/graphics/levelmenubutton4.png");
 	backbutton1 = CP_Image_Load("Assets/graphics/backbutton1.png");
 	backbutton2 = CP_Image_Load("Assets/graphics/backbutton2.png");
-
+	//load font
 	myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
-
+	//CP Settings
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE); // aligns text
-
 	CP_Settings_TextSize(35.0f);
+
 	//resets slide time to 0
 	slide_time = 0.0f;
 }
 
+// ~ Brief:	Computes button transition and animation
 float buttons_in(float a, float b, float t) {
 	return a + t * (b - a); //linear interpolation formula (for smooth transitions)
 }
@@ -38,8 +50,8 @@ float buttons_in(float a, float b, float t) {
 void Level_Menu_Update(void) {
 	//draws bg
 	CP_Image_Draw(levelmenubg, (float)800, (float)450, (float)CP_Image_GetWidth(levelmenubg), (float)CP_Image_GetHeight(levelmenubg), 255); //draws background
-
 	CP_Font_Set(myfont);
+
 	//compute t
 	float dt = CP_System_GetDt();
 	slide_time += dt;

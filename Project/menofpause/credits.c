@@ -1,3 +1,4 @@
+#pragma once
 // ---------------------------- - Gloomy's Escape----------------------------- //
 // File:	credits.c
 // Authors:	[Men of Pause]
@@ -7,6 +8,7 @@
 
 
 // ------INCLUDE FILES------------------------------------------------------ //
+
 #include "cprocessing.h"
 #include "newmainmenu.h"
 

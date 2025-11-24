@@ -8,35 +8,38 @@
 // 
 // ------------------------------------------------------------------------- //
 
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
 #include "Levels.h"
 #include "Levels_Var.h"
 #include <stdio.h>
 #include "control.h"
 
+// Global Variables
 CP_Image levelwall, levelbg, endpoint, checkpoint1, checkpoint2, keypng, lock, unlocked, portalpng, portalpng2, checkpointtile, pausebg;
 CP_Color blur, grey, red, green;
 CP_Image playeridle, button, buttonhover, pausebutton1, pausebutton2;
 CP_Font myfont;
 
-//function for general collision (in this file)
+// Function Declaration for General Collision [IN THIS FILE]
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey);
 
 // ------------------------------------ MAP -------------------------------- //
 void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 	int x, y, xo, yo;
-
+	//loads assets
 	levelwall = CP_Image_Load("Assets/graphics/wall_2.png");
 	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
 
+	//iterate and print map in 2D map array
+	for (y = 0; y < *mapY; y++) {	  // check for row
+		for (x = 0; x < *mapX; x++) { // check for column
 
-
-	for (y = 0; y < *mapY; y++) {// check for row
-		for (x = 0; x < *mapX; x++) {//check for collum
-
+			//loads assets
 			CP_Settings_ImageMode(CP_POSITION_CENTER);
 			CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
@@ -45,14 +48,6 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 
 			xo = (x * *mapS);
 			yo = (y * *mapS);
-			/*
-			0 - playable area
-			1 - wall
-			2 - player
-			3 - lock (stays open on death)
-			5 - end
-			7 - checkpoint
-			*/
 			//default background
 			CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
 			switch (map[(y * *mapX + x)]) {
@@ -73,78 +68,20 @@ void drawmap_Wall_floor(int map[], int* mapX, int* mapY, int* mapS) {
 
 }
 
-//TO BE DELETED AFTER LEVEL EDITOR INTEGRATION
-void drawmap(int map[], int *mapX, int *mapY, int *mapS) {
-	int x, y, xo, yo;
-	float szX, szY;
-	
-	levelwall = CP_Image_Load("Assets/graphics/wall_2.png");
-	levelbg = CP_Image_Load("Assets/graphics/gamebackground.png");
-	lock = CP_Image_Load("Assets/graphics/lock.png");
-	keypng = CP_Image_Load("Assets/graphics/key.png");
-	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
-	checkpoint1 = CP_Image_Load("Assets/graphics/bluecheckpoint.png");
-
-
-
-
-	for (y = 0; y < *mapY; y++) {// check for row
-		for (x = 0; x < *mapX; x++) {//check for collum
-
-			CP_Settings_ImageMode(CP_POSITION_CENTER);
-			CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
-			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-			CP_Settings_TextSize(30.f);
-			CP_Settings_NoStroke();
-			
-			xo = (x * *mapS);
-			yo = (y * *mapS);
-
-			//SEE LEVELS_VAR FOR TYPE ENUM
-			//default background
-			CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
-			switch (map[y * *mapX + x]) {
-			case ground: //playable area
-				break;
-			case wall: //wall
-				CP_Image_Draw(levelwall, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
-				break;
-			
-			case gate: //lock over playable area
-				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(lock, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
-				break;
-			case end: //endpoint
-				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(endpoint, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
-				//CP_Font_DrawText("END", (xo + *mapS / 2), (yo + *mapS / 2));
-				break;
-			case checkpoint: //checkpoint
-				szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
-				CP_Image_Draw(checkpoint1, (float)xo + *mapS / 2, (float)yo + *mapS / 2, szX, szY, 255);
-				break;			
-			default://defaults to playable area
-				CP_Image_Draw(levelbg, (float)xo + *mapS / 2, (float)yo + *mapS / 2, (float)*mapS, (float)*mapS, 255);
-				break;
-			}
-			
-		}
-		
-	}
-
-}
-
 // ----------------------------------- KEYS -------------------------------- //
 
+// ~ Brief:	Draws a small key above the player if a key has been collected
 void drawkeyabove(CP_Vector* key, int* mapS) {
 
 	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
 	float posK = 80.0f * (*mapS / 100.0f);
+	//prints key
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, (key->y) - posK, szX, szY, 255);
 }
 
+// ~ Brief:	Draws key
 void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *playerKeys) {
 
 	//if boolean false, do not print
@@ -158,9 +95,7 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 		key->print = 0;
 		(*playerKeys)++;
 	}
-
-	
-
+	//prints key
 	keypng = CP_Image_Load("Assets/graphics/key.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
@@ -168,9 +103,11 @@ void drawkeygame(CP_Vector* player, struct Position* key, int* mapS, int *player
 
 // ----------------------------------- LOCK -------------------------------- //
 
+// ~ Brief:	Draws lock
 void drawgate(CP_Vector* gate, int* mapS) {
 
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	//prints lock
 	lock = CP_Image_Load("Assets/graphics/lock.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(lock, gate->x, gate->y, szX, szY, 255);
@@ -178,9 +115,11 @@ void drawgate(CP_Vector* gate, int* mapS) {
 
 // ----------------------------------- ENDPT -------------------------------- //
 
+// ~ Brief:	Draws endpoint
 void drawgend(CP_Vector* end, int* mapS) {
 
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	//prints endpoint
 	endpoint = CP_Image_Load("Assets/graphics/endpoint.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(endpoint, end->x, end->y, szX, szY, 255);
@@ -188,8 +127,10 @@ void drawgend(CP_Vector* end, int* mapS) {
 
 // ----------------------------------- CHECKPT -------------------------------- //
 
+// ~ Brief:	Draws checkpoint
 void drawcheckpoint(struct Position* end, int* mapS) {
 	float szX = 100.0f * (*mapS / 100.0f), szY = 100.0f * (*mapS / 100.0f);
+	//prints checkpoint
 	checkpointtile = CP_Image_Load("Assets/graphics/bluecheckpoint2.png");
 	CP_Settings_ImageMode(CP_POSITION_CENTER);
 	CP_Image_Draw(checkpointtile, end->x, end->y, szX, szY, 255);
@@ -197,6 +138,7 @@ void drawcheckpoint(struct Position* end, int* mapS) {
 
 // --------------------------------- PORTALS ------------------------------- //
 
+// ~ Brief:	Draws and animates portals. Handles player-portal collision
 void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, float* cooldown) {
 
 	//load sprites and size
@@ -250,7 +192,10 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 
 // ----------------------------------- ESC MENU -------------------------------- //
 
+// ~ Brief:	Draws the escape menu overlaid onto the level screen
 int escape(BOOL* isMenu, CP_Vector* playerpos) {
+
+	//loads assets
 	playeridle = CP_Image_Load("Assets/graphics/player idle.png");
 	button = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
 	buttonhover = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
@@ -258,8 +203,12 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 	pausebutton1 = CP_Image_Load("Assets/graphics/pausebutton1.png");
 	pausebutton2 = CP_Image_Load("Assets/graphics/pausebutton2.png");
 
+	//prints pause button in top left of screen
 	CP_Image_Draw(pausebutton1, 40, 40, 64, 64, 255);
 
+	//boolean to show and hide escape menu
+
+	//if false and user clicks pause button, flip boolean
 	if (*isMenu == FALSE) {
 		if (IsAreaClicked(40, 40, 64, 64, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(pausebutton2, 40, 40, 64, 64, 255);
@@ -269,32 +218,39 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 		}
 	}
 
-
+	//prints escape menu if boolean is TRUE
 	if (*isMenu == TRUE) {
+		
+		//loads and sets assets and colours
 		CP_Settings_RectMode(CP_POSITION_CENTER);
 		myfont = (CP_Font_Load("Assets/BoldPixels.ttf"));
+
 		blur = CP_Color_Create(0, 0, 0, 100);
 		grey = CP_Color_Create(180, 180, 180, 255);
 		red = CP_Color_Create(255, 0, 0, 255);
 		green = CP_Color_Create(0, 255, 0, 255);
+		
+		//freezes player
 		CP_Image_Draw(playeridle, playerpos->x, playerpos->y, 70, 70, 255);
+
+		//prints buttons
 		CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
 		CP_Settings_Fill(blur);
 		CP_Graphics_DrawRect(800, 450, 1600, 900);
+
 		CP_Settings_NoFill();
 		CP_Settings_Fill(grey);
 		CP_Graphics_DrawRect(800, 450, 500, 750);
+
 		CP_Image_Draw(pausebg, 800, 450, 500, 750, 255);
 		CP_Settings_NoFill();
-
 		CP_Image_Draw(button, 800, 300, 375, 150, 255);
-		
 		CP_Image_Draw(button, 800, 600, 375, 150, 255);
 
 		CP_Settings_NoFill();
 		CP_Settings_NoStroke();
 
-
+		//if user selects resume game, flip boolean and resume game
 		if (IsAreaClicked(800, 300, 375, 150, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(buttonhover, 800, 300, 375, 150, 255);
 			if (CP_Input_MouseClicked() == 1) {
@@ -302,6 +258,7 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
+		//if user selects give up, flip boolean and return 1
 		if (IsAreaClicked(800, 600, 375, 150, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(buttonhover, 800, 600, 375, 150, 255);
 			if (CP_Input_MouseClicked() == 1) {
@@ -310,13 +267,14 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			}
 		}
 
-		//CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
+		//prints text on buttons
 		CP_Settings_TextSize(45.0f);
 		CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 		CP_Font_DrawText("Back to Level", 800, 310);
 		CP_Font_DrawText("Give Up", 800, 610);
 		CP_Settings_NoFill();
 
+		//keybinds to open and close escape menu
 		if (CP_Input_KeyTriggered(KEY_ESCAPE) || CP_Input_KeyTriggered(KEY_Q)) {
 			*isMenu = FALSE;
 		}
@@ -326,13 +284,12 @@ int escape(BOOL* isMenu, CP_Vector* playerpos) {
 			*isMenu = TRUE;
 		}
 	}
-
 	return 0;
 }
 
 // ----------------------------------- COMPUTATION -------------------------------- //
 
-//general collision function [ INTERNAL FUNCTION ]
+// ~ Brief:	General Collision Function [ INTERNAL FUNCTION ]
 int collide(float ax, float ay, float asizex, float asizey, float bx, float by, float bsizex, float bsizey) {
 	//determine left right up down limit for A
 	int aleft, aright, aup, adown;
@@ -355,45 +312,3 @@ int collide(float ax, float ay, float asizex, float asizey, float bx, float by, 
 	if (intersectx && intersecty) return 1;
 	return 0;
 }
-
-//TO BE DELETED
-void drawgportal (CP_Vector* portal, int* mapS) {
-
-
-	float szX = 150.0f * (*mapS / 100.0f), szY = 150.0f * (*mapS / 100.0f);
-	portalpng = CP_Image_Load("Assets/graphics/portal_1.png");
-	portalpng2 = CP_Image_Load("Assets/graphics/portal_2.png");
-
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-
-	static float totalelapsed = 0.0f;
-	float dt = CP_System_GetDt();
-	totalelapsed += dt;
-
-	switch ((int)totalelapsed % 4) {
-		case 0: CP_Image_Draw(portalpng, portal->x, portal->y, szX, szY, 255); break;
-		case 1: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
-		case 2: CP_Image_Draw(portalpng, portal->x, portal->y, 130, 130, 255); break;
-		case 3: CP_Image_Draw(portalpng2, portal->x, portal->y, 140, 140, 255); break;
-	}
-}
-
-//TO BE DELETED
-void drawportalkey(struct Position* key, int* mapS) {
-	float szX = 50.0f * (*mapS / 100.0f), szY = 50.0f * (*mapS / 100.0f);
-	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
-
-	CP_Settings_Fill(turquoise);
-	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(key->x, key->y, szX, szY);
-}
-
-//TO BE DELETED
-void drawkey(CP_Vector* key, int* mapS) {
-
-	float szX = 75.0f * (*mapS / 100.0f), szY = 75.0f * (*mapS / 100.0f);
-	keypng = CP_Image_Load("Assets/graphics/key.png");
-	CP_Settings_ImageMode(CP_POSITION_CENTER);
-	CP_Image_Draw(keypng, key->x, key->y, szX, szY, 255);
-}
-
