@@ -20,12 +20,33 @@ CP_Font myFont;
 float fades;
 CP_Sound loserSFX = NULL;
 extern CP_Sound bgmusic;
-CP_Image losebg, losebut;
+CP_Image losebg, losebut, gloomyidle, gloomydead, enemyleft, enemyright;
+extern float gloomy_w, gloomy_h, gloomy_x, gloomy_y, gloomyspeed, gloomyrotate;
+extern float enemy_w, enemy_h, enemy_x, enemy_y, enemyspeed;
+extern int collided, gloomydeath;
+
+void reset2() {
+    //resets animation
+    enemy_x = -150.0f;
+    gloomy_x = 600.0f;
+    enemyspeed = 14.0f;
+    gloomyspeed = 5.0f;
+    collided = 0;
+    gloomydeath = 0;
+    gloomyrotate = 0;
+}
 
 void giveup_Init(void) {
     //load assets
     losebg = CP_Image_Load("Assets/graphics/losebg.png");
     losebut = CP_Image_Load("Assets/graphics/losehud.png");
+    gloomyidle = CP_Image_Load("Assets/graphics/player right.png");
+    gloomydead = CP_Image_Load("Assets/graphics/playerdeath.png");
+    enemyleft = CP_Image_Load("Assets/graphics/enemy left.png");
+    enemyright = CP_Image_Load("Assets/graphics/enemy right.png");
+    //reset function to reset animation for lose screen
+    reset2();
+
     // cuts bg music
     CP_Sound_Free(bgmusic);
     //loads font
@@ -58,6 +79,40 @@ void giveup_Update(void) {
     fades -= 2.0f;
     if (fades <= 0.0f) {
         fades = 0.0f;
+    }
+
+    //gloomy and enemy interaction
+    gloomy_x += gloomyspeed;
+    enemy_x += enemyspeed;
+    if (collided == 0) {
+        int xcollided = (enemy_x + enemy_w >= gloomy_x) && (enemy_x <= gloomy_x + gloomy_w);
+        if (xcollided) {
+            collided = 1;
+            gloomydeath = 1;
+            enemy_x = gloomy_x - enemy_w;
+            enemyspeed = -15.0f;
+        }
+    }
+    //iteration when they collide
+    if (collided == 1) {
+        if (gloomyrotate < 90) {
+            gloomyrotate += 15.0f;
+        }
+        CP_Image_Draw(enemyleft, enemy_x, enemy_y, enemy_w, enemy_h, 255);
+        gloomyspeed *= 0.93f;
+        if (gloomyspeed < 0.01f) {
+            gloomyspeed = 0;
+        }
+    }
+    else if (collided == 0) {
+        CP_Image_Draw(enemyright, enemy_x, enemy_y, enemy_w, enemy_h, 255);
+    }
+
+    if (gloomydeath == 1) {
+        CP_Image_DrawAdvanced(gloomydead, gloomy_x, gloomy_y, gloomy_w, gloomy_h, 255, gloomyrotate);
+    }
+    else if (gloomydeath == 0) {
+        CP_Image_Draw(gloomyidle, gloomy_x, gloomy_y, gloomy_w, gloomy_h, 255);
     }
 
     //bottom text
