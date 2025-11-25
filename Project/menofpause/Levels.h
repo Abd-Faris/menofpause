@@ -61,7 +61,10 @@ void drawportal(CP_Vector* playerpos, struct Portal port[], int size, int mapS, 
 int escape(BOOL* isMenu, CP_Vector* playerpos);
 
 // ------------------------------------------------------------------------- //
-//Level_master.c - GAME STATE CONFIGURATION
+// File:	Level_master.c
+// Brief:	This file contains the computation for anything back-end related
+//			to the game. This ranges from difficulty settings, lives left, etc
+//
 void Level_master_Init(void);
 void Level_master_Update(void);
 void Level_master_Exit(void);
@@ -69,7 +72,6 @@ struct Position* fetchHome(void);
 void next_level(void);
 void next_screen(int num);
 void reset_game(void);
-void player_death(CP_Vector* playerpos, struct Position keys[], int keysize, int *playerkeys);
 void player_deathtest(CP_Vector* playerpos, struct Position* spawn, struct Position keys[], int keysize, int* playerkeys);
 void difficulty(int game_diff);
 int game_difficulty(void);

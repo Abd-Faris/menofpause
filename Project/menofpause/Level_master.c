@@ -1,3 +1,14 @@
+#pragma once
+// -----------------------------Gloomy's Escape----------------------------- //
+// File:	Level_Master.c
+// Authors:	[Men of Pause]
+// Brief:	This file contains the computation for anything back-end related
+//			to the game. This ranges from difficulty settings, lives left, etc
+// 
+// ------------------------------------------------------------------------- //
+
+
+// ------INCLUDE FILES------------------------------------------------------ //
 #include "cprocessing.h"
 #include "control.h"
 #include "enemy.h"
@@ -7,10 +18,8 @@
 #include "lose.h"
 #include <stdlib.h>
 #include <stdio.h>
-
+// Global Variables
 CP_Font pixel;
-//------------GLOBAL VARS----------------
-//default level 1, screen 1
 int screen = 1;
 int diff = 0, lives = 0;
 int die = 0;
@@ -63,7 +72,11 @@ struct Position* fetchHome(void) {
 	return &home;
 }
 
-//checks the current level and displays the corresponding screen
+// ----------------------------------- COMPUTATION -------------------------------- //
+
+// ~ Brief:	Manages the level thats being displayed using IDs
+//			The least significant digit represnts the screen. The remaining digits
+//			represent the level number
 void level_select(void) {
 	switch (screen) {
 	case 1: //level screen
@@ -106,17 +119,23 @@ void level_select(void) {
 	}
 }
 
-//triggers next level
+// ~ Brief:	Increases screen to the ID of the next level
 void next_level(void) {
 	screen = ((screen / 10)*10) + 11;
 	level_select();
 }
-//triggers next screen, if going prev screen, input negative number
+
+// ~ Brief:	Increases screen to the ID of the next screen. Made initially to
+//			include support for multi-screen levels. This function ended up
+//			being unused.
 void next_screen(int num) {
 	screen += num;
 	level_select();
 }
 
+// ~ Brief:	Increases screen to the ID of the next screen. Made initially to
+//			include support for multi-screen levels. This function ended up
+//			being unused.
 void reset_game(void) {
 	screen = 1;
 	totalElapsedTime = 0.0f;
@@ -130,6 +149,8 @@ void reset_game(void) {
 	die = 0;
 	}
 }
+
+// ~ Brief:	Manages the computation required when the player dies
 void player_deathtest(CP_Vector* playerpos, struct Position* spawn, struct Position keys[], int keysize, int* playerkeys) {
 	//respawn all keys
 	for (int i = 0; i < keysize; i++) {
@@ -149,35 +170,9 @@ void player_deathtest(CP_Vector* playerpos, struct Position* spawn, struct Posit
 	playerpos->x = spawn->x;
 	playerpos->y = spawn->y;
 }
-void player_death(CP_Vector *playerpos, struct Position keys[], int keysize, int *playerkeys) {
-	//respawn all keys
-	for (int i = 0; i < keysize; i++) {
-		keys[i].print = 1;
-	}
-	//remove keys from player
-	*playerkeys = 0;
-	//increment death count
-	die++;
-	//decrement life count
-	lives--;
-	//anchor lives to 0
-	if (lives < 0) {
-		lives = 0;
-	}
-	//reset player pos
-	playerpos->x = home.x;
-	playerpos->y = home.y;
-}
 
-void keyreset(struct Position keys[], int keysize, int* playerkeys) {
-	for (int i = 0; i < keysize; i++) {
-		keys[i].print = 1;
-	}
-	//remove keys from player
-	*playerkeys = 0;
-}
-
-
+// ~ Brief:	Manages the lives the player has depending on the difficulty
+//			selected
 void difficulty(int game_diff) {
 	diff = game_diff; //0, 1, 2 or 3
 
@@ -190,10 +185,12 @@ void difficulty(int game_diff) {
 
 }
 
+// ~ Brief:	Allows for the fetching of the current difficulty
 int game_difficulty(void) {
 	return diff;
 }
 
+// ~ Brief:	Displays the level number to the screen in-game
 void level_display(void) {
 	//load asset
 	showlevel = CP_Image_Load("Assets/graphics/levels.png");
@@ -206,6 +203,7 @@ void level_display(void) {
 	CP_Font_DrawText(buffer, 1500, 865);
 }
 
+// ~ Brief:	Displays the death count/limit to the screen in-game
 void death_count(void) {
 
 	CP_Settings_TextSize(40.0f);
@@ -229,11 +227,13 @@ void death_count(void) {
 	}
 }
 
+// ~ Brief:	Displays time taken/left to the screen in-game
 void timer(void) {
-
+	//set font size
 	CP_Settings_TextSize(40.0f);
-
+	//prints time taken for easy and medium
 	if (diff == 0 || diff == 1) {
+		//gets total time
 		currentElapsedTime = CP_System_GetDt();
 		totalElapsedTime += currentElapsedTime;
 		inttime = (int)totalElapsedTime % 60;
@@ -246,7 +246,7 @@ void timer(void) {
 		CP_Settings_Fill(white);
 		CP_Font_DrawText(buffer, 800.0f, 40.0f);
 	}
-
+	//prints time left for hard and hardcore
 	if (diff == 2 || diff == 3) {
 		if (time_running == 1) {
 			if (cooldown > 0.0f) {
@@ -259,6 +259,7 @@ void timer(void) {
 				}
 			}
 		}
+		//gets total time
 		int total_seconds = (int)cooldown;
 		minutes = total_seconds / 60;
 		seconds = total_seconds % 60;
