@@ -106,7 +106,7 @@ void Level_Menu_Update(void) {
 	CP_Image_Draw(levelbutton3, 1100, current_y_bottom, 500, 300, 255); //editbutton
 
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-	CP_Font_DrawText("LEVEL TESTER", 1100, current_y_bottom + 10.0f);
+	CP_Font_DrawText("USER LEVELS", 1100, current_y_bottom + 10.0f);
 
 	CP_Image_Draw(backbutton1, current_x_left, y_end_left, 100, 100, 255); //backbutton
 
@@ -161,7 +161,7 @@ void Level_Menu_Update(void) {
 		if (IsAreaClicked(1100, final_y_bottom, 500, 300, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
 			CP_Image_Draw(levelbutton4, 1100, final_y_bottom, 500, 300, 255);
 			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-			CP_Font_DrawText("LEVEL TESTER", 1100, final_y_bottom + 10.0f);
+			CP_Font_DrawText("USER LEVELS", 1100, final_y_bottom + 10.0f);
 		}
 
 		if (IsAreaClicked(final_x_left, final_y_left, 100, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {

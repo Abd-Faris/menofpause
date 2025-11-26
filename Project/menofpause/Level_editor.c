@@ -16,7 +16,7 @@
 
 // Global Variables (only used in file)
 CP_Vector wallbutton ,userbutton,gatebutton,keybutton,enemybutton,checkpointbutton, portalbutton,endbutton;
-CP_Image bg;
+CP_Image bg, savehover,savebutton;
 
 int numberstate;
 int amountlimit[5];
@@ -35,6 +35,7 @@ int deletedportal;
 int loaded;
 int enemyXm;
 int enemyYm;
+int save;
 
 // ~ Brief:	Create button to select Objects
 void eButton(int type,CP_Color buttonC, CP_Color textC, CP_Color outline, CP_Vector position, float size, char const* text) {
@@ -590,6 +591,7 @@ void Level_editor_Init(void) {
 	amountlimit[3] = 0;
 	amountlimit[4] = 0;
 	loaded = 0;
+	save = 0;
 	float fullsreenx = 1600.0f;
 	float fullsreeny = 900.0f;
 	float buttonscale = 0.08f;
@@ -618,6 +620,8 @@ void Level_editor_Init(void) {
 	CP_Font_Set(CP_Font_Load("Assets/BoldPixels.ttf"));
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
 	bg = CP_Image_Load("Assets/graphics/mainmenubg.png");
+	savebutton = CP_Image_Load("Assets/graphics/mainmenubutton1.png");
+	savehover = CP_Image_Load("Assets/graphics/mainmenubutton2.png");
 
 	//Set coordinates of Buttons
 	wallbutton = CP_Vector_Set(fullsreenx * 0.95f, fullsreeny * buttonscale); //wall
@@ -649,175 +653,294 @@ void Level_editor_Update(void) {
 	CP_Color turquoise = CP_Color_Create(48, 213, 200, 255);
 	CP_Color black = CP_Color_Create(0, 0, 0, 255);
 
-	// load previouly created map 
-	if (CP_Input_KeyDown(KEY_R)&& loaded ==0) {
-		int Rx = 0;
-		int Ry = 0;
-		FILE* mapfile = fopen(mapfilename, "r");
-		fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
-		fclose(mapfile);
+	if (save == 0) {
+		// load previouly created map 
+		if (CP_Input_KeyDown(KEY_R) && loaded == 0) {
+			int Rx = 0;
+			int Ry = 0;
+			FILE* mapfile = fopen(mapfilename, "r");
+			fread(map, sizeof(int), MAX_MAP_SIZE, mapfile);
+			fclose(mapfile);
 
-		//Checks how many entities are in the map after loading
-		for (Ry = 0; Ry < mapY; Ry++) {
-			for (Rx = 0; Rx < mapX; Rx++) {
-				if (map[(Ry * mapX + Rx)] == user) {
-					++amountlimit[0];
-				}
-				if (map[(Ry * mapX + Rx)] / 100 == portal) {
-					++amountlimit[1];
-				}
-				if (map[(Ry * mapX + Rx)] == key) {
-					++amountlimit[2];
-				}
-				if (map[(Ry * mapX + Rx)] == gate) {
-					++amountlimit[3];
-				}
-				if (map[(Ry * mapX + Rx)] == end) {
-					++amountlimit[4];
+			//Checks how many entities are in the map after loading
+			for (Ry = 0; Ry < mapY; Ry++) {
+				for (Rx = 0; Rx < mapX; Rx++) {
+					if (map[(Ry * mapX + Rx)] == user) {
+						++amountlimit[0];
+					}
+					if (map[(Ry * mapX + Rx)] / 100 == portal) {
+						++amountlimit[1];
+					}
+					if (map[(Ry * mapX + Rx)] == key) {
+						++amountlimit[2];
+					}
+					if (map[(Ry * mapX + Rx)] == gate) {
+						++amountlimit[3];
+					}
+					if (map[(Ry * mapX + Rx)] == end) {
+						++amountlimit[4];
+					}
 				}
 			}
+			loaded = 1;
 		}
-		loaded = 1;
-	}
 
-	CP_Image_Draw(bg, 0.f, 0.f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
-	CP_Settings_StrokeWeight(1.0);
-	mapedit(map,&mapX, &mapY, &mapSe, &numberstate);
-	drawmapstroke(map, &mapX, &mapY, &mapSe);
-	
-	//Check if buttons on screen are clicked and changes the selection state to that entity) 
-	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-		if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-			numberstate = wall;
-		}
-		if (IsAreaClicked(userbutton.x, userbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-			numberstate = user;
-		}
-		if (IsAreaClicked(gatebutton.x, gatebutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-			numberstate = gate;
-		}
-		if (IsAreaClicked(keybutton.x, keybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-			numberstate = key;
-		}
-		if (IsAreaClicked(enemybutton.x, enemybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-			numberstate = enemy;
-			angle += 45;
-			if (angle >= 360) {
-				angle = 0;
+		CP_Image_Draw(bg, 0.f, 0.f, (float)CP_Image_GetWidth(bg), (float)CP_Image_GetHeight(bg), 255);
+		CP_Settings_StrokeWeight(1.0);
+		mapedit(map, &mapX, &mapY, &mapSe, &numberstate);
+		drawmapstroke(map, &mapX, &mapY, &mapSe);
+
+		//Check if buttons on screen are clicked and changes the selection state to that entity) 
+		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+			if (IsAreaClicked(wallbutton.x, wallbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				numberstate = wall;
+			}
+			if (IsAreaClicked(userbutton.x, userbutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				numberstate = user;
+			}
+			if (IsAreaClicked(gatebutton.x, gatebutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				numberstate = gate;
+			}
+			if (IsAreaClicked(keybutton.x, keybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				numberstate = key;
+			}
+			if (IsAreaClicked(enemybutton.x, enemybutton.y, buttonsize, buttonsize, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				numberstate = enemy;
+				angle += 45;
+				if (angle >= 360) {
+					angle = 0;
+				}
+			}
+			if (IsAreaClicked(checkpointbutton.x, checkpointbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				numberstate = checkpoint;
+			}
+			if (IsAreaClicked(portalbutton.x, portalbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				numberstate = portal;
+			}
+			if (IsAreaClicked(endbutton.x, endbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
+				numberstate = end;
 			}
 		}
-		if (IsAreaClicked(checkpointbutton.x, checkpointbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			numberstate = checkpoint;
-		}
-		if (IsAreaClicked(portalbutton.x, portalbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			numberstate = portal;
-		}
-		if (IsAreaClicked(endbutton.x, endbutton.y, buttonsize, buttonsize, CP_Input_GetMouseX(), CP_Input_GetMouseY()) == 1) {
-			numberstate = end;
-		}
-	}
 
-	//Draw buttons
-	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
-	eButton(wall,white, black, outline, wallbutton, buttonsize, "wall");
-	eButton(user,blue, black, outline, userbutton, buttonsize, "player");
-	eButton(gate,gold, black, outline, gatebutton, buttonsize, "gate");
-	eButton(key,yellow, black, outline, keybutton, buttonsize, "key");
-	eButton(enemy,red, black, outline, enemybutton, buttonsize, "enemy");
-	eButton(checkpoint, offgreen, black, outline, checkpointbutton, buttonsize, "checkpoint");
-	eButton(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
-	eButton(end, green, black, outline, endbutton, buttonsize, "end");
+		//Draw buttons
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+		eButton(wall, white, black, outline, wallbutton, buttonsize, "wall");
+		eButton(user, blue, black, outline, userbutton, buttonsize, "player");
+		eButton(gate, gold, black, outline, gatebutton, buttonsize, "gate");
+		eButton(key, yellow, black, outline, keybutton, buttonsize, "key");
+		eButton(enemy, red, black, outline, enemybutton, buttonsize, "enemy");
+		eButton(checkpoint, offgreen, black, outline, checkpointbutton, buttonsize, "checkpoint");
+		eButton(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
+		eButton(end, green, black, outline, endbutton, buttonsize, "end");
 
-	//Draw direction of enemy movement
-	CP_Settings_NoStroke();
-	CP_Settings_Fill(black);
-	CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10.0f) - 30.0f, enemybutton.x - 20.0f, (enemybutton.y + 10.0f) + 15.0f, enemybutton.x + 20.0f, (enemybutton.y + 10.0f) + 15.0f, (float)angle);
-	
-	//Write number of specific entities
-	CP_Settings_TextSize(40.0f);
-	sprintf_s(counttext, 16, "%d/1", amountlimit[0]);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(counttext, userbutton.x, userbutton.y);
+		//Draw direction of enemy movement
+		CP_Settings_NoStroke();
+		CP_Settings_Fill(black);
+		CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10.0f) - 30.0f, enemybutton.x - 20.0f, (enemybutton.y + 10.0f) + 15.0f, enemybutton.x + 20.0f, (enemybutton.y + 10.0f) + 15.0f, (float)angle);
 
-	sprintf_s(counttext, 16, "%d", amountlimit[1]);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(counttext, portalbutton.x, portalbutton.y);
-	
-	sprintf_s(counttext, 16, "%d/1", amountlimit[2]);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(counttext, keybutton.x, keybutton.y);
+		//Write number of specific entities
+		CP_Settings_TextSize(40.0f);
+		sprintf_s(counttext, 16, "%d/1", amountlimit[0]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, userbutton.x, userbutton.y);
 
-	sprintf_s(counttext, 16, "%d/1", amountlimit[3]);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(counttext, gatebutton.x, gatebutton.y);
+		sprintf_s(counttext, 16, "%d", amountlimit[1]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, portalbutton.x, portalbutton.y);
 
-	sprintf_s(counttext, 16, "%d/1", amountlimit[4]);
-	CP_Settings_Fill(black);
-	CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
+		sprintf_s(counttext, 16, "%d/1", amountlimit[2]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, keybutton.x, keybutton.y);
 
-	//Draw infomation select
-	CP_Settings_Fill(outline);
-	CP_Graphics_DrawRect(45, 855, 80, 80); 
-	CP_Settings_NoFill();
+		sprintf_s(counttext, 16, "%d/1", amountlimit[3]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, gatebutton.x, gatebutton.y);
 
-	CP_Settings_Fill(black);
-	CP_Font_DrawText("i", 47, 858);
+		sprintf_s(counttext, 16, "%d/1", amountlimit[4]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
 
-	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
-	CP_Settings_Fill(white);
-	CP_Font_DrawText("<-- Hover over for information", 100, 858);
-
-
-	//Draw instructions
-	if (IsAreaClicked(45, 855,80, 80, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
-		CP_Settings_Fill(CP_Color_Create(200, 200, 200, 230));
-		CP_Graphics_DrawRect(800, 450, 1270, 855);
+		//Draw infomation select
+		CP_Settings_Fill(outline);
+		CP_Graphics_DrawRect(45, 855, 80, 80);
 		CP_Settings_NoFill();
 
-
-		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_RIGHT, CP_TEXT_ALIGN_V_BASELINE);
-
-		CP_Settings_TextSize(25.0f);
-
-		CP_Settings_Fill(red);
-		CP_Font_DrawText("WARNING FOR PORTALS: only remove most recently placed pair of portals", 1420, portalbutton.y + 40);
-		CP_Settings_NoFill();
-
-		CP_Settings_TextSize(30.0f);
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 1 or click here to put walls ->", 1420, wallbutton.y);
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 2 or click here to put players ->", 1420, userbutton.y);
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 3 or click here to put gate ->", 1420, gatebutton.y);
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 4 or click here to put key ->", 1420, keybutton.y);
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 5 or click here to put enemy ->", 1420, enemybutton.y);
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 6 or click here to put portal ->", 1420, portalbutton.y );
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 7 or click here to put checkpoint ->", 1420, checkpointbutton.y );
-
-		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press 8 or click here to put exit ->", 1420, endbutton.y );
+		CP_Font_DrawText("i", 47, 858);
 
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
+		CP_Settings_Fill(white);
+		CP_Font_DrawText("<-- Hover over for information", 100, 858);
+
+
+		//Draw instructions
+		if (IsAreaClicked(45, 855, 80, 80, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+			CP_Settings_Fill(CP_Color_Create(200, 200, 200, 230));
+			CP_Graphics_DrawRect(800, 450, 1270, 855);
+			CP_Settings_NoFill();
+			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_RIGHT, CP_TEXT_ALIGN_V_BASELINE);
+
+			CP_Settings_TextSize(25.0f);
+
+			CP_Settings_Fill(red);
+			CP_Font_DrawText("WARNING FOR PORTALS: only remove most recently placed pair of portals", 1420, portalbutton.y + 40);
+			CP_Settings_NoFill();
+
+			CP_Settings_TextSize(30.0f);
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 1 or click here to put walls ->", 1420, wallbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 2 or click here to put players ->", 1420, userbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 3 or click here to put gate ->", 1420, gatebutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 4 or click here to put key ->", 1420, keybutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 5 or click here to put enemy ->", 1420, enemybutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 6 or click here to put portal ->", 1420, portalbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 7 or click here to put checkpoint ->", 1420, checkpointbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press 8 or click here to put exit ->", 1420, endbutton.y);
+
+			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Right-click to delete, Left-click to place selcted", 195, wallbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press S to save", 195, userbutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press Q to quit", 195, gatebutton.y);
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Press R to load previously made level", 195, keybutton.y);
+		}
+	}
+	else {
+		CP_Settings_StrokeWeight(1.0);
+		drawmapstroke(map, &mapX, &mapY, &mapSe);
+
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+		eButton(wall, white, black, outline, wallbutton, buttonsize, "wall");
+		eButton(user, blue, black, outline, userbutton, buttonsize, "player");
+		eButton(gate, gold, black, outline, gatebutton, buttonsize, "gate");
+		eButton(key, yellow, black, outline, keybutton, buttonsize, "key");
+		eButton(enemy, red, black, outline, enemybutton, buttonsize, "enemy");
+		eButton(checkpoint, offgreen, black, outline, checkpointbutton, buttonsize, "checkpoint");
+		eButton(portal, turquoise, black, outline, portalbutton, buttonsize, "portal");
+		eButton(end, green, black, outline, endbutton, buttonsize, "end");
+
+		//Draw direction of enemy movement
+		CP_Settings_NoStroke();
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Right-click to delete, Left-click to place selcted", 195, wallbutton.y);
+		CP_Graphics_DrawTriangleAdvanced(enemybutton.x, (enemybutton.y + 10.0f) - 30.0f, enemybutton.x - 20.0f, (enemybutton.y + 10.0f) + 15.0f, enemybutton.x + 20.0f, (enemybutton.y + 10.0f) + 15.0f, (float)angle);
+
+		//Write number of specific entities
+		CP_Settings_TextSize(40.0f);
+		sprintf_s(counttext, 16, "%d/1", amountlimit[0]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, userbutton.x, userbutton.y);
+
+		sprintf_s(counttext, 16, "%d", amountlimit[1]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, portalbutton.x, portalbutton.y);
+
+		sprintf_s(counttext, 16, "%d/1", amountlimit[2]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, keybutton.x, keybutton.y);
+
+		sprintf_s(counttext, 16, "%d/1", amountlimit[3]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, gatebutton.x, gatebutton.y);
+
+		sprintf_s(counttext, 16, "%d/1", amountlimit[4]);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText(counttext, endbutton.x, endbutton.y);
+
+		//Draw infomation select
+		CP_Settings_Fill(outline);
+		CP_Graphics_DrawRect(45, 855, 80, 80);
+		CP_Settings_NoFill();
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press S to save, Press Q to quit (dosent save map)", 195, userbutton.y);
+		CP_Font_DrawText("i", 47, 858);
+
+		
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_BASELINE);
+		CP_Settings_Fill(white);
+		CP_Font_DrawText("<-- Hover over for information", 100, 858);
+
+		//Draw save menue
+		CP_Settings_Fill(CP_Color_Create(200, 200, 200, 255));
+		CP_Graphics_DrawRect(800, 450, 700, 400);
+		CP_Settings_NoFill();
+
+		CP_Settings_Fill(CP_Color_Create(200, 200, 200, 255));
+		CP_Image_Draw(savebutton, 600, 500, 200, 100,255);
+		CP_Settings_NoFill();
+
+		CP_Settings_Fill(CP_Color_Create(200, 200, 200, 255));
+		CP_Image_Draw(savebutton, 1000, 500, 200, 100,255);
+		CP_Settings_NoFill();
+
+		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_BASELINE);
+		CP_Settings_TextSize(55.0f);
 
 		CP_Settings_Fill(black);
-		CP_Font_DrawText("Press R to load previously made level", 195, gatebutton.y);
+		CP_Font_DrawText("want to save before quitting?", 800, 400);
+		CP_Settings_NoFill();
 
+		CP_Settings_TextSize(40.0f);
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("Yes", 600, 500);
+		CP_Settings_NoFill();
+
+		CP_Settings_Fill(black);
+		CP_Font_DrawText("No", 1000, 500);
+		CP_Settings_NoFill();
+
+		if (IsAreaClicked(600, 500, 200, 100, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+			CP_Settings_Fill(CP_Color_Create(200, 200, 200, 255));
+			CP_Image_Draw(savehover, 600, 500, 200, 100, 255);
+			CP_Settings_NoFill();
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("Yes", 600, 500);
+			CP_Settings_NoFill();
+		}
+		if (IsAreaClicked(1000, 500, 200, 100, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+			CP_Settings_Fill(CP_Color_Create(200, 200, 200, 255));
+			CP_Image_Draw(savehover, 1000, 500, 200, 100, 255);
+			CP_Settings_NoFill();
+
+			CP_Settings_Fill(black);
+			CP_Font_DrawText("No", 1000, 500);
+			CP_Settings_NoFill();
+		}
+
+		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
+			if (IsAreaClicked(600, 500, 200, 100, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				FILE* mapfile = fopen(mapfilename, "w");
+				fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
+				fclose(mapfile);
+				levelstate = none;
+				CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+			}
+
+			if (IsAreaClicked(1000, 500, 200, 100, (float)CP_Input_GetMouseX(), (float)CP_Input_GetMouseY()) == 1) {
+				levelstate = none;
+				CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+			}
+		}
 	}
 
 	//S to save the map
@@ -826,14 +949,27 @@ void Level_editor_Update(void) {
 		fwrite(map,sizeof(int), MAX_MAP_SIZE,mapfile);
 		fclose(mapfile);
 	}
-	// Q to quit and save the map
-	if (CP_Input_KeyDown(KEY_Q) && amountlimit[1]%2 == 0) {
-		//FILE* mapfile = fopen(mapfilename, "w");
-		//fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
-		//fclose(mapfile);
-		levelstate = none;
-		CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+	if (CP_Input_KeyDown(KEY_Q) && amountlimit[1] % 2 == 0) {
+		save = 1;
 	}
+
+	// Q to quit and save the map
+	
+
+		/*
+		if (save==0) {
+			FILE* mapfile = fopen(mapfilename, "w");
+			fwrite(map, sizeof(int), MAX_MAP_SIZE, mapfile);
+			fclose(mapfile);
+			levelstate = none;
+			CP_Engine_SetNextGameState(Level_Menu_Init, Level_Menu_Update, Level_Menu_Exit);
+		} 
+
+		if (save == 1) {
+			save = 1;
+		}
+		*/
+	
 	
 }
 
