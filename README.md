@@ -8,7 +8,7 @@ Gloomy’s Escape is a prison escape-esque game where you escape the dungeon whi
 Made in CProcessing
 
 -----
-### Names and Roles
+### Members
 | Name | Role |
 | --- | --- |
 | Abdul Faris Bin Abdul Samir | Project Lead, Programmer |
